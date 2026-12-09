@@ -1,0 +1,2847 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>彈牙餐桌誌｜不業配的個人品味餐廳指南</title>
+  <meta name="description" content="整理公開訪談與具名評鑑的台北真實餐廳名單，依信任的名人、吃飯情境與預算挑好店，建立你的私房筆記與主題清單。" />
+  <meta name="theme-color" content="#1e352b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="彈牙餐桌誌" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="彈牙餐桌誌｜不業配的個人品味餐廳指南" />
+  <meta property="og:description" content="跳過假評論與業配文，直接跟著信任的主廚、創作者與評審挑餐廳。" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap');
+    :root {
+      --bg-parchment: #ece4d5;
+      --card-ivory: #fffdf8;
+      --ink-olive: #1e352b;
+      --ink-espresso: #27201c;
+      --accent-terracotta: #9e3b24;
+      --accent-brass: #b89867;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-parchment);
+      color: var(--ink-espresso);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-italian-italic {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+    }
+    .menu-double-rule {
+      border-top: 2px solid #1e352b;
+      border-bottom: 1px solid rgba(30, 53, 43, 0.35);
+      box-shadow: inset 0 2px 0 0 #ece4d5, inset 0 3px 0 0 rgba(30, 53, 43, 0.35);
+    }
+    .editorial-card {
+      background-color: var(--card-ivory);
+      border: 1px solid #d7c9b1;
+      box-shadow: 0 3px 14px rgba(30, 53, 43, 0.06);
+    }
+    .editorial-card:hover {
+      border-color: #9e3b24;
+      box-shadow: 0 8px 24px rgba(30, 53, 43, 0.11);
+    }
+    .gold-hairline {
+      border-color: rgba(184, 152, 103, 0.42);
+    }
+    /* Native-App Micro-Transitions */
+    @keyframes gentleCrossfade {
+      from { opacity: 0; transform: scale(0.992); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes previewPopUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes stampPress {
+      0% { transform: scale(1); }
+      35% { transform: scale(0.90); }
+      70% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    .anim-view-enter {
+      animation: gentleCrossfade 0.26s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+    }
+    .anim-stamp {
+      animation: stampPress 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .note-paper-slip {
+      background: linear-gradient(135deg, #fbf4dc 0%, #f6ebd0 100%);
+      border: 1px solid rgba(197, 155, 72, 0.35);
+      border-left: 3px solid #c59b48;
+      box-shadow: 0 1px 4px rgba(42, 32, 27, 0.05);
+    }
+    button, a {
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
+    }
+    .anim-preview-enter {
+      animation: previewPopUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .drawer-backdrop {
+      transition: opacity 0.26s ease;
+    }
+    .drawer-backdrop.is-closed {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-panel {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer-backdrop.is-closed .drawer-panel {
+      transform: translateX(100%);
+    }
+    .drawer-backdrop.is-open .drawer-panel {
+      transform: translateX(0);
+    }
+    .font-serif-editorial {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      letter-spacing: 0.015em;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tap-press:active { transform: scale(0.97); }
+    .map-pill-wrap {
+      background: transparent !important;
+      border: none !important;
+    }
+    .map-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #fffdf8;
+      color: #1e352b;
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      font-weight: 700;
+      font-size: 11.5px;
+      line-height: 1.2;
+      white-space: nowrap;
+      border: 1px solid #b89867;
+      box-shadow: 0 3px 10px rgba(30, 53, 43, 0.16);
+      transform: translate(-50%, -50%);
+      transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+      cursor: pointer;
+    }
+    .map-pill:hover, .map-pill.is-highlighted {
+      background: #1e352b;
+      color: #fffdf8;
+      border-color: #1e352b;
+      transform: translate(-50%, -50%) scale(1.12);
+      box-shadow: 0 6px 18px rgba(30, 53, 43, 0.30);
+    }
+    .map-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
+    #map-container {
+      height: 520px;
+      width: 100%;
+      z-index: 1;
+    }
+    @media (max-width: 1023px) {
+      #map-container {
+        height: 60vh;
+        min-height: 410px;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Deep Italian Olive Editorial Header (Zero Mobile Clipping) -->
+  <header class="sticky top-0 z-30 bg-[#1e352b] text-[#f5efe6] border-b-2 border-[#b89867]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <!-- Brand (Hidden small icon on ultra-narrow mobile so tabs never clip) -->
+      <div class="hidden sm:flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-md bg-[#9e3b24] text-[#fffdf8] border border-[#b89867]/70 flex items-center justify-center font-italian-italic font-semibold text-base shrink-0">
+          al.
+        </div>
+        <div class="min-w-0 hidden md:block">
+          <h1 class="font-serif-editorial font-bold text-base text-[#fffdf8] leading-tight truncate">彈牙餐桌誌</h1>
+          <p class="text-[10px] tracking-widest uppercase text-[#c8b89d] truncate">La Tavola · Taipei</p>
+        </div>
+      </div>
+
+      <!-- Primary Peer Tabs (Crisp Menu Segmented Bar) -->
+      <nav class="flex items-center bg-[#15271f] p-1 rounded-lg border border-[#b89867]/35 shrink-0" aria-label="主分頁">
+        <button id="tab-explore" type="button"
+          class="tap-press px-3.5 sm:px-4 py-1.5 rounded-md text-xs sm:text-sm font-bold transition bg-[#fffdf8] text-[#1e352b] flex items-center gap-1.5">
+          <span>探索餐桌</span>
+        </button>
+        <button id="tab-pocket" type="button"
+          class="tap-press px-3.5 sm:px-4 py-1.5 rounded-md text-xs sm:text-sm font-medium transition text-[#d5c9b6] hover:text-white flex items-center gap-1.5">
+          <span>私房筆記</span>
+          <span id="pocket-tab-badge" class="px-1.5 py-0.5 text-[10px] font-bold rounded-sm bg-[#2d4a3d] text-[#f5efe6]">0</span>
+        </button>
+      </nav>
+
+      <!-- Quiet Right Utility -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="btn-open-wishlist" type="button" class="tap-press inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md hover:bg-white/10 text-xs font-medium text-[#e7dccb] transition" aria-label="開啟許願池">
+          <i data-lucide="heart-handshake" class="w-4 h-4 text-[#e09f7d]"></i>
+          <span class="hidden sm:inline">許願池</span>
+          <span id="wishlist-badge" class="text-[11px] font-bold text-[#e09f7d]">3</span>
+        </button>
+        <button id="btn-account" type="button" title="帳號與雲端同步"
+          class="tap-press inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-white/10 hover:bg-white/15 border border-[#b89867]/35 text-xs font-semibold text-[#f5efe6] transition" aria-label="帳號與雲端同步">
+          <i data-lucide="user-round" class="w-3.5 h-3.5 text-[#e7d4b5]"></i>
+          <span id="account-btn-label" class="hidden sm:inline">登入</span>
+        </button>
+        <button id="btn-toggle-admin" type="button" title="營運端後台"
+          class="tap-press inline-flex items-center gap-1 px-2 py-1.5 rounded-md hover:bg-white/10 text-xs font-medium text-[#a9baa8] hover:text-white transition" aria-label="切換營運後台">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+          <span id="admin-toggle-label" class="hidden sm:inline">後台</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-3 pb-4">
+
+    <!-- ==================== VIEW 1: FRONTEND ==================== -->
+    <section id="view-explore" class="space-y-4">
+
+      <!-- Private Notes Header Bar (Simplified: No 還沒吃/已吃過; Shows Personal #Tags!) -->
+      <div id="pocket-header-bar" class="hidden menu-double-rule py-3 px-1 space-y-2.5">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2">
+            <h2 class="font-serif-editorial text-xl font-bold text-[#1e352b]">我的私房筆記</h2>
+            <span id="pocket-quota-text" class="text-[11px] font-semibold px-2 py-0.5 rounded-sm bg-[#fffdf8] border border-[#d7c9b1] text-[#6e5f56]">已記下 0 / 5 家</span>
+          </div>
+          <span class="text-xs text-[#7b6c62]">在詳情頁將餐廳加入主題清單，即可在此快速切換專屬名單</span>
+        </div>
+        <div id="custom-hashtags-bar" class="hidden flex flex-wrap items-center gap-1.5"></div>
+      </div>
+
+      <!-- Italian Paper Menu Double-Rule Masthead -->
+      <div id="editorial-greeting" class="menu-double-rule py-3.5 px-1 flex flex-col sm:flex-row sm:items-end justify-between gap-1">
+        <div>
+          <div class="font-italian-italic text-sm tracking-wide text-[#9e3b24]">La Tavola · 台北私房餐桌指南</div>
+          <h2 class="font-serif-editorial text-xl sm:text-2xl font-bold text-[#1e352b] tracking-tight mt-0.5">今晚，想跟著誰的味蕾走？</h2>
+        </div>
+        <p class="text-xs text-[#6e5f56]">不藏私的訪談名單，跳過假評論直接挑好店</p>
+      </div>
+
+      <!-- Crisp Paper-Menu Search & Filter Controls -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1">
+            <div class="relative flex items-center">
+              <i data-lucide="search" class="w-4 h-4 text-[#8a796e] absolute left-3.5 pointer-events-none"></i>
+              <input id="search-input" type="text" autocomplete="off"
+                placeholder="找餐廳或名人..."
+                class="w-full min-h-[44px] pl-10 pr-9 py-2 text-sm bg-[#fffdf8] text-[#27201c] placeholder-[#9a8b80] rounded-lg shadow-[0_2px_8px_rgba(30,53,43,0.06)] border border-[#c8b698] focus:outline-none focus:ring-2 focus:ring-[#1e352b]/20 focus:border-[#1e352b] transition" />
+              <button id="btn-clear-search" type="button" class="hidden absolute right-3 p-1 text-[#8a796e] hover:text-[#1e352b]" aria-label="清除輸入">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div id="search-dropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-[#fffdf8] rounded-lg border border-[#c8b698] shadow-[0_14px_36px_rgba(30,53,43,0.18)] z-40 overflow-hidden max-h-80 overflow-y-auto"></div>
+          </div>
+
+          <button id="btn-open-filters" type="button"
+            class="tap-press shrink-0 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#fffdf8] hover:bg-[#f8f2e7] shadow-[0_2px_8px_rgba(30,53,43,0.06)] border border-[#c8b698] text-xs sm:text-sm font-semibold text-[#1e352b] transition">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#9e3b24]"></i>
+            <span>篩選</span>
+            <span id="filter-count-badge" class="hidden px-1.5 py-0.5 text-[11px] font-bold rounded-sm bg-[#9e3b24] text-white">0</span>
+          </button>
+        </div>
+
+        <!-- Quick Curator Strip -->
+        <div id="curator-strip" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+        <!-- Compact Mini-Roster Bar (Replaces bulky white card; shows ＋ union chips with individual ×) -->
+        <div id="curator-spotlight-banner" class="hidden py-2 px-3 rounded-lg bg-[#fffdf8]/90 border border-[#d7c9b1] flex flex-wrap items-center justify-between gap-2"></div>
+
+        <!-- Dynamic Active Filter Chips -->
+        <div id="active-chips-bar" class="hidden flex flex-wrap items-center gap-1.5 text-xs"></div>
+      </div>
+
+      <!-- Result Summary Row -->
+      <div class="flex items-center justify-between gap-2 px-1 text-xs text-stone-500">
+        <span id="result-count-text" class="font-semibold text-stone-800"></span>
+        <div class="flex items-center gap-3.5 shrink-0">
+          <button id="btn-copy-line" type="button" class="inline-flex items-center gap-1 text-stone-600 hover:text-stone-900 font-medium transition">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+            <span>複製給 LINE</span>
+          </button>
+          <button id="btn-fit-map" type="button" class="text-stone-500 hover:text-orange-700 font-medium transition">重置地圖</button>
+        </div>
+      </div>
+
+      <!-- Split View (Desktop) / List-Map Toggle (Mobile) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start pb-20 lg:pb-8">
+        <div id="map-col" class="hidden lg:block lg:col-span-5 lg:sticky lg:top-20 space-y-2.5">
+          <div class="relative bg-white rounded-2xl overflow-hidden shadow-[0_2px_14px_rgba(28,25,23,0.07)]">
+            <div id="map-container"></div>
+            <div id="map-preview-card" class="hidden absolute bottom-3 left-3 right-3 z-[400] bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-[0_10px_28px_rgba(28,25,23,0.22)] border border-stone-200/80 cursor-pointer transition"></div>
+          </div>
+          <div class="px-2 text-[11px] text-stone-500 flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-stone-400 shrink-0"></i>
+            <span>去業配私房名單 · 照片、菜單與最新評論由 Google Maps 提供</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-3.5" id="cards-container"></div>
+      </div>
+
+      <!-- Mobile Floating List / Map Toggle -->
+      <button id="btn-mobile-view-toggle" type="button"
+        class="tap-press lg:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-30 min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1e352b] hover:bg-[#2a473a] text-[#fffdfa] text-sm font-semibold shadow-[0_8px_24px_rgba(42,32,27,0.32)] border border-[#c8a878]/40 transition">
+        <i data-lucide="map" class="w-4 h-4 text-orange-400"></i>
+        <span id="mobile-toggle-text">查看地圖</span>
+      </button>
+    </section>
+
+    <!-- ==================== VIEW 2: ADMIN BACKEND ==================== -->
+    <section id="view-admin" class="hidden space-y-5">
+      <div class="bg-stone-900 text-white rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-orange-400">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+            內部營運後台（正式版僅限管理員登入）
+          </div>
+          <h2 class="font-serif-editorial text-lg font-bold">AI 訪談影片入庫審核台</h2>
+          <p class="text-xs text-stone-400">貼上 al.dente.life 訪談逐字稿，AI 擷取後 30 秒審核即可寫入前台地圖。</p>
+        </div>
+        <button id="btn-back-front" type="button" class="shrink-0 px-4 py-2 rounded-full bg-white text-stone-900 text-xs font-bold hover:bg-stone-100 transition">
+          ← 返回前台
+        </button>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(28,25,23,0.05)] space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-100">
+          <span class="text-xs font-semibold text-stone-600">載入示範訪談測試：</span>
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-sample-1" type="button" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-stone-800 transition">
+              範例 1：為「秦味館」新增第二筆推薦
+            </button>
+            <button id="btn-sample-2" type="button" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-stone-800 transition">
+              範例 2：新增全新餐廳與嘉賓
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="space-y-3">
+            <div>
+              <label for="ingest-url" class="block text-xs font-semibold text-stone-700 mb-1">原始出處連結</label>
+              <input id="ingest-url" type="text" placeholder="https://www.instagram.com/al.dente.life/"
+                class="w-full px-3 py-2 text-sm bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-stone-900/15" />
+            </div>
+            <div>
+              <label for="ingest-transcript" class="block text-xs font-semibold text-stone-700 mb-1">訪談逐字稿</label>
+              <textarea id="ingest-transcript" rows="8" placeholder="貼上訪談逐字稿，或點上方示範..."
+                class="w-full px-3 py-2.5 text-sm bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-stone-900/15 leading-relaxed"></textarea>
+            </div>
+            <button id="btn-run-ai" type="button" class="w-full py-2.5 px-4 rounded-xl bg-stone-900 hover:bg-stone-800 text-white font-semibold text-sm flex items-center justify-center gap-2 transition">
+              <i data-lucide="sparkles" class="w-4 h-4 text-orange-400"></i>
+              <span>執行 AI 自動擷取</span>
+            </button>
+          </div>
+
+          <div class="bg-[#f7f5f0] rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-stone-900">人工 30 秒審核表單</h3>
+              <span id="ai-status-badge" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-stone-200 text-stone-600">等待擷取</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="rev-person" class="block text-[11px] font-semibold text-stone-600 mb-1">推薦主體</label>
+                <input id="rev-person" type="text" class="w-full px-2.5 py-1.5 text-sm bg-white border border-stone-200 rounded-lg" />
+              </div>
+              <div>
+                <label for="rev-channel" class="block text-[11px] font-semibold text-stone-600 mb-1">來源管道</label>
+                <select id="rev-channel" class="w-full px-2.5 py-1.5 text-sm bg-white border border-stone-200 rounded-lg">
+                  <option value="CH-001">@al.dente.life</option>
+                  <option value="CH-002">500甜</option>
+                  <option value="CH-003">500盤</option>
+                  <option value="CH-004">台灣米其林指南</option>
+                </select>
+              </div>
+              <div>
+                <label for="rev-restaurant" class="block text-[11px] font-semibold text-stone-600 mb-1">餐廳名稱</label>
+                <input id="rev-restaurant" type="text" class="w-full px-2.5 py-1.5 text-sm bg-white border border-stone-200 rounded-lg" />
+              </div>
+              <div>
+                <label for="rev-cuisine" class="block text-[11px] font-semibold text-stone-600 mb-1">料理類別</label>
+                <select id="rev-cuisine" class="w-full px-2.5 py-1.5 text-sm bg-white border border-stone-200 rounded-lg">
+                  <option value="台菜/中式合菜">台菜/中式合菜</option>
+                  <option value="小吃/麵飯">小吃/麵飯</option>
+                  <option value="日式料理">日式料理</option>
+                  <option value="韓式料理">韓式料理</option>
+                  <option value="義法/西餐">義法/西餐</option>
+                  <option value="南洋/異國">南洋/異國</option>
+                  <option value="火鍋/燒肉">火鍋/燒肉</option>
+                  <option value="餐酒館/居酒屋">餐酒館/居酒屋</option>
+                  <option value="咖啡/甜點">咖啡/甜點</option>
+                </select>
+              </div>
+              <div>
+                <label for="rev-occasion" class="block text-[11px] font-semibold text-stone-600 mb-1">主要吃飯情境</label>
+                <select id="rev-occasion" class="w-full px-2.5 py-1.5 text-sm bg-white border border-stone-200 rounded-lg">
+                  <option value="朋友聚餐">朋友聚餐</option>
+                  <option value="約會慶生">約會慶生</option>
+                  <option value="帶長輩/請客">帶長輩/請客</option>
+                  <option value="帶外國朋友">帶外國朋友</option>
+                  <option value="日常解饞/一人食">日常解饞/一人食</option>
+                  <option value="深夜宵夜/宿醉">深夜宵夜/宿醉</option>
+                  <option value="微醺小酌">微醺小酌</option>
+                  <option value="下午茶/甜點">下午茶/甜點</option>
+                </select>
+              </div>
+              <div>
+                <label for="rev-booking" class="block text-[11px] font-semibold text-stone-600 mb-1">訂位門檻</label>
+                <select id="rev-booking" class="w-full px-2.5 py-1.5 text-sm bg-white border border-stone-200 rounded-lg">
+                  <option value="現場免訂">現場免訂</option>
+                  <option value="建議訂位">建議訂位</option>
+                  <option value="預約制/極難訂">預約制/極難訂</option>
+                </select>
+              </div>
+              <div>
+                <label for="rev-price" class="block text-[11px] font-semibold text-stone-600 mb-1">人均價位</label>
+                <select id="rev-price" class="w-full px-2.5 py-1.5 text-sm bg-white border border-stone-200 rounded-lg">
+                  <option value="$300 以下">$300 以下</option>
+                  <option value="$300–$800">$300–$800</option>
+                  <option value="$800–$1,500">$800–$1,500</option>
+                  <option value="$1,500+">$1,500+</option>
+                </select>
+              </div>
+              <div>
+                <label for="rev-area" class="block text-[11px] font-semibold text-stone-600 mb-1">區域座標</label>
+                <select id="rev-area" class="w-full px-2.5 py-1.5 text-sm bg-white border border-stone-200 rounded-lg">
+                  <option value="daan">大安區（延吉街／東區）</option>
+                  <option value="xinyianhe">大安區（信義安和）</option>
+                  <option value="zhongshan">中山區</option>
+                  <option value="songshan">松山區</option>
+                  <option value="gongguan">中正區（公館）</option>
+                  <option value="dazhi">中山區（大直）</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label for="rev-dish" class="block text-[11px] font-semibold text-stone-600 mb-1">推薦必點菜色</label>
+                <input id="rev-dish" type="text" class="w-full px-2.5 py-1.5 text-sm bg-white border border-stone-200 rounded-lg" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="rev-quote" class="block text-[11px] font-semibold text-stone-600 mb-1">原話摘要</label>
+                <textarea id="rev-quote" rows="2" class="w-full px-2.5 py-1.5 text-sm bg-white border border-stone-200 rounded-lg"></textarea>
+              </div>
+            </div>
+
+            <button id="btn-publish" type="button" class="w-full py-2.5 px-4 rounded-xl bg-orange-700 hover:bg-orange-800 text-white font-semibold text-sm flex items-center justify-center gap-2 transition">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              <span>發布至探索地圖</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quiet Editorial Transparency Footer -->
+  <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 pb-20 lg:pb-8 pt-4 border-t border-[#d7c9b1]/70 text-[11px] text-[#7b6c62] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <p>名單整理自公開訪談與具名評鑑，原話與出處連結皆導回原創作者；Google 評分與營業資訊以 Google Maps 為準。</p>
+    <div class="flex items-center gap-3 shrink-0">
+      <span id="footer-sync-status" class="inline-flex items-center gap-1 text-[#5a4a40] font-medium">● 本機試跑模式</span>
+      <button id="btn-footer-feedback" type="button" class="underline hover:text-[#9e3b24] font-semibold">資訊異動 / 創作者聯繫</button>
+    </div>
+  </footer>
+
+  <!-- Account & Cloud Sync Modal (Supabase Auth) -->
+  <div id="account-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/50 backdrop-blur-xs">
+    <div class="bg-[#fffdf8] border border-[#d7c9b1] rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 class="font-serif-editorial font-bold text-lg text-[#1e352b]">帳號與雲端同步</h3>
+          <p class="text-xs text-[#6e5f56] mt-0.5">跨手機與電腦同步你的私房筆記與主題清單</p>
+        </div>
+        <button id="btn-close-account" type="button" class="p-1 rounded-md hover:bg-[#f5efe6] text-[#6e5f56]" aria-label="關閉帳號視窗">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="account-modal-body" class="space-y-3 text-xs text-[#5a4a40]"></div>
+    </div>
+  </div>
+
+  <!-- ==================== RESTAURANT DETAIL DRAWER (SMOOTH SLIDE) ==================== -->
+  <div id="detail-drawer" class="drawer-backdrop is-closed fixed inset-0 z-50 bg-[#1e352b]/35 backdrop-blur-xs flex justify-end">
+    <div id="detail-drawer-panel" class="drawer-panel bg-[#fffdf8] w-full max-w-lg h-full flex flex-col shadow-2xl"></div>
+  </div>
+
+  <!-- ==================== FILTER DRAWER (SMOOTH SLIDE + MULTI-REC SWITCH) ==================== -->
+  <div id="filter-drawer" class="drawer-backdrop is-closed fixed inset-0 z-50 bg-[#1e352b]/35 backdrop-blur-xs flex justify-end">
+    <div class="drawer-panel bg-[#fffdf8] w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif-editorial font-bold text-lg text-[#2a201b]">挑個更合適的局</h3>
+          <p class="text-xs text-[#7b6c62]">自由搭配信任的人、場合與預算</p>
+        </div>
+        <button id="btn-close-filters" type="button" class="p-2 rounded-full text-stone-400 hover:bg-stone-100 hover:text-stone-700" aria-label="關閉篩選">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 space-y-6">
+        <!-- Section 1: Searchable Multi-Select Curators + Plain OR/AND Hint -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h4 class="text-sm font-bold text-[#1e352b]">推薦人與榜單</h4>
+              <p class="text-[11px] text-[#7b6c62]">同類多選會合併名單；跨類別條件會共同縮小範圍</p>
+            </div>
+            <span id="drawer-curator-selected-count" class="text-xs font-semibold text-[#9e3b24]"></span>
+          </div>
+          <div class="relative flex items-center">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-stone-400 absolute left-3 pointer-events-none"></i>
+            <input id="drawer-curator-search" type="text" autocomplete="off" placeholder="搜尋推薦人加入勾選（如：亨利、必比登）"
+              class="w-full pl-8 pr-3 py-2 text-xs bg-[#f5efe6]/70 border border-[#d7c9b1] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1e352b]/20" />
+          </div>
+          <div id="drawer-curators-list" class="space-y-1.5 max-h-44 overflow-y-auto pr-0.5"></div>
+
+          <!-- Dynamic OR / AND Segmented Toggle (Auto-appears when 2+ curators are selected!) -->
+          <div id="curator-logic-box" class="hidden mt-2.5 p-2.5 rounded-lg bg-[#f5efe6] border border-[#d7c9b1] space-y-2">
+            <div class="text-[11px] font-semibold text-[#6e5f56]">多位推薦人比對方式：</div>
+            <div class="grid grid-cols-2 gap-1.5 bg-[#e9dfd0] p-1 rounded-md">
+              <button id="btn-logic-or" type="button" class="py-1.5 px-2 rounded text-xs font-bold bg-[#1e352b] text-[#fffdf8] transition">
+                符合任一位（合併）
+              </button>
+              <button id="btn-logic-and" type="button" class="py-1.5 px-2 rounded text-xs font-medium text-[#5a4a40] hover:text-[#1e352b] transition">
+                同時都推薦（交集）
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Occasions -->
+        <div class="space-y-2.5 pt-4 border-t border-stone-100">
+          <h4 class="text-sm font-bold text-stone-900">吃飯情境</h4>
+          <div id="drawer-occasions" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Section 3: Cuisine -->
+        <div class="space-y-2.5 pt-4 border-t border-stone-100">
+          <h4 class="text-sm font-bold text-stone-900">料理類別</h4>
+          <div id="drawer-cuisines" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Section 4: Price -->
+        <div class="space-y-2.5 pt-4 border-t border-stone-100">
+          <h4 class="text-sm font-bold text-stone-900">人均價位</h4>
+          <div id="drawer-prices" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Section 5: Booking -->
+        <div class="space-y-2.5 pt-4 border-t border-stone-100">
+          <h4 class="text-sm font-bold text-stone-900">訂位門檻</h4>
+          <div id="drawer-bookings" class="flex flex-wrap gap-2"></div>
+        </div>
+
+      </div>
+
+      <div class="px-5 py-4 border-t border-stone-200 bg-white flex items-center justify-between gap-3">
+        <button id="btn-drawer-reset" type="button" class="px-4 py-2.5 rounded-full text-xs font-semibold text-stone-600 hover:bg-stone-100 transition">
+          重設全部
+        </button>
+        <button id="btn-drawer-apply" type="button" class="tap-press flex-1 min-h-[44px] py-2.5 px-4 rounded-full bg-stone-900 hover:bg-stone-800 text-white text-sm font-bold transition">
+          套用篩選
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div id="wishlist-modal" class="hidden fixed inset-0 z-50 bg-stone-900/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-stone-100 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif-editorial font-bold text-lg text-stone-900">推薦人許願池</h3>
+          <p class="text-xs text-stone-500">由你投票決定下一批整理誰的真實口袋名單</p>
+        </div>
+        <button id="btn-close-wishlist" type="button" class="p-1.5 rounded-full text-stone-400 hover:bg-stone-100 hover:text-stone-700" aria-label="關閉許願池">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="flex gap-2">
+          <input id="wishlist-new-input" type="text" placeholder="輸入想看的名人或創作者（如：千千）"
+            class="flex-1 px-3.5 py-2 text-sm bg-stone-50 border border-stone-200 rounded-full focus:outline-none focus:ring-2 focus:ring-stone-900/15" />
+          <button id="btn-add-wishlist" type="button" class="px-4 py-2 rounded-full bg-stone-900 hover:bg-stone-800 text-white text-sm font-semibold transition shrink-0">
+            許願
+          </button>
+        </div>
+        <div id="wishlist-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Freemium Demo Modal -->
+  <div id="pro-modal" class="hidden fixed inset-0 z-50 bg-stone-900/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl p-5 space-y-4">
+      <div class="flex items-start justify-between">
+        <div class="w-10 h-10 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center">
+          <i data-lucide="crown" class="w-5 h-5"></i>
+        </div>
+        <button id="btn-close-pro" type="button" class="p-1 rounded-full text-stone-400 hover:bg-stone-100" aria-label="關閉提示">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="space-y-1.5">
+        <h3 class="font-serif-editorial font-bold text-base text-stone-900">已達免費版 5 家口袋名單上限</h3>
+        <p class="text-xs text-stone-600 leading-relaxed">
+          基本搜尋與瀏覽名人推薦永遠免費、絕不賣餐廳排名；進階收藏上限與行程匯出為體驗型變現設計。
+        </p>
+      </div>
+      <button id="btn-unlock-demo" type="button" class="w-full py-2.5 rounded-full bg-stone-900 hover:bg-stone-800 text-white text-sm font-semibold transition">
+        體驗解鎖無上限（Demo）
+      </button>
+    </div>
+  </div>
+
+  <!-- Confirm Unsave Modal (Shown ONLY when restaurant has a personal note!) -->
+  <div id="confirm-unsave-modal" class="hidden fixed inset-0 z-50 bg-[#1e352b]/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#fffdf8] rounded-lg border border-[#d7c9b1] max-w-sm w-full shadow-2xl p-5 space-y-4">
+      <div class="space-y-1.5">
+        <h3 class="font-serif-editorial font-bold text-base text-[#1e352b]">確定要移除這筆私房筆記？</h3>
+        <p class="text-xs text-[#6e5f56] leading-relaxed">這家店留有你的私房筆記，移除後將一併從私房筆記清單中取消顯示：</p>
+        <div id="confirm-unsave-preview" class="note-paper-slip rounded-md p-2.5 text-xs text-[#3f322b] italic"></div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button id="btn-cancel-unsave" type="button" class="px-4 py-2 rounded-md bg-[#f5efe6] hover:bg-[#e8decb] text-xs font-semibold text-[#5a4a40]">
+          先保留
+        </button>
+        <button id="btn-confirm-unsave" type="button" class="px-4 py-2 rounded-md bg-[#9e3b24] hover:bg-[#822e1b] text-xs font-semibold text-white">
+          確定移除
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast with Optional Undo Action -->
+  <div id="toast" class="hidden fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-lg bg-[#1e352b] text-[#fffdf8] border border-[#b89867]/50 text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2.5 whitespace-nowrap">
+    <i data-lucide="check-circle" class="w-4 h-4 text-[#e0b878] shrink-0"></i>
+    <span id="toast-msg"></span>
+    <button id="btn-toast-undo" type="button" class="hidden ml-1 px-2.5 py-0.5 rounded bg-[#fffdf8]/15 hover:bg-[#fffdf8]/25 text-[#f5d59b] text-xs font-bold">
+      復原
+    </button>
+  </div>
+
+  <script>
+    // ==================== PRODUCTION DEPLOYMENT CONFIG ====================
+    // 正式上線時填入以下三個值即可啟用「即時讀取 Google Sheets」與「Supabase 帳號雲端同步」；
+    // 留空時自動降級使用內建 14 家餐廳與本機 localStorage，開箱即用不報錯。
+    window.APP_CONFIG = {
+      SHEETS_API_URL: '',    // 貼上 gas_sheets_api.gs 部署後的網頁應用程式網址（結尾為 /exec）
+      SUPABASE_URL: '',      // 貼上 Supabase Project URL（例如 https://xxxx.supabase.co）
+      SUPABASE_ANON_KEY: '', // 貼上 Supabase anon public key
+      FEEDBACK_FORM_URL: ''  // 選填：Google Form 資訊回報或創作者聯繫表單網址
+    };
+
+    let sbClient = null;
+    let currentUser = null;
+    let sheetsLiveConnected = false;
+
+    const OCCASIONS = ['日常解饞/一人食', '朋友聚餐', '約會慶生', '帶長輩/請客', '帶外國朋友', '深夜宵夜/宿醉', '微醺小酌', '下午茶/甜點'];
+    const CUISINES = ['台菜/中式合菜', '小吃/麵飯', '日式料理', '韓式料理', '義法/西餐', '南洋/異國', '火鍋/燒肉', '餐酒館/居酒屋', '咖啡/甜點'];
+    const PRICES = ['全部', '$300 以下', '$300–$800', '$800–$1,500', '$1,500+'];
+    const BOOKINGS = ['全部', '現場免訂', '建議訂位', '預約制/極難訂'];
+
+    const AREA_COORDS = {
+      daan: { label: '大安區', coords: [25.0414, 121.5575] },
+      xinyianhe: { label: '大安區', coords: [25.033214, 121.553161] },
+      zhongshan: { label: '中山區', coords: [25.05413, 121.52398] },
+      songshan: { label: '松山區', coords: [25.0519, 121.5440] },
+      gongguan: { label: '中正區', coords: [25.0148, 121.5342] },
+      dazhi: { label: '中山區', coords: [25.08486, 121.555567] }
+    };
+
+    const HOMOPHONE_MAP = {
+      '芊': '千', '謙': '千', '鉛': '千',
+      '亨': '哼', '彈': '談', '牙': '芽',
+      '保': '寶', '羅': '螺', '艾': '愛',
+      '波': '伯', '味': '衛', '晶': '金',
+      '必': '畢', '比': '筆'
+    };
+
+    function normalizeText(str) {
+      return (str || '').toLowerCase().replace(/[\s\-_.'’]/g, '').split('').map(ch => HOMOPHONE_MAP[ch] || ch).join('');
+    }
+
+    const state = {
+      activeTab: 'explore',
+      mobileView: 'list',
+      selectedCustomTag: null,
+      selectedCurators: [],
+      selectedOccasions: [],
+      selectedCuisines: [],
+      selectedPrice: '全部',
+      selectedBooking: '全部',
+      curatorMatchMode: 'or',
+      drawerCuratorQuery: '',
+      activeRestaurantId: null,
+      previewRestaurantId: null,
+      detailRestaurantId: null,
+      expandedRecsMap: {},
+      proUnlocked: false,
+      pocketItems: {},
+      personalNotes: {},
+      personalTags: {},
+      feedbackMap: {},
+
+      curators: [
+        { id: 'CUR-001', name: 'Henry Hsieh', entity_type: '個人', title: 'al.dente.life 主理人・500盤/500甜評審', initials: 'HH', color: 'bg-orange-700', aliases: ['彈牙人生', 'al.dente.life', 'aldente', '亨利', 'henry'] },
+        { id: 'CUR-002', name: 'Chef Iacopo Frassi', entity_type: '個人', title: '米其林一星 FRASSI 主廚', initials: 'IF', color: 'bg-emerald-800', aliases: ['iacopo', 'frassi', '艾可波', '義大利主廚'] },
+        { id: 'CUR-005', name: '米其林必比登推介', entity_type: '機構榜單', title: '台灣米其林指南必比登推介', initials: '必', color: 'bg-rose-800', aliases: ['必比登', 'bib', '米其林'] },
+        { id: 'CUR-006', name: '米其林一星', entity_type: '機構榜單', title: '台灣米其林指南一星餐廳', initials: '★', color: 'bg-red-900', aliases: ['米其林一星', '一星', 'michelin'] }
+      ],
+
+      channels: [
+        { id: 'CH-001', name: '@al.dente.life' },
+        { id: 'CH-002', name: '500甜' },
+        { id: 'CH-003', name: '500盤' },
+        { id: 'CH-004', name: '台灣米其林指南' }
+      ],
+
+      restaurants: [
+        {
+          id: 'REST-001', name: 'Pang Taco 胖塔可（信義安和）', district: '大安區',
+          address: '106臺北市大安區通安里文昌街181號一樓', phone: '現場候位制（無提供電話訂位）',
+          hours: '週日至週四 11:30–21:00｜週五、六 11:30–21:30',
+          website: 'https://www.instagram.com/pangtaco.tw/',
+          coords: [25.033214, 121.553161], cuisine: '南洋/異國', price_tier: '$300–$800', booking: '現場免訂',
+          google_rating: 4.4, google_reviews: 1163, map_url: 'https://maps.google.com/maps?cid=3856788868594343583'
+        },
+        {
+          id: 'REST-002', name: '秦味館', district: '大安區',
+          address: '106臺北市大安區車層里延吉街138巷2號', phone: '+886 2 8771 3288',
+          hours: '週三至週日 11:30–14:30, 17:30–21:30｜週一、二公休',
+          website: 'https://www.qinshanshi.com/',
+          coords: [25.0414, 121.5575], cuisine: '台菜/中式合菜', price_tier: '$300–$800', booking: '建議訂位',
+          google_rating: 4.6, google_reviews: 4128, map_url: 'https://maps.google.com/maps?cid=17418538957750252833'
+        },
+        {
+          id: 'REST-003', name: '蘭花廳（台菜海鮮）- 兄弟大飯店', district: '松山區',
+          address: '105臺北市松山區中正里南京東路三段255號2-3樓', phone: '+886 2 2712 3456#2186',
+          hours: '每日 11:00–14:30, 17:00–21:30',
+          website: 'https://www.brotherhotel.com.tw/?us_portfolio=%E8%98%AD%E8%8A%B1%E5%BB%B3',
+          coords: [25.0519, 121.5440], cuisine: '台菜/中式合菜', price_tier: '$300–$800', booking: '建議訂位',
+          google_rating: 4.1, google_reviews: 651, map_url: 'https://maps.google.com/maps?cid=14031474402046460241'
+        },
+        {
+          id: 'REST-004', name: '晶華軒 Silks House', district: '中山區',
+          address: '104臺北市中山區康樂里中山北路二段39巷3號3樓', phone: '+886 2 2521 5000#3236',
+          hours: '每日 11:30–14:30, 17:30–21:30',
+          website: 'https://www.regenttaiwan.com/dining/silks-house',
+          coords: [25.05413, 121.52398], cuisine: '台菜/中式合菜', price_tier: '$1,500+', booking: '建議訂位',
+          google_rating: 4.4, google_reviews: 1879, map_url: 'https://maps.google.com/maps?cid=16347100383529870780'
+        },
+        {
+          id: 'REST-005', name: 'INITA', district: '松山區',
+          address: '105臺北市松山區八德路三段12巷52弄1號1樓', phone: '+886 2 2577 0886',
+          hours: '週二至週六 18:45–22:00｜週日、一公休',
+          website: 'http://inita.tw/',
+          coords: [25.05222, 121.54083], cuisine: '義法/西餐', price_tier: '$1,500+', booking: '預約制/極難訂',
+          google_rating: 4.8, google_reviews: 249, map_url: 'https://maps.google.com/maps?cid=3085315042850353238'
+        },
+        {
+          id: 'REST-006', name: 'Impromptu by Paul Lee', district: '中山區',
+          address: '104臺北市中山區中山北路二段39巷3號B1（麗晶精品）', phone: '+886 2 2521 2518',
+          hours: '週三至週六 18:00–22:30｜週日 17:30–22:00｜週一、二公休',
+          website: 'http://www.impromptu.com.tw/',
+          coords: [25.05422, 121.52420], cuisine: '義法/西餐', price_tier: '$1,500+', booking: '預約制/極難訂',
+          google_rating: 4.1, google_reviews: 840, map_url: 'https://maps.google.com/maps?cid=10131343573324698219'
+        },
+        {
+          id: 'REST-007', name: '巴生仔大馬料理店', district: '中正區',
+          address: '100臺北市中正區羅斯福路三段284巷13號1樓', phone: '+886 2 2368 3505',
+          hours: '週一至週五 11:30–15:00, 17:00–20:30｜週末 11:30–20:30',
+          website: null,
+          coords: [25.0148, 121.5342], cuisine: '南洋/異國', price_tier: '$300 以下', booking: '現場免訂',
+          google_rating: 4.6, google_reviews: 2399, map_url: 'https://maps.google.com/maps?cid=5133195346700782878'
+        },
+        {
+          id: 'REST-008', name: 'FRASSI', district: '中山區',
+          address: '10491臺北市中山區金泰里樂群三路299號1樓', phone: '02 8502 6383',
+          hours: '週二至週四 18:00–22:00｜週五、六 12:00–15:00, 18:00–22:00｜週日、一公休',
+          website: 'http://www.frassi.com.tw/',
+          coords: [25.08486, 121.555567], cuisine: '義法/西餐', price_tier: '$1,500+', booking: '預約制/極難訂',
+          google_rating: 4.6, google_reviews: 300, map_url: 'https://maps.google.com/maps?cid=11526505843274945887'
+        },
+        {
+          id: 'REST-009', name: 'EIKA 盈科', district: '大同區',
+          address: '103臺北市大同區大有里民樂街58號', phone: '+886 2 2550 6863',
+          hours: '週三至週日 18:00–23:00｜週一、二公休',
+          website: null,
+          coords: [25.0572, 121.5117], cuisine: '日式料理', price_tier: '$1,500+', booking: '預約制/極難訂',
+          google_rating: 4.4, google_reviews: 147, map_url: 'https://maps.google.com/maps?cid=5012797334575982237'
+        },
+        {
+          id: 'REST-010', name: 'H&C 鮨', district: '大同區',
+          address: '103臺北市大同區蓬萊里重慶北路三段37號1樓', phone: '+886 2 2595 0086',
+          hours: '週一至週六 18:00–21:30｜週日公休',
+          website: null,
+          coords: [25.063277, 121.512984], cuisine: '日式料理', price_tier: '$1,500+', booking: '建議訂位',
+          google_rating: 4.9, google_reviews: 111, map_url: 'https://maps.google.com/maps?cid=14402008988378971809'
+        },
+        {
+          id: 'REST-011', name: 'de nuit', district: '大安區',
+          address: '106臺北市大安區信義路四段175號', phone: '+886 2 2700 1958',
+          hours: '週二至週四 18:00–22:30｜週五、六 11:30–15:00, 18:00–22:30｜週日、一公休',
+          website: 'https://www.denuit.com.tw/',
+          coords: [25.033214, 121.553161], cuisine: '義法/西餐', price_tier: '$1,500+', booking: '預約制/極難訂',
+          google_rating: 4.7, google_reviews: 587, map_url: 'https://maps.google.com/maps?cid=16216529995124386255'
+        },
+        {
+          id: 'REST-012', name: 'Bencotto', district: '松山區',
+          address: '10548臺北市松山區敦化北路158號6樓', phone: '+886 2 2715 6668',
+          hours: '每日 12:00–14:30, 17:30–22:00',
+          website: 'https://www.mandarinoriental.com/zh-hk/taipei/songshan/dine/bencotto',
+          coords: [25.055906, 121.548063], cuisine: '義法/西餐', price_tier: '$1,500+', booking: '建議訂位',
+          google_rating: 4.4, google_reviews: 1468, map_url: 'https://maps.google.com/maps?cid=9294544972380689933'
+        },
+        {
+          id: 'REST-013', name: 'ZEA', district: '大安區',
+          address: '106臺北市大安區敦煌里仁愛路四段300巷20弄5號', phone: '僅提供 inline 線上預約（無電話訂位）',
+          hours: '週三至週日 18:30–22:30｜週一、二公休',
+          website: 'https://www.instagram.com/zea.tpe/',
+          coords: [25.033214, 121.553161], cuisine: '南洋/異國', price_tier: '$1,500+', booking: '預約制/極難訂',
+          google_rating: 4.8, google_reviews: 327, map_url: 'https://maps.google.com/maps?cid=2879956493317178000'
+        },
+        {
+          id: 'REST-014', name: 'WILDWOOD 原木燒烤牛排海鮮餐廳', district: '信義區',
+          address: '110臺北市信義區西村里松壽路9號4樓', phone: '+886 2 2722 8886',
+          hours: '週日至週四 11:30–15:00, 17:30–21:30｜週五、六 11:30–15:00, 17:30–22:00',
+          website: null,
+          coords: [25.0411, 121.5663], cuisine: '義法/西餐', price_tier: '$1,500+', booking: '建議訂位',
+          google_rating: 4.1, google_reviews: 1134, map_url: 'https://maps.google.com/maps?cid=4162211609502705841'
+        }
+      ],
+
+      recommendations: [
+        { id: 'REC-001', restaurant_id: 'REST-001', curator_id: 'CUR-001', channel_id: 'CH-002', occasions: ['下午茶/甜點', '日常解饞/一人食'], dish: '經典肉桂糖吉拿圈', quote: '「炸完後的第一口香脆剛剛出爐，灑上白砂糖、肉桂粉非常好吃，不要聽到肉桂就拒絕。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
+        { id: 'REC-002', restaurant_id: 'REST-001', curator_id: 'CUR-005', channel_id: 'CH-004', occasions: ['日常解饞/一人食', '朋友聚餐'], dish: '手工玉米餅皮塔可', quote: '「全台唯一墨西哥料理連續入選 2024–2026 米其林指南必比登推介。」', date: '2026', url: 'https://maps.google.com/maps?cid=3856788868594343583' },
+        { id: 'REC-003', restaurant_id: 'REST-002', curator_id: 'CUR-001', channel_id: 'CH-002', occasions: ['朋友聚餐', '下午茶/甜點'], dish: '核桃酪、蒙古炸奶豆腐', quote: '「去了秦味館 10 年以上，夏天飯後喝冰的核桃酪清爽解膩，堅果味加上驚喜是雙重加分。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
+        { id: 'REC-004', restaurant_id: 'REST-003', curator_id: 'CUR-001', channel_id: 'CH-003', occasions: ['帶外國朋友', '帶長輩/請客', '朋友聚餐'], dish: '經典台菜海鮮', quote: '「向外國友人推薦台灣餐廳的首選！已經吃了快四十年，味道都沒有變，菜有水準、服務親切乾淨。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/122412/9718388' },
+        { id: 'REC-005', restaurant_id: 'REST-004', curator_id: 'CUR-001', channel_id: 'CH-002', occasions: ['約會慶生', '帶長輩/請客', '帶外國朋友'], dish: '燕窩薑茶芝麻湯圓', quote: '「湯圓外皮感覺得出真功夫，有彈性、彈牙，薑茶喝下去很舒服，能量會回來。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
+        { id: 'REC-006', restaurant_id: 'REST-005', curator_id: 'CUR-001', channel_id: 'CH-002', occasions: ['約會慶生'], dish: 'Inita Sando（奇異果與榛果泥）', quote: '「外皮微脆咬下去很 fluffy，涼涼的奇異果搭配內側榛果泥，層次與堅果香都非常美味。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
+        { id: 'REC-007', restaurant_id: 'REST-005', curator_id: 'CUR-006', channel_id: 'CH-004', occasions: ['約會慶生'], dish: '義日台融合無菜單料理', quote: '「萩本郡大主廚以義大利技法結合日本精準與台灣食材，獲米其林一星肯定。」', date: '2026', url: 'https://maps.google.com/maps?cid=3085315042850353238' },
+        { id: 'REC-008', restaurant_id: 'REST-006', curator_id: 'CUR-001', channel_id: 'CH-002', occasions: ['約會慶生'], dish: '甘蔗｜柑橘', quote: '「沒想到甘蔗也可以做成很有學問，甘蔗霜、冰淇淋、油跟慕斯的組合比例太厲害了。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
+        { id: 'REC-009', restaurant_id: 'REST-007', curator_id: 'CUR-001', channel_id: 'CH-002', occasions: ['日常解饞/一人食', '下午茶/甜點'], dish: '珍多（刨冰、椰奶、棕櫚糖）', quote: '「我愛甜、我愛冰，由刨冰、椰奶、棕櫚糖加上綠色斑斕粉條組成，太好吃了、非常香！」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
+        { id: 'REC-010', restaurant_id: 'REST-008', curator_id: 'CUR-002', channel_id: 'CH-001', occasions: ['約會慶生'], dish: '托斯卡納當代義式料理', quote: '「al.dente.life 2024 年 3 月上線的第一支訪談影片主角，以托斯卡納技法結合台灣山海食材。」', date: '2025', url: 'https://500times.udn.com/wtimes/story/122412/8956958' },
+        { id: 'REC-011', restaurant_id: 'REST-008', curator_id: 'CUR-006', channel_id: 'CH-004', occasions: ['約會慶生'], dish: '義式板前套餐', quote: '「蟬聯台灣米其林指南一星殊榮，環繞式板前吧台近距離體驗料理細節。」', date: '2026', url: 'https://maps.google.com/maps?cid=11526505843274945887' },
+        { id: 'REC-012', restaurant_id: 'REST-009', curator_id: 'CUR-001', channel_id: 'CH-003', occasions: ['約會慶生'], dish: '長茄．安康魚乾．米麴', quote: '「烤茄子香氣豐富搭冰安康魚肝，優雅的一道菜。」', date: '2026-09', url: 'https://500times.udn.com/wtimes/story/122412/9718388' },
+        { id: 'REC-013', restaurant_id: 'REST-010', curator_id: 'CUR-001', channel_id: 'CH-003', occasions: ['約會慶生'], dish: '星鰻粽', quote: '「壽司屋出現粽子很驚喜，星鰻與米飯間夾了年糕口感滿分。」', date: '2026-09', url: 'https://500times.udn.com/wtimes/story/122412/9718388' },
+        { id: 'REC-014', restaurant_id: 'REST-011', curator_id: 'CUR-001', channel_id: 'CH-003', occasions: ['約會慶生'], dish: '布里亞薩瓦蘭起司', quote: '「濃郁起司配琵琶醬與鬆脆塔皮。」', date: '2025-09', url: 'https://500times.udn.com/wtimes/story/122412/8956958' },
+        { id: 'REC-015', restaurant_id: 'REST-012', curator_id: 'CUR-001', channel_id: 'CH-003', occasions: ['約會慶生', '朋友聚餐'], dish: '蛤蠣麵', quote: '「新鮮手工義大利麵彈牙（al dente），蛤蠣風味濃郁。」', date: '2025-09', url: 'https://500times.udn.com/wtimes/story/122412/8956958' },
+        { id: 'REC-016', restaurant_id: 'REST-012', curator_id: 'CUR-001', channel_id: 'CH-002', occasions: ['約會慶生', '下午茶/甜點'], dish: 'MELANZANA（茄子巧克力）', quote: '「把茄子做成可愛甜點，口感與結尾收尾都很驚喜。」', date: '2026-08', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
+        { id: 'REC-017', restaurant_id: 'REST-013', curator_id: 'CUR-001', channel_id: 'CH-003', occasions: ['約會慶生', '朋友聚餐'], dish: '黑斑鯛仙人掌塔克', quote: '「啤酒麵糊炸鯛魚搭烤仙人掌綠番茄醬，台灣罕見風味。」', date: '2026-09', url: 'https://500times.udn.com/wtimes/story/122412/9718388' },
+        { id: 'REC-018', restaurant_id: 'REST-014', curator_id: 'CUR-001', channel_id: 'CH-002', occasions: ['約會慶生', '朋友聚餐'], dish: '酒香提拉米蘇', quote: '「Henry 返台後曾專責營運之餐廳，甜點入選 500 甜。」', date: '2026-08', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
+        { id: 'REC-019', restaurant_id: 'REST-002', curator_id: 'CUR-001', channel_id: 'CH-003', occasions: ['深夜宵夜/宿醉', '朋友聚餐'], dish: '酸辣湯餃', quote: '「又酸又辣，水餃加豬血完全是宿醉的好夥伴。」', date: '2025-09', url: 'https://500times.udn.com/wtimes/story/122412/8956958' },
+        { id: 'REC-020', restaurant_id: 'REST-004', curator_id: 'CUR-001', channel_id: 'CH-003', occasions: ['朋友聚餐', '帶長輩/請客'], dish: '麻醬炆黃花膠附冷麵', quote: '「麵條彈牙配超香濃麻醬，帶過癮酸度與微辣。」', date: '2026-09', url: 'https://500times.udn.com/wtimes/story/122412/9718388' }
+      ],
+
+      wishlist: [
+        { id: 'w1', name: '千千（千千進食中）', votes: 42, voted: false },
+        { id: 'w2', name: '陪沈團', votes: 29, voted: false },
+        { id: 'w3', name: '江振誠 Chef Andre', votes: 24, voted: false }
+      ]
+    };
+
+    const QUICK_PERSONAL_TAGS = ['帶另一半', '家人聚餐', '慶生候選', '旅遊備案'];
+
+    try {
+      const savedP = localStorage.getItem('aldente_pocket_v3');
+      if (savedP) state.pocketItems = JSON.parse(savedP);
+      const savedN = localStorage.getItem('aldente_notes_v1');
+      if (savedN) state.personalNotes = JSON.parse(savedN);
+      const savedT = localStorage.getItem('aldente_ptags_v1');
+      if (savedT) state.personalTags = JSON.parse(savedT);
+    } catch (e) {}
+
+    function savePocket() {
+      try { localStorage.setItem('aldente_pocket_v3', JSON.stringify(state.pocketItems)); } catch (e) {}
+      scheduleCloudSync();
+    }
+    function saveNotes() {
+      try { localStorage.setItem('aldente_notes_v1', JSON.stringify(state.personalNotes)); } catch (e) {}
+      scheduleCloudSync();
+    }
+    function savePersonalTags() {
+      try { localStorage.setItem('aldente_ptags_v1', JSON.stringify(state.personalTags)); } catch (e) {}
+      scheduleCloudSync();
+    }
+
+    let cloudSyncTimer = null;
+    function scheduleCloudSync() {
+      if (!sbClient || !currentUser) return;
+      clearTimeout(cloudSyncTimer);
+      cloudSyncTimer = setTimeout(() => { pushLocalStateToSupabase(); }, 600);
+    }
+
+    async function pushLocalStateToSupabase() {
+      if (!sbClient || !currentUser) return;
+      try {
+        const uid = currentUser.id;
+        const savedIds = Object.keys(state.pocketItems);
+
+        // 1. Sync user_saved_restaurants (upsert current, delete removed)
+        const { data: existingSaved } = await sbClient
+          .from('user_saved_restaurants')
+          .select('restaurant_id')
+          .eq('user_id', uid);
+        const existingSet = new Set((existingSaved || []).map(x => x.restaurant_id));
+        const toDelete = Array.from(existingSet).filter(id => !state.pocketItems[id]);
+        if (toDelete.length > 0) {
+          await sbClient.from('user_saved_restaurants').delete().eq('user_id', uid).in('restaurant_id', toDelete);
+        }
+        if (savedIds.length > 0) {
+          const rows = savedIds.map(rid => ({
+            user_id: uid,
+            restaurant_id: rid,
+            personal_note: state.personalNotes[rid] || '',
+            updated_at: new Date().toISOString()
+          }));
+          await sbClient.from('user_saved_restaurants').upsert(rows, { onConflict: 'user_id,restaurant_id' });
+        }
+
+        // 2. Sync user_lists & user_list_items
+        const allListNames = Array.from(new Set(
+          savedIds.flatMap(rid => Array.isArray(state.personalTags[rid]) ? state.personalTags[rid] : [])
+        ));
+        if (allListNames.length > 0) {
+          await sbClient.from('user_lists').upsert(
+            allListNames.map(name => ({ user_id: uid, name })),
+            { onConflict: 'user_id,name' }
+          );
+        }
+        const { data: dbLists } = await sbClient.from('user_lists').select('list_id,name').eq('user_id', uid);
+        const listIdByName = {};
+        (dbLists || []).forEach(l => { listIdByName[l.name] = l.list_id; });
+
+        const listIds = Object.values(listIdByName);
+        if (listIds.length > 0) {
+          await sbClient.from('user_list_items').delete().in('list_id', listIds);
+          const itemRows = [];
+          savedIds.forEach(rid => {
+            (state.personalTags[rid] || []).forEach(t => {
+              if (listIdByName[t]) itemRows.push({ list_id: listIdByName[t], restaurant_id: rid });
+            });
+          });
+          if (itemRows.length > 0) {
+            await sbClient.from('user_list_items').upsert(itemRows, { onConflict: 'list_id,restaurant_id' });
+          }
+        }
+        updateFooterSyncStatus();
+      } catch (err) {
+        console.warn('Supabase sync skipped:', err);
+      }
+    }
+
+    async function pullCloudStateFromSupabase() {
+      if (!sbClient || !currentUser) return;
+      try {
+        const uid = currentUser.id;
+        const [{ data: savedRows }, { data: listRows }] = await Promise.all([
+          sbClient.from('user_saved_restaurants').select('restaurant_id,personal_note').eq('user_id', uid),
+          sbClient.from('user_lists').select('list_id,name,user_list_items(restaurant_id)').eq('user_id', uid)
+        ]);
+
+        // Merge cloud into local so unsynced local notes are never lost on first login
+        (savedRows || []).forEach(row => {
+          state.pocketItems[row.restaurant_id] = 'saved';
+          if (row.personal_note && !state.personalNotes[row.restaurant_id]) {
+            state.personalNotes[row.restaurant_id] = row.personal_note;
+          }
+        });
+        (listRows || []).forEach(list => {
+          (list.user_list_items || []).forEach(item => {
+            const cur = Array.isArray(state.personalTags[item.restaurant_id]) ? state.personalTags[item.restaurant_id] : [];
+            if (!cur.includes(list.name)) state.personalTags[item.restaurant_id] = [...cur, list.name];
+            state.pocketItems[item.restaurant_id] = 'saved';
+          });
+        });
+
+        try {
+          localStorage.setItem('aldente_pocket_v3', JSON.stringify(state.pocketItems));
+          localStorage.setItem('aldente_notes_v1', JSON.stringify(state.personalNotes));
+          localStorage.setItem('aldente_ptags_v1', JSON.stringify(state.personalTags));
+        } catch (e) {}
+
+        await pushLocalStateToSupabase();
+        renderAll();
+      } catch (err) {
+        console.warn('Supabase pull error:', err);
+      }
+    }
+
+    async function syncFromGoogleSheets() {
+      const apiUrl = (window.APP_CONFIG && window.APP_CONFIG.SHEETS_API_URL || '').trim();
+      if (!apiUrl) return;
+      try {
+        const res = await fetch(apiUrl);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const palette = ['bg-orange-700', 'bg-emerald-800', 'bg-rose-800', 'bg-red-900', 'bg-indigo-700', 'bg-amber-800'];
+
+        if (Array.isArray(data.curators) && data.curators.length > 0) {
+          const existingById = Object.fromEntries(state.curators.map(c => [c.id, c]));
+          state.curators = data.curators.map((c, idx) => {
+            const old = existingById[c.curator_id] || {};
+            const name = String(c.name || '').trim();
+            return {
+              id: c.curator_id,
+              name,
+              entity_type: c.entity_type || '個人',
+              title: c.title || old.title || '',
+              initials: old.initials || name.slice(0, 2).toUpperCase(),
+              color: old.color || palette[idx % palette.length],
+              aliases: String(c.aliases || '').split(',').map(s => s.trim()).filter(Boolean)
+            };
+          });
+        }
+        if (Array.isArray(data.channels) && data.channels.length > 0) {
+          state.channels = data.channels.map(ch => ({ id: ch.channel_id, name: ch.channel_name }));
+        }
+        if (Array.isArray(data.restaurants) && data.restaurants.length > 0) {
+          const existingById = Object.fromEntries(state.restaurants.map(r => [r.id, r]));
+          state.restaurants = data.restaurants.map(r => {
+            const old = existingById[r.restaurant_id] || {};
+            const lat = parseFloat(r.lat);
+            const lng = parseFloat(r.lng);
+            return {
+              id: r.restaurant_id,
+              name: String(r.name || '').trim(),
+              district: r.district || '',
+              address: r.address || '',
+              phone: old.phone || '依 Google Maps 店家資訊為準',
+              hours: old.hours || '依 Google Maps 營業時間為準',
+              website: old.website || null,
+              coords: (!isNaN(lat) && !isNaN(lng)) ? [lat, lng] : (old.coords || [25.0414, 121.5531]),
+              cuisine: r.cuisine_category || '台菜/中式合菜',
+              price_tier: r.price_tier || '$300–$800',
+              booking: r.booking_difficulty || '建議訂位',
+              google_rating: parseFloat(r.google_rating) || 4.5,
+              google_reviews: parseInt(String(r.google_reviews || '0').replace(/,/g, ''), 10) || 0,
+              map_url: r.google_maps_url || old.map_url || ('https://maps.google.com/maps?q=' + encodeURIComponent(r.name || ''))
+            };
+          });
+        }
+        if (Array.isArray(data.recommendations) && data.recommendations.length > 0) {
+          state.recommendations = data.recommendations.map(rec => ({
+            id: rec.rec_id,
+            restaurant_id: rec.restaurant_id,
+            curator_id: rec.curator_id,
+            channel_id: rec.channel_id,
+            occasions: String(rec.occasions || '').split(',').map(s => s.trim()).filter(Boolean),
+            dish: rec.signature_dishes || '',
+            quote: rec.quote && !String(rec.quote).startsWith('「') ? `「${rec.quote}」` : (rec.quote || ''),
+            date: String(rec.mentioned_date || ''),
+            url: rec.source_url || 'https://www.instagram.com/al.dente.life/'
+          }));
+        }
+        sheetsLiveConnected = true;
+        updateFooterSyncStatus();
+        renderAll();
+        fitMapToRestaurants(getFilteredRestaurants());
+      } catch (err) {
+        console.warn('Google Sheets API fallback to built-in data:', err);
+      }
+    }
+
+    function updateFooterSyncStatus() {
+      const el = document.getElementById('footer-sync-status');
+      const accLabel = document.getElementById('account-btn-label');
+      if (accLabel) {
+        if (currentUser) {
+          const uname = (currentUser.user_metadata && (currentUser.user_metadata.full_name || currentUser.user_metadata.name)) || currentUser.email || '已登入';
+          accLabel.textContent = uname.slice(0, 8);
+        } else {
+          accLabel.textContent = '登入';
+        }
+      }
+      if (!el) return;
+      const parts = [];
+      parts.push(sheetsLiveConnected ? '試算表即時同步' : '內建 14 家試跑資料');
+      parts.push(currentUser ? '雲端帳號已連線' : '私房筆記本機儲存');
+      el.textContent = '● ' + parts.join(' · ');
+    }
+
+    function renderAccountModal() {
+      const body = document.getElementById('account-modal-body');
+      const hasSupabase = !!(window.APP_CONFIG && window.APP_CONFIG.SUPABASE_URL && window.APP_CONFIG.SUPABASE_ANON_KEY);
+      if (currentUser) {
+        const email = currentUser.email || '';
+        const name = (currentUser.user_metadata && (currentUser.user_metadata.full_name || currentUser.user_metadata.name)) || '餐桌好友';
+        body.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-[#f5efe6] border border-[#d7c9b1] space-y-1">
+            <div class="text-sm font-bold text-[#1e352b]">${name}</div>
+            <div class="text-[11px] text-[#6e5f56]">${email}</div>
+            <div class="text-[11px] font-semibold text-emerald-700 pt-1">✓ 已啟用 Supabase 雲端同步（共 ${getPocketCount()} 家私房筆記）</div>
+          </div>
+          <div class="flex gap-2">
+            <button id="btn-sync-now" type="button" class="flex-1 py-2.5 rounded-lg bg-[#1e352b] hover:bg-[#2b4a3c] text-white font-semibold transition">立即同步</button>
+            <button id="btn-sign-out" type="button" class="px-4 py-2.5 rounded-lg border border-[#c8b698] hover:bg-[#f5efe6] text-[#5a4a40] font-semibold transition">登出</button>
+          </div>
+        `;
+        document.getElementById('btn-sync-now').addEventListener('click', async () => {
+          await pushLocalStateToSupabase();
+          showToast('✓ 已同步私房筆記與主題清單至雲端');
+        });
+        document.getElementById('btn-sign-out').addEventListener('click', async () => {
+          if (sbClient) await sbClient.auth.signOut();
+          currentUser = null;
+          updateFooterSyncStatus();
+          renderAccountModal();
+          showToast('已登出帳號');
+        });
+      } else if (hasSupabase && sbClient) {
+        body.innerHTML = `
+          <p class="leading-relaxed">登入後，你目前在瀏覽器記下的 <strong>${getPocketCount()} 家私房筆記與主題清單</strong> 會自動合併並備份至個人雲端帳號，換手機或電腦都不會遺失。</p>
+          <button id="btn-google-login" type="button" class="w-full py-2.5 px-4 rounded-lg bg-[#1e352b] hover:bg-[#2b4a3c] text-white font-bold flex items-center justify-center gap-2 transition">
+            <span>使用 Google 帳號一鍵登入</span>
+          </button>
+        `;
+        document.getElementById('btn-google-login').addEventListener('click', async () => {
+          const { error } = await sbClient.auth.signInWithOAuth({
+            provider: 'google',
+            options: { redirectTo: window.location.href }
+          });
+          if (error) showToast('登入啟動失敗：' + error.message);
+        });
+      } else {
+        body.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-[#f5efe6] border border-[#d7c9b1] space-y-1.5 leading-relaxed">
+            <div class="font-bold text-[#1e352b]">目前為本機預覽模式</div>
+            <p>你的私房筆記與主題清單會暫存在此瀏覽器內。正式部署時，只要在 <code class="px-1 py-0.5 bg-white rounded text-[11px]">APP_CONFIG</code> 填入 Supabase Project URL 與 Anon Key，這裡就會自動切換為「Google 一鍵登入」按鈕。</p>
+          </div>
+          <div class="text-[11px] space-y-1 text-[#6e5f56]">
+            <div>• Google Sheets 即時 API：${sheetsLiveConnected ? '<span class="text-emerald-700 font-semibold">已連線</span>' : '待填入 SHEETS_API_URL（目前顯示內建 14 家）'}</div>
+            <div>• Supabase 帳號與筆記庫：待填入 SUPABASE_URL / ANON_KEY</div>
+          </div>
+        `;
+      }
+    }
+
+    async function initProductionServices() {
+      // 1. Live Google Sheets API (if configured)
+      syncFromGoogleSheets();
+
+      // 2. Supabase Auth & Cloud Sync (if configured)
+      const sbUrl = (window.APP_CONFIG && window.APP_CONFIG.SUPABASE_URL || '').trim();
+      const sbKey = (window.APP_CONFIG && window.APP_CONFIG.SUPABASE_ANON_KEY || '').trim();
+      if (sbUrl && sbKey && window.supabase && typeof window.supabase.createClient === 'function') {
+        try {
+          sbClient = window.supabase.createClient(sbUrl, sbKey);
+          const { data } = await sbClient.auth.getSession();
+          if (data && data.session && data.session.user) {
+            currentUser = data.session.user;
+            await pullCloudStateFromSupabase();
+          }
+          sbClient.auth.onAuthStateChange(async (_event, session) => {
+            currentUser = session ? session.user : null;
+            updateFooterSyncStatus();
+            if (currentUser) await pullCloudStateFromSupabase();
+          });
+        } catch (err) {
+          console.warn('Supabase init skipped:', err);
+        }
+      }
+      updateFooterSyncStatus();
+    }
+
+    function getPocketCount() { return Object.keys(state.pocketItems).length; }
+    function getCurator(id) { return state.curators.find(c => c.id === id); }
+    function getChannel(id) { return state.channels.find(c => c.id === id); }
+    function getRecsForRestaurant(restId) { return state.recommendations.filter(rec => rec.restaurant_id === restId); }
+    function getOccasionsForRestaurant(restId) {
+      const set = new Set();
+      getRecsForRestaurant(restId).forEach(rec => rec.occasions.forEach(o => set.add(o)));
+      return Array.from(set);
+    }
+
+    function getTagsForRestaurant(rid) {
+      const explicit = Array.isArray(state.personalTags[rid]) ? state.personalTags[rid] : [];
+      const inline = ((state.personalNotes[rid] || '').match(/#([^\s#,，、。！？!?.]+)/g) || []).map(t => t.replace(/^#/, '').trim());
+      return Array.from(new Set([...explicit, ...inline].filter(Boolean)));
+    }
+
+    function getAllUserHashtags() {
+      const counts = {};
+      Object.keys(state.pocketItems).forEach(rid => {
+        getTagsForRestaurant(rid).forEach(tag => {
+          counts[tag] = (counts[tag] || 0) + 1;
+        });
+      });
+      return Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    }
+
+    function renderCustomHashtagsBar() {
+      const bar = document.getElementById('custom-hashtags-bar');
+      if (state.activeTab !== 'pocket') {
+        bar.classList.add('hidden');
+        return;
+      }
+      const tags = getAllUserHashtags();
+      if (tags.length === 0) {
+        bar.classList.add('hidden');
+        bar.innerHTML = '';
+        return;
+      }
+      bar.classList.remove('hidden');
+      bar.innerHTML = `
+        <span class="text-[11px] font-bold text-[#9e3b24] mr-0.5">主題清單：</span>
+        <button type="button" data-ctag="ALL"
+          class="ctag-chip px-2.5 py-1 rounded-md text-xs font-semibold border transition ${!state.selectedCustomTag ? 'bg-[#9e3b24] text-white border-[#9e3b24]' : 'bg-[#fffdf8] text-[#6e5f56] border-[#d7c9b1] hover:bg-[#f5efe6]'}">
+          全部收藏
+        </button>
+        ${tags.map(([tag, cnt]) => {
+          const active = state.selectedCustomTag === tag;
+          return `
+            <button type="button" data-ctag="${tag}"
+              class="ctag-chip px-2.5 py-1 rounded-md text-xs font-semibold border transition ${active ? 'bg-[#9e3b24] text-white border-[#9e3b24] shadow-xs' : 'bg-[#f7ece4] text-[#9e3b24] border-[#9e3b24]/30 hover:bg-[#f0dfd3]'}">
+              ${tag} <span class="opacity-75 text-[10px]">${cnt}</span>
+            </button>
+          `;
+        }).join('')}
+      `;
+      bar.querySelectorAll('.ctag-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = btn.getAttribute('data-ctag');
+          state.selectedCustomTag = (t === 'ALL' || state.selectedCustomTag === t) ? null : t;
+          renderAll();
+          fitMapToRestaurants(getFilteredRestaurants());
+        });
+      });
+    }
+
+    function getTotalFilterCount() {
+      let n = state.selectedCurators.length + state.selectedOccasions.length + state.selectedCuisines.length;
+      if (state.selectedPrice !== '全部') n += 1;
+      if (state.selectedBooking !== '全部') n += 1;
+      if (state.curatorMatchMode === 'and' && state.selectedCurators.length >= 2) n += 1;
+      return n;
+    }
+
+    function getFilteredRestaurants() {
+      return state.restaurants.filter(r => {
+        const recs = getRecsForRestaurant(r.id);
+        const allOccasions = getOccasionsForRestaurant(r.id);
+
+        if (state.activeTab === 'pocket') {
+          if (!state.pocketItems[r.id]) return false;
+          if (state.selectedCustomTag) {
+            const tags = getTagsForRestaurant(r.id);
+            if (!tags.includes(state.selectedCustomTag)) return false;
+          }
+        }
+        if (state.selectedCurators.length > 0) {
+          if (state.curatorMatchMode === 'and' && state.selectedCurators.length >= 2) {
+            const allMatch = state.selectedCurators.every(cid => recs.some(rec => rec.curator_id === cid));
+            if (!allMatch) return false;
+          } else {
+            const anyMatch = recs.some(rec => state.selectedCurators.includes(rec.curator_id));
+            if (!anyMatch) return false;
+          }
+        }
+        if (state.selectedOccasions.length > 0 && !state.selectedOccasions.some(o => allOccasions.includes(o))) return false;
+        if (state.selectedCuisines.length > 0 && !state.selectedCuisines.includes(r.cuisine)) return false;
+        if (state.selectedPrice !== '全部' && r.price_tier !== state.selectedPrice) return false;
+        if (state.selectedBooking !== '全部' && r.booking !== state.selectedBooking) return false;
+        return true;
+      });
+    }
+
+    // ==================== LEAFLET MAP ====================
+    let map = null;
+    let markerLayer = null;
+    const markersById = {};
+
+    function initMap() {
+      map = L.map('map-container', { zoomControl: true }).setView([25.046, 121.545], 13);
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri',
+        maxZoom: 18
+      }).addTo(map);
+      markerLayer = L.layerGroup().addTo(map);
+      map.on('click', () => {
+        if (state.previewRestaurantId) {
+          state.previewRestaurantId = null;
+          state.activeRestaurantId = null;
+          renderMapPreviewCard();
+          renderMapMarkers(getFilteredRestaurants());
+        }
+      });
+    }
+
+    let pendingUnsaveId = null;
+    let lastUndoHandler = null;
+    let lastStampedId = null;
+
+    function showToast(msg, undoFn = null) {
+      const toast = document.getElementById('toast');
+      const undoBtn = document.getElementById('btn-toast-undo');
+      document.getElementById('toast-msg').textContent = msg;
+      lastUndoHandler = undoFn;
+      if (undoFn) {
+        undoBtn.classList.remove('hidden');
+      } else {
+        undoBtn.classList.add('hidden');
+      }
+      toast.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toast.classList.add('hidden');
+        lastUndoHandler = null;
+      }, undoFn ? 4200 : 2600);
+    }
+
+    function executeRemoveFromPocket(rid) {
+      const r = state.restaurants.find(x => x.id === rid);
+      const prevStatus = state.pocketItems[rid];
+      delete state.pocketItems[rid];
+      savePocket();
+      if (state.detailRestaurantId === rid) renderDetailDrawer();
+      renderAll();
+      showToast(`已移除「${r ? r.name : '餐廳'}」`, () => {
+        state.pocketItems[rid] = prevStatus || 'saved';
+        savePocket();
+        if (state.detailRestaurantId === rid) renderDetailDrawer();
+        renderAll();
+        showToast(`已復原「${r ? r.name : '餐廳'}」`);
+      });
+    }
+
+    function handleToggleSave(rid) {
+      if (state.pocketItems[rid]) {
+        const note = (state.personalNotes[rid] || '').trim();
+        const tags = getTagsForRestaurant(rid);
+        if (note || tags.length > 0) {
+          pendingUnsaveId = rid;
+          const previewText = [note, tags.map(t => '#' + t).join(' ')].filter(Boolean).join(' · ');
+          document.getElementById('confirm-unsave-preview').textContent = `「${previewText}」`;
+          document.getElementById('confirm-unsave-modal').classList.remove('hidden');
+          return;
+        }
+        executeRemoveFromPocket(rid);
+      } else {
+        if (!state.proUnlocked && getPocketCount() >= 5) {
+          document.getElementById('pro-modal').classList.remove('hidden');
+          return;
+        }
+        state.pocketItems[rid] = 'saved';
+        lastStampedId = rid;
+        savePocket();
+        showToast('✓ 已記下至「私房筆記」');
+        if (state.detailRestaurantId === rid) renderDetailDrawer();
+        renderAll();
+        setTimeout(() => { lastStampedId = null; }, 400);
+      }
+    }
+
+    function copyTextWithFallback(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(successMsg); }
+      catch (e) { showToast('複製失敗'); }
+      document.body.removeChild(ta);
+    }
+
+    // ==================== DETAIL DRAWER ====================
+    function openDetailDrawer(restId) {
+      state.detailRestaurantId = restId;
+      state.activeRestaurantId = restId;
+      renderDetailDrawer();
+      const dd = document.getElementById('detail-drawer');
+      dd.classList.remove('is-closed');
+      dd.classList.add('is-open');
+
+      try {
+        const rest = state.restaurants.find(x => x.id === restId);
+        const mapCol = document.getElementById('map-col');
+        if (rest && map && mapCol && mapCol.offsetParent !== null) {
+          state.previewRestaurantId = restId;
+          map.flyTo(rest.coords, 15, { animate: true, duration: 0.5 });
+          renderMapMarkers(getFilteredRestaurants());
+        }
+      } catch (e) {}
+    }
+
+    function closeDetailDrawer() {
+      state.detailRestaurantId = null;
+      const dd = document.getElementById('detail-drawer');
+      dd.classList.remove('is-open');
+      dd.classList.add('is-closed');
+    }
+
+    function openFilterDrawer() {
+      renderFilterDrawer();
+      const fd = document.getElementById('filter-drawer');
+      fd.classList.remove('is-closed');
+      fd.classList.add('is-open');
+    }
+
+    function closeFilterDrawer() {
+      const fd = document.getElementById('filter-drawer');
+      fd.classList.remove('is-open');
+      fd.classList.add('is-closed');
+    }
+
+    // Auto-center / zoom map to fit current filtered restaurants
+    function fitMapToRestaurants(list) {
+      const mapCol = document.getElementById('map-col');
+      if (!map || !list || list.length === 0 || !mapCol || mapCol.offsetParent === null) return;
+      try {
+      if (list.length === 1) {
+        const only = list[0];
+        state.activeRestaurantId = only.id;
+        state.previewRestaurantId = only.id;
+        map.flyTo(only.coords, 15, { animate: true, duration: 0.6 });
+        renderMapMarkers(list);
+      } else {
+        const bounds = L.latLngBounds(list.map(r => r.coords));
+        map.flyToBounds(bounds, { padding: [48, 48], maxZoom: 15, duration: 0.6 });
+      }
+      } catch (e) {}
+    }
+
+    function triggerEnterAnimation(el) {
+      if (!el) return;
+      el.classList.remove('anim-view-enter');
+      void el.offsetWidth;
+      el.classList.add('anim-view-enter');
+    }
+
+    function renderDetailDrawer() {
+      const panel = document.getElementById('detail-drawer-panel');
+      const r = state.restaurants.find(x => x.id === state.detailRestaurantId);
+      if (!r) return;
+
+      const recs = getRecsForRestaurant(r.id);
+      const occasions = getOccasionsForRestaurant(r.id);
+      const pStatus = state.pocketItems[r.id];
+      const isSaved = !!pStatus;
+      const fb = state.feedbackMap[r.id];
+      const note = state.personalNotes[r.id] || '';
+      const restTags = getTagsForRestaurant(r.id);
+      const unusedQuickTags = QUICK_PERSONAL_TAGS.filter(t => !restTags.includes(t));
+      const hasCallablePhone = r.phone && /^[\+\d]/.test(r.phone);
+
+      panel.innerHTML = `
+        <div class="px-5 py-4 border-b border-stone-200 flex items-start justify-between gap-3 bg-white">
+          <div class="min-w-0">
+            <h2 class="font-serif-editorial font-bold text-xl text-stone-900 leading-snug">${r.name}</h2>
+            <div class="flex items-center gap-1.5 flex-wrap text-xs text-stone-500 mt-1">
+              <span class="font-semibold text-stone-700">${r.district}</span>
+              <span>·</span>
+              <span>${r.cuisine}</span>
+              <span>·</span>
+              <span class="font-semibold text-stone-800">${r.price_tier}</span>
+              <span>·</span>
+              <span class="${r.booking === '預約制/極難訂' ? 'text-amber-700 font-semibold' : 'text-emerald-700 font-semibold'}">${r.booking}</span>
+            </div>
+          </div>
+          <button id="btn-close-detail" type="button" class="p-2 rounded-full text-stone-400 hover:bg-stone-100 hover:text-stone-700 shrink-0" aria-label="關閉詳情">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-5 space-y-6">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-stone-900">推薦背書履歷（共 ${recs.length} 筆）</span>
+              <button id="btn-detail-save" type="button"
+                class="tap-press inline-flex items-center gap-1 px-3 py-1.5 rounded-md border text-xs font-semibold transition ${isSaved ? 'bg-[#f7ece4] border-[#9e3b24]/50 text-[#9e3b24]' : 'bg-[#fffdf8] border-[#c8b698] text-[#1e352b] hover:bg-[#f5efe6]'}">
+                <i data-lucide="bookmark" class="w-3.5 h-3.5 ${isSaved ? 'fill-[#9e3b24] text-[#9e3b24]' : ''}"></i>
+                <span>${isSaved ? '✓ 已記下' : '記下來'}</span>
+              </button>
+            </div>
+
+            <div class="space-y-3">
+              ${recs.map(rec => {
+                const curator = getCurator(rec.curator_id) || { name: '未知推薦人', initials: '?', color: 'bg-stone-600' };
+                const channel = getChannel(rec.channel_id) || { name: '來源' };
+                return `
+                  <div class="pl-3.5 border-l-2 border-orange-600/80 space-y-1.5">
+                    <div class="text-sm font-bold text-orange-800">必點：${rec.dish}</div>
+                    <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">${rec.quote}</p>
+                    <div class="flex items-center justify-between gap-2 pt-1 text-[11px]">
+                      <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="w-5 h-5 rounded-full ${curator.color} text-white text-[9px] font-bold flex items-center justify-center shrink-0">${curator.initials}</span>
+                        <span class="font-bold text-stone-800 truncate">${curator.name}</span>
+                        <span class="text-stone-500 truncate">via ${channel.name} · ${rec.date}</span>
+                      </div>
+                      <a href="${rec.url}" target="_blank" rel="noopener noreferrer"
+                        class="shrink-0 inline-flex items-center gap-0.5 font-semibold text-stone-600 hover:text-orange-700 underline decoration-stone-300">
+                        <span>看原出處</span>
+                        <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                      </a>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 pt-2">
+              ${occasions.map(o => `<span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#f2efe9] text-stone-600">${o}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="p-4 rounded-lg bg-[#f5efe6] border border-[#d7c9b1] space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <label for="detail-note-input" class="text-xs font-bold text-[#1e352b] flex items-center gap-1.5">
+                <i data-lucide="notebook-pen" class="w-3.5 h-3.5 text-[#9e3b24]"></i>
+                <span>我的私房筆記</span>
+              </label>
+              <span id="note-saved-status" class="text-[11px] font-semibold text-emerald-700 ${note ? '' : 'hidden'}">✓ 已儲存</span>
+            </div>
+            <textarea id="detail-note-input" rows="2" placeholder="寫下給自己的餐桌記憶（例如：記得提前訂位、推薦點這道）..."
+              class="w-full px-3 py-2 text-xs sm:text-sm bg-[#fffdf8] border border-[#c8b698] rounded-md focus:outline-none focus:ring-2 focus:ring-[#1e352b]/20 leading-relaxed">${note}</textarea>
+
+            <!-- Tap-to-Add Personal Tags (No # syntax needed!) -->
+            <div class="space-y-2 pt-1 border-t border-[#d7c9b1]/70">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold text-[#5a4a40]">加入主題清單（可在「私房筆記」頂部快速切換）</span>
+              </div>
+              ${restTags.length > 0 ? `
+                <div class="flex flex-wrap gap-1.5">
+                  ${restTags.map(t => `
+                    <button type="button" data-rm-ptag="${t}" class="btn-rm-ptag inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#9e3b24] text-white text-[11px] font-semibold hover:bg-[#822e1b] transition">
+                      <span>${t}</span>
+                      <span class="opacity-80">×</span>
+                    </button>
+                  `).join('')}
+                </div>
+              ` : ''}
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${unusedQuickTags.map(t => `
+                  <button type="button" data-add-ptag="${t}" class="btn-add-ptag px-2 py-1 rounded-md bg-[#fffdf8] hover:bg-[#efe6d6] border border-[#d7c9b1] text-[11px] font-medium text-[#5a4a40] transition">
+                    ＋ ${t}
+                  </button>
+                `).join('')}
+              </div>
+              <div class="flex gap-1.5">
+                <input id="input-custom-ptag" type="text" placeholder="建立新主題清單（如：帶女友、台北出差）"
+                  class="flex-1 px-2.5 py-1.5 text-xs bg-[#fffdf8] border border-[#c8b698] rounded-md focus:outline-none focus:ring-2 focus:ring-[#1e352b]/20" />
+                <button id="btn-add-custom-ptag" type="button" class="px-3 py-1.5 rounded-md bg-[#efe6d6] hover:bg-[#e3d5be] border border-[#c8b698] text-xs font-semibold text-[#1e352b] shrink-0 transition">
+                  ＋ 加入
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <span class="text-[11px] text-[#7b6c62]">僅自己可見</span>
+              <button id="btn-save-note" type="button"
+                class="tap-press px-3.5 py-1.5 rounded-md bg-[#1e352b] hover:bg-[#2b4a3c] text-[#fffdf8] text-xs font-semibold transition">
+                ${isSaved ? '儲存筆記' : '儲存並記下這家店'}
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-3 pt-4 border-t border-stone-200">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-stone-700">行前資訊（同步自 Google）</span>
+              <span class="text-xs font-semibold text-stone-600">Google ${r.google_rating}★ (${r.google_reviews.toLocaleString()})</span>
+            </div>
+
+            <div class="space-y-2.5 text-xs sm:text-sm text-stone-700 bg-stone-50 rounded-2xl p-4">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-stone-400 shrink-0 mt-0.5"></i>
+                  <span>${r.address}</span>
+                </div>
+                <button id="btn-copy-addr" type="button" class="shrink-0 text-xs font-semibold text-orange-700 hover:underline">複製</button>
+              </div>
+              <div class="flex items-start gap-2">
+                <i data-lucide="clock" class="w-4 h-4 text-stone-400 shrink-0 mt-0.5"></i>
+                <span>${r.hours}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="phone" class="w-4 h-4 text-stone-400 shrink-0"></i>
+                  ${hasCallablePhone
+                    ? `<a href="tel:${r.phone.replace(/\s+/g, '')}" class="text-stone-800 font-medium hover:text-orange-700 underline decoration-stone-300">${r.phone}</a>`
+                    : `<span class="text-stone-500">${r.phone}</span>`
+                  }
+                </div>
+                ${r.website ? `<a href="${r.website}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-stone-600 hover:text-orange-700 underline">官網 / IG ↗</a>` : ''}
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <span class="text-[11px] text-stone-400">吃過這家嗎？幫大家確認鮮度：</span>
+              <div class="flex items-center gap-1.5">
+                <button id="btn-detail-fb-good" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-medium border transition ${fb === 'good' ? 'bg-emerald-50 border-emerald-400 text-emerald-700' : 'bg-white border-stone-200 text-stone-600 hover:bg-stone-50'}">
+                  👍 依然很推
+                </button>
+                <button id="btn-detail-fb-flag" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-medium border transition ${fb === 'flag' ? 'bg-amber-50 border-amber-400 text-amber-800' : 'bg-white border-stone-200 text-stone-600 hover:bg-stone-50'}">
+                  ⚠️ 歇業或退步
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-5 py-4 border-t border-stone-200 bg-white space-y-2">
+          <a href="${r.map_url}" target="_blank" rel="noopener noreferrer"
+            class="tap-press w-full min-h-[44px] py-2.5 px-4 rounded-full bg-stone-900 hover:bg-stone-800 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
+            <i data-lucide="external-link" class="w-4 h-4 text-orange-400"></i>
+            <span>去 Google Maps 看照片、菜單與最新評論</span>
+          </a>
+          <button id="btn-detail-share" type="button"
+            class="tap-press w-full py-2 px-4 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+            <span>複製這家店資訊給朋友</span>
+          </button>
+        </div>
+      `;
+
+      lucide.createIcons();
+      document.getElementById('btn-close-detail').addEventListener('click', closeDetailDrawer);
+      document.getElementById('btn-copy-addr').addEventListener('click', () => copyTextWithFallback(r.address, '已複製餐廳地址'));
+      document.getElementById('btn-detail-share').addEventListener('click', () => {
+        const names = recs.map(x => getCurator(x.curator_id)?.name).filter(Boolean).join('、');
+        const msg = `🍽️ ${r.name}（${r.district}｜${r.price_tier}｜${r.booking}）\n必點：${recs[0]?.dish || ''}\n推薦背書：${names}\n地址：${r.address}\nGoogle Maps：${r.map_url}`;
+        copyTextWithFallback(msg, `已複製「${r.name}」資訊`);
+      });
+      document.getElementById('btn-detail-save').addEventListener('click', () => handleToggleSave(r.id));
+
+      const noteInput = document.getElementById('detail-note-input');
+      const noteStatus = document.getElementById('note-saved-status');
+      noteInput.addEventListener('input', () => {
+        noteStatus.textContent = '尚未儲存';
+        noteStatus.className = 'text-[11px] font-semibold text-[#9e3b24]';
+        noteStatus.classList.remove('hidden');
+      });
+
+      const attachPersonalTag = (rawTag) => {
+        const clean = rawTag.replace(/^#/, '').trim();
+        if (!clean) return;
+        if (!state.pocketItems[r.id]) {
+          if (!state.proUnlocked && getPocketCount() >= 5) {
+            document.getElementById('pro-modal').classList.remove('hidden');
+            return;
+          }
+          state.pocketItems[r.id] = 'saved';
+          savePocket();
+        }
+        const cur = Array.isArray(state.personalTags[r.id]) ? state.personalTags[r.id] : [];
+        if (!cur.includes(clean)) {
+          state.personalTags[r.id] = [...cur, clean];
+          savePersonalTags();
+        }
+        // Preserve any unsaved draft text in textarea before re-rendering drawer
+        if (noteInput.value.trim()) {
+          state.personalNotes[r.id] = noteInput.value.trim();
+          saveNotes();
+        }
+        showToast(`已加入「${clean}」主題清單`);
+        renderDetailDrawer();
+        renderAll();
+      };
+
+      panel.querySelectorAll('.btn-add-ptag').forEach(btn => {
+        btn.addEventListener('click', () => attachPersonalTag(btn.getAttribute('data-add-ptag')));
+      });
+
+      panel.querySelectorAll('.btn-rm-ptag').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-rm-ptag');
+          const cur = Array.isArray(state.personalTags[r.id]) ? state.personalTags[r.id] : [];
+          state.personalTags[r.id] = cur.filter(t => t !== target);
+          savePersonalTags();
+          if (state.selectedCustomTag === target) state.selectedCustomTag = null;
+          renderDetailDrawer();
+          renderAll();
+        });
+      });
+
+      const customTagInput = document.getElementById('input-custom-ptag');
+      document.getElementById('btn-add-custom-ptag').addEventListener('click', () => {
+        attachPersonalTag(customTagInput.value);
+      });
+      customTagInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          attachPersonalTag(customTagInput.value);
+        }
+      });
+
+      document.getElementById('btn-save-note').addEventListener('click', () => {
+        const val = noteInput.value.trim();
+        if (!state.pocketItems[r.id]) {
+          if (!state.proUnlocked && getPocketCount() >= 5) {
+            document.getElementById('pro-modal').classList.remove('hidden');
+            return;
+          }
+          state.pocketItems[r.id] = 'saved';
+          savePocket();
+        }
+        state.personalNotes[r.id] = val;
+        saveNotes();
+        noteInput.blur();
+        showToast('✓ 已儲存至私房筆記');
+        renderDetailDrawer();
+        renderAll();
+      });
+      document.getElementById('btn-detail-fb-good').addEventListener('click', () => {
+        state.feedbackMap[r.id] = state.feedbackMap[r.id] === 'good' ? null : 'good';
+        showToast('感謝確認！已記錄依然推薦');
+        renderDetailDrawer();
+      });
+      document.getElementById('btn-detail-fb-flag').addEventListener('click', () => {
+        state.feedbackMap[r.id] = state.feedbackMap[r.id] === 'flag' ? null : 'flag';
+        showToast('已收到異常回報，將優先複查');
+        renderDetailDrawer();
+      });
+    }
+
+    // ==================== RENDER: TABS, CURATOR STRIP & SPOTLIGHT ====================
+    function renderTabState() {
+      const isExplore = state.activeTab === 'explore';
+      const isPocket = state.activeTab === 'pocket';
+      const isAdmin = state.activeTab === 'admin';
+
+      document.getElementById('view-explore').classList.toggle('hidden', isAdmin);
+      document.getElementById('view-admin').classList.toggle('hidden', !isAdmin);
+      document.getElementById('pocket-header-bar').classList.toggle('hidden', !isPocket);
+      document.getElementById('editorial-greeting').classList.toggle('hidden', !isExplore);
+
+      const mapCol = document.getElementById('map-col');
+      const cardsCol = document.getElementById('cards-container');
+      const mobBtn = document.getElementById('btn-mobile-view-toggle');
+      if (state.mobileView === 'map') {
+        mapCol.classList.remove('hidden');
+        cardsCol.classList.add('hidden', 'lg:block');
+        document.getElementById('mobile-toggle-text').textContent = '返回清單';
+      } else {
+        mapCol.classList.add('hidden');
+        cardsCol.classList.remove('hidden');
+        document.getElementById('mobile-toggle-text').textContent = '查看地圖';
+      }
+      mobBtn.classList.toggle('hidden', isAdmin || (state.mobileView === 'map' && !!state.previewRestaurantId));
+
+      document.getElementById('tab-explore').className = isExplore
+        ? 'tap-press px-3.5 sm:px-4 py-1.5 rounded-md text-xs sm:text-sm font-bold transition bg-[#fffdf8] text-[#1e352b] flex items-center gap-1.5'
+        : 'tap-press px-3.5 sm:px-4 py-1.5 rounded-md text-xs sm:text-sm font-medium transition text-[#d5c9b6] hover:text-white flex items-center gap-1.5';
+      document.getElementById('tab-pocket').className = isPocket
+        ? 'tap-press px-3.5 sm:px-4 py-1.5 rounded-md text-xs sm:text-sm font-bold transition bg-[#fffdf8] text-[#1e352b] flex items-center gap-1.5'
+        : 'tap-press px-3.5 sm:px-4 py-1.5 rounded-md text-xs sm:text-sm font-medium transition text-[#d5c9b6] hover:text-white flex items-center gap-1.5';
+
+      const pCount = getPocketCount();
+      const badge = document.getElementById('pocket-tab-badge');
+      badge.textContent = pCount;
+      badge.className = pCount > 0
+        ? 'px-1.5 py-0.5 text-[10px] font-bold rounded-sm bg-[#9e3b24] text-white'
+        : 'px-1.5 py-0.5 text-[10px] font-bold rounded-sm bg-[#2d4a3d] text-[#f5efe6]';
+
+      document.getElementById('pocket-quota-text').textContent = state.proUnlocked ? `已記下 ${pCount} 家（無上限）` : `已記下 ${pCount} / 5 家`;
+      document.getElementById('admin-toggle-label').textContent = isAdmin ? '回前台' : '後台';
+    }
+
+    function renderCuratorStrip() {
+      const container = document.getElementById('curator-strip');
+      const isAll = state.selectedCurators.length === 0;
+      const people = state.curators.filter(c => c.entity_type === '個人');
+      const guides = state.curators.filter(c => c.entity_type === '機構榜單');
+      const baseRestaurants = state.activeTab === 'pocket' ? state.restaurants.filter(r => !!state.pocketItems[r.id]) : state.restaurants;
+
+      let html = `
+        <button type="button" data-curator-id="ALL"
+          class="curator-chip tap-press shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${isAll ? 'bg-[#1e352b] text-[#fffdf8] shadow-xs' : 'bg-white text-stone-700 hover:bg-stone-50 shadow-[0_1px_4px_rgba(28,25,23,0.06)]'}">
+          <span>全部 (${baseRestaurants.length})</span>
+        </button>
+      `;
+
+      people.forEach(c => {
+        const count = baseRestaurants.filter(r => getRecsForRestaurant(r.id).some(rec => rec.curator_id === c.id)).length;
+        const selected = state.selectedCurators.includes(c.id);
+        html += `
+          <button type="button" data-curator-id="${c.id}"
+            class="curator-chip tap-press shrink-0 flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full text-xs transition ${selected ? 'bg-[#1e352b] text-[#fffdf8] font-bold shadow-sm' : 'bg-white text-stone-700 hover:bg-stone-50 font-medium shadow-[0_1px_4px_rgba(28,25,23,0.06)]'}">
+            <span class="w-6 h-6 rounded-full ${c.color} text-white text-[10px] font-bold flex items-center justify-center">${c.initials}</span>
+            <span>${c.name}</span>
+            <span class="text-[10px] ${selected ? 'text-stone-300' : 'text-stone-400'}">${count}</span>
+          </button>
+        `;
+      });
+
+      if (guides.length > 0) {
+        html += `<div class="h-4 w-px bg-stone-300/80 shrink-0 mx-0.5"></div>`;
+        guides.forEach(c => {
+          const count = baseRestaurants.filter(r => getRecsForRestaurant(r.id).some(rec => rec.curator_id === c.id)).length;
+          const selected = state.selectedCurators.includes(c.id);
+          html += `
+            <button type="button" data-curator-id="${c.id}"
+              class="curator-chip tap-press shrink-0 flex items-center gap-1.5 pl-1.5 pr-3 py-1 rounded-full text-xs transition ${selected ? 'bg-rose-900 text-white font-bold shadow-sm' : 'bg-white text-stone-700 hover:bg-stone-50 font-medium shadow-[0_1px_4px_rgba(28,25,23,0.06)]'}">
+              <span class="w-6 h-6 rounded-full ${c.color} text-white text-[10px] font-bold flex items-center justify-center">${c.initials}</span>
+              <span>${c.name}</span>
+              <span class="text-[10px] ${selected ? 'text-rose-200' : 'text-stone-400'}">${count}</span>
+            </button>
+          `;
+        });
+      }
+
+      container.innerHTML = html;
+      container.querySelectorAll('.curator-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = btn.getAttribute('data-curator-id');
+          if (cid === 'ALL') state.selectedCurators = [];
+          else if (state.selectedCurators.includes(cid)) state.selectedCurators = state.selectedCurators.filter(x => x !== cid);
+          else state.selectedCurators.push(cid);
+          renderAll();
+          fitMapToRestaurants(getFilteredRestaurants());
+        });
+      });
+    }
+
+    function renderCuratorSpotlight() {
+      const box = document.getElementById('curator-spotlight-banner');
+      if (state.selectedCurators.length === 0) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+
+      box.classList.remove('hidden', 'anim-preview-enter');
+      void box.offsetWidth;
+      box.classList.add('anim-preview-enter');
+      const selectedObjs = state.selectedCurators.map(id => getCurator(id)).filter(Boolean);
+
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+          <span class="text-[11px] font-bold text-[#9e3b24] mr-0.5">品味圈：</span>
+          ${selectedObjs.map((c, idx) => `
+            ${idx > 0 ? '<span class="text-xs font-bold text-[#b89867]">＋</span>' : ''}
+            <button type="button" data-rm-cur="${c.id}"
+              class="rm-cur-chip inline-flex items-center gap-1.5 pl-1.5 pr-2 py-0.5 rounded-md bg-[#f5efe6] hover:bg-[#eadfcf] border border-[#d7c9b1] text-xs font-semibold text-[#1e352b] transition">
+              <span class="w-4 h-4 rounded-sm ${c.color} text-white text-[8px] font-bold flex items-center justify-center shrink-0">${c.initials}</span>
+              <span>${c.name}</span>
+              <span class="text-[#8a796e] ml-0.5">×</span>
+            </button>
+          `).join('')}
+        </div>
+        <button id="btn-exit-spotlight" type="button" class="shrink-0 text-[11px] font-semibold text-[#6e5f56] hover:text-[#9e3b24] underline decoration-[#c8b698] transition">
+          × 清除推薦人
+        </button>
+      `;
+
+      box.querySelectorAll('.rm-cur-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = btn.getAttribute('data-rm-cur');
+          state.selectedCurators = state.selectedCurators.filter(x => x !== cid);
+          renderAll();
+        });
+      });
+
+      document.getElementById('btn-exit-spotlight').addEventListener('click', () => {
+        state.selectedCurators = [];
+        renderAll();
+      });
+    }
+
+    function renderActiveChips() {
+      const bar = document.getElementById('active-chips-bar');
+      const badge = document.getElementById('filter-count-badge');
+      const totalFilters = getTotalFilterCount();
+      badge.textContent = totalFilters;
+      badge.classList.toggle('hidden', totalFilters === 0);
+
+      const chips = [];
+      state.selectedOccasions.forEach(o => chips.push({ type: 'occ', val: o, label: `情境：${o}` }));
+      state.selectedCuisines.forEach(c => chips.push({ type: 'cuisine', val: c, label: `類別：${c}` }));
+      if (state.selectedPrice !== '全部') chips.push({ type: 'price', val: state.selectedPrice, label: `價位：${state.selectedPrice}` });
+      if (state.selectedBooking !== '全部') chips.push({ type: 'booking', val: state.selectedBooking, label: `訂位：${state.selectedBooking}` });
+      if (state.curatorMatchMode === 'and' && state.selectedCurators.length >= 2) chips.push({ type: 'logic', val: 'and', label: '同時都推薦（交集）' });
+
+
+      if (chips.length === 0) {
+        bar.classList.add('hidden');
+        bar.innerHTML = '';
+        return;
+      }
+
+      bar.classList.remove('hidden');
+      bar.innerHTML = `
+        ${chips.map(ch => `
+          <button type="button" data-rm-type="${ch.type}" data-rm-val="${ch.val}"
+            class="rm-chip inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white text-stone-800 border border-stone-200 shadow-xs font-semibold hover:bg-stone-50 transition">
+            <span>${ch.label}</span>
+            <span class="text-stone-400">×</span>
+          </button>
+        `).join('')}
+        <button type="button" id="btn-clear-all-chips" class="ml-1 text-[11px] font-medium text-stone-500 hover:text-stone-900 underline">清除條件</button>
+      `;
+
+      bar.querySelectorAll('.rm-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = btn.getAttribute('data-rm-type');
+          const v = btn.getAttribute('data-rm-val');
+          if (t === 'occ') state.selectedOccasions = state.selectedOccasions.filter(x => x !== v);
+          if (t === 'cuisine') state.selectedCuisines = state.selectedCuisines.filter(x => x !== v);
+          if (t === 'price') state.selectedPrice = '全部';
+          if (t === 'booking') state.selectedBooking = '全部';
+          if (t === 'logic') state.curatorMatchMode = 'or';
+          renderAll();
+        });
+      });
+
+      document.getElementById('btn-clear-all-chips').addEventListener('click', () => {
+        resetNonCuratorFilters();
+        renderAll();
+      });
+    }
+
+    function resetNonCuratorFilters() {
+      state.selectedOccasions = [];
+      state.selectedCuisines = [];
+      state.selectedPrice = '全部';
+      state.selectedBooking = '全部';
+      state.curatorMatchMode = 'or';
+    }
+
+    // ==================== FILTER DRAWER (WITH SEARCHABLE MULTI-SELECT CURATORS) ====================
+    function renderFilterDrawer() {
+      // 1. Searchable multi-select curators list
+      const qNorm = normalizeText(state.drawerCuratorQuery);
+      const listBox = document.getElementById('drawer-curators-list');
+      const countBadge = document.getElementById('drawer-curator-selected-count');
+      countBadge.textContent = state.selectedCurators.length > 0 ? `已選 ${state.selectedCurators.length} 位` : '';
+
+      const filteredCurators = state.curators.filter(c => !qNorm || normalizeText(c.name + c.aliases.join('') + c.title).includes(qNorm));
+
+      if (filteredCurators.length === 0) {
+        listBox.innerHTML = `
+          <div class="p-3 rounded-xl bg-stone-50 text-center space-y-2">
+            <div class="text-xs text-stone-500">找不到「${state.drawerCuratorQuery}」</div>
+            <button id="btn-drawer-wish" type="button" class="px-3 py-1.5 rounded-full bg-orange-700 text-white text-xs font-semibold">
+              許願收錄「${state.drawerCuratorQuery}」
+            </button>
+          </div>
+        `;
+        document.getElementById('btn-drawer-wish').addEventListener('click', () => {
+          addWishlistItem(state.drawerCuratorQuery);
+          state.drawerCuratorQuery = '';
+          document.getElementById('drawer-curator-search').value = '';
+          renderFilterDrawer();
+        });
+      } else {
+        listBox.innerHTML = filteredCurators.map(c => {
+          const checked = state.selectedCurators.includes(c.id);
+          const count = new Set(state.recommendations.filter(rec => rec.curator_id === c.id).map(rec => rec.restaurant_id)).size;
+          return `
+            <button type="button" data-dc-id="${c.id}"
+              class="dc-row w-full flex items-center justify-between gap-2.5 p-2.5 rounded-xl border text-left transition ${checked ? 'bg-orange-50/70 border-orange-400' : 'bg-white border-stone-200 hover:bg-stone-50'}">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-4 h-4 rounded flex items-center justify-center text-[11px] font-bold shrink-0 ${checked ? 'bg-orange-700 text-white' : 'border border-stone-300 bg-white'}">
+                  ${checked ? '✓' : ''}
+                </span>
+                <span class="w-6 h-6 rounded-full ${c.color} text-white text-[10px] font-bold flex items-center justify-center shrink-0">${c.initials}</span>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-stone-900 truncate">${c.name}</div>
+                  <div class="text-[10px] text-stone-500 truncate">${c.title}</div>
+                </div>
+              </div>
+              <span class="text-[11px] font-medium text-stone-400 shrink-0">${count} 家</span>
+            </button>
+          `;
+        }).join('');
+
+        listBox.querySelectorAll('.dc-row').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const cid = btn.getAttribute('data-dc-id');
+            state.selectedCurators = state.selectedCurators.includes(cid)
+              ? state.selectedCurators.filter(x => x !== cid)
+              : [...state.selectedCurators, cid];
+            renderFilterDrawer();
+            renderAll();
+          });
+        });
+      }
+
+      // 2. Occasions
+      const occBox = document.getElementById('drawer-occasions');
+      occBox.innerHTML = OCCASIONS.map(o => {
+        const active = state.selectedOccasions.includes(o);
+        return `<button type="button" data-d-occ="${o}" class="d-occ px-3 py-1.5 rounded-full text-xs font-medium border transition ${active ? 'bg-stone-900 text-white border-stone-900' : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'}">${o}</button>`;
+      }).join('');
+      occBox.querySelectorAll('.d-occ').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const o = btn.getAttribute('data-d-occ');
+          state.selectedOccasions = state.selectedOccasions.includes(o) ? state.selectedOccasions.filter(x => x !== o) : [...state.selectedOccasions, o];
+          renderFilterDrawer();
+          renderAll();
+        });
+      });
+
+      // 3. Cuisines
+      const cuiBox = document.getElementById('drawer-cuisines');
+      cuiBox.innerHTML = CUISINES.map(c => {
+        const active = state.selectedCuisines.includes(c);
+        return `<button type="button" data-d-cui="${c}" class="d-cui px-3 py-1.5 rounded-full text-xs font-medium border transition ${active ? 'bg-stone-900 text-white border-stone-900' : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'}">${c}</button>`;
+      }).join('');
+      cuiBox.querySelectorAll('.d-cui').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const c = btn.getAttribute('data-d-cui');
+          state.selectedCuisines = state.selectedCuisines.includes(c) ? state.selectedCuisines.filter(x => x !== c) : [...state.selectedCuisines, c];
+          renderFilterDrawer();
+          renderAll();
+        });
+      });
+
+      // 4. Prices
+      const priceBox = document.getElementById('drawer-prices');
+      priceBox.innerHTML = PRICES.map(p => {
+        const active = state.selectedPrice === p;
+        return `<button type="button" data-d-price="${p}" class="d-price px-3 py-1.5 rounded-full text-xs font-medium border transition ${active ? 'bg-stone-900 text-white border-stone-900' : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'}">${p}</button>`;
+      }).join('');
+      priceBox.querySelectorAll('.d-price').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedPrice = btn.getAttribute('data-d-price');
+          renderFilterDrawer();
+          renderAll();
+        });
+      });
+
+      // 5. Bookings
+      const bookBox = document.getElementById('drawer-bookings');
+      bookBox.innerHTML = BOOKINGS.map(b => {
+        const active = state.selectedBooking === b;
+        return `<button type="button" data-d-book="${b}" class="d-book px-3 py-1.5 rounded-full text-xs font-medium border transition ${active ? 'bg-orange-700 text-white border-orange-700' : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'}">${b}</button>`;
+      }).join('');
+      bookBox.querySelectorAll('.d-book').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedBooking = btn.getAttribute('data-d-book');
+          renderFilterDrawer();
+          renderAll();
+        });
+      });
+
+
+
+      const logicBox = document.getElementById('curator-logic-box');
+      if (state.selectedCurators.length >= 2) {
+        logicBox.classList.remove('hidden');
+        const btnOr = document.getElementById('btn-logic-or');
+        const btnAnd = document.getElementById('btn-logic-and');
+        btnOr.className = state.curatorMatchMode === 'or'
+          ? 'py-1.5 px-2 rounded text-xs font-bold bg-[#1e352b] text-[#fffdf8] transition'
+          : 'py-1.5 px-2 rounded text-xs font-medium text-[#5a4a40] hover:text-[#1e352b] transition';
+        btnAnd.className = state.curatorMatchMode === 'and'
+          ? 'py-1.5 px-2 rounded text-xs font-bold bg-[#9e3b24] text-[#fffdf8] transition'
+          : 'py-1.5 px-2 rounded text-xs font-medium text-[#5a4a40] hover:text-[#1e352b] transition';
+      } else {
+        logicBox.classList.add('hidden');
+        state.curatorMatchMode = 'or';
+      }
+      document.getElementById('btn-drawer-apply').textContent = `套用篩選（顯示 ${getFilteredRestaurants().length} 家）`;
+    }
+
+    // ==================== MAP PILLS & PREVIEW CARD ====================
+    function getShortMapLabel(name) {
+      return name
+        .replace(/（.*?）/g, '')
+        .replace(/\s*-\s*兄弟大飯店/, '')
+        .replace(/\s*Silks House/, '')
+        .replace(/\s*by Paul Lee/, '')
+        .replace(/胖塔可/, '')
+        .replace(/大馬料理店/, '')
+        .trim();
+    }
+
+    function setMarkerHover(restId, isHover) {
+      const marker = markersById[restId];
+      if (!marker) return;
+      const el = marker.getElement();
+      if (!el) return;
+      const pill = el.querySelector('.map-pill');
+      if (pill) {
+        if (isHover || state.activeRestaurantId === restId) {
+          pill.classList.add('is-highlighted');
+          marker.setZIndexOffset(1000);
+        } else {
+          pill.classList.remove('is-highlighted');
+          marker.setZIndexOffset(0);
+        }
+      }
+    }
+
+    function renderMapMarkers(list) {
+      if (!markerLayer) return;
+      markerLayer.clearLayers();
+      Object.keys(markersById).forEach(k => delete markersById[k]);
+
+      const coordSeen = {};
+      const overlapOffsets = [[0, 0], [-46, -28], [46, 28], [-46, 28], [46, -28]];
+      list.forEach((r) => {
+        const cKey = r.coords.join(',');
+        const idx = coordSeen[cKey] || 0;
+        coordSeen[cKey] = idx + 1;
+        const anchor = overlapOffsets[idx % overlapOffsets.length];
+        const isActive = state.activeRestaurantId === r.id;
+        const pStatus = state.pocketItems[r.id];
+        const dotColor = pStatus ? '#9e3b24' : '#c2410c';
+        const shortName = getShortMapLabel(r.name);
+        const icon = L.divIcon({
+          className: 'map-pill-wrap',
+          html: `<div class="map-pill ${isActive ? 'is-highlighted' : ''}"><span class="map-pill-dot" style="background:${dotColor};"></span><span>${shortName}</span></div>`,
+          iconSize: [0, 0],
+          iconAnchor: anchor
+        });
+
+        const marker = L.marker(r.coords, { icon, zIndexOffset: isActive ? 1000 : 0 }).addTo(markerLayer);
+        marker.on('click', (e) => {
+          L.DomEvent.stopPropagation(e);
+          state.activeRestaurantId = r.id;
+          state.previewRestaurantId = r.id;
+          if (map) map.panTo(r.coords, { animate: true, duration: 0.4 });
+          renderMapMarkers(list);
+          renderMapPreviewCard();
+        });
+        markersById[r.id] = marker;
+      });
+      renderMapPreviewCard();
+    }
+
+    function renderMapPreviewCard() {
+      const box = document.getElementById('map-preview-card');
+      const r = state.restaurants.find(x => x.id === state.previewRestaurantId);
+      const mobBtn = document.getElementById('btn-mobile-view-toggle');
+      if (!r) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        if (mobBtn && state.activeTab !== 'admin') mobBtn.classList.remove('hidden');
+        return;
+      }
+      if (mobBtn && state.mobileView === 'map') mobBtn.classList.add('hidden');
+      const recs = getRecsForRestaurant(r.id);
+      const firstRec = recs[0];
+      const curator = firstRec ? getCurator(firstRec.curator_id) : null;
+      const channel = firstRec ? getChannel(firstRec.channel_id) : null;
+      const isSaved = !!state.pocketItems[r.id];
+
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <h4 class="font-serif-editorial font-bold text-base text-stone-900 truncate">${r.name}</h4>
+              ${recs.length >= 2 ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-orange-800">${recs.length} 筆推薦</span>` : ''}
+            </div>
+            <div class="text-[11px] text-stone-500 mt-0.5">${r.district} · ${r.price_tier} · ${r.booking} · ★${r.google_rating}</div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button id="btn-prev-save" type="button" class="stop-prev px-2.5 py-1 rounded-full border text-[11px] font-semibold transition ${isSaved ? 'bg-orange-50 border-orange-400 text-orange-800' : 'bg-white border-stone-200 text-stone-600 hover:bg-stone-50'}">
+              ${isSaved ? '✓ 已記下' : '記下來'}
+            </button>
+            <button id="btn-prev-close" type="button" class="stop-prev p-1 rounded-full text-stone-400 hover:bg-stone-100 hover:text-stone-700" aria-label="關閉預覽">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+        ${firstRec ? `
+          <div class="mt-2.5 pt-2.5 border-t border-stone-100 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-orange-800 truncate">必點：${firstRec.dish}</div>
+              <div class="text-[11px] text-stone-500 truncate mt-0.5">${curator ? curator.name : ''} ${channel ? 'via ' + channel.name : ''}</div>
+            </div>
+            <span class="shrink-0 inline-flex items-center gap-0.5 text-xs font-bold text-stone-900">
+              <span>看詳情</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+        ` : ''}
+      `;
+      lucide.createIcons();
+
+      box.onclick = (e) => {
+        if (e.target.closest('.stop-prev')) return;
+        openDetailDrawer(r.id);
+      };
+      document.getElementById('btn-prev-close').addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.previewRestaurantId = null;
+        state.activeRestaurantId = null;
+        renderMapPreviewCard();
+        renderMapMarkers(getFilteredRestaurants());
+      });
+      document.getElementById('btn-prev-save').addEventListener('click', (e) => {
+        e.stopPropagation();
+        handleToggleSave(r.id);
+      });
+    }
+
+    // ==================== CARDS ====================
+    function renderCards(list) {
+      const container = document.getElementById('cards-container');
+      const scopeLabel = state.activeTab === 'pocket' ? '私房筆記' : '探索名單';
+      document.getElementById('result-count-text').textContent = `${scopeLabel} · 共 ${list.length} 家`;
+
+      if (list.length === 0) {
+        if (state.activeTab === 'pocket' && getPocketCount() === 0) {
+          container.innerHTML = `
+            <div class="bg-white rounded-2xl p-8 text-center shadow-[0_2px_10px_rgba(28,25,23,0.05)] space-y-3">
+              <h3 class="font-serif-editorial font-bold text-lg text-[#1e352b]">你的私房筆記還是空的</h3>
+              <p class="text-xs text-[#6e5f56] max-w-xs mx-auto leading-relaxed">看到想吃的店按右上角「記下來」，或在詳情頁隨手寫備註加上 #標籤，就會自動收進這裡。</p>
+              <button id="btn-go-explore" type="button" class="px-5 py-2.5 rounded-full bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold transition">
+                去探索名單逛逛
+              </button>
+            </div>
+          `;
+          document.getElementById('btn-go-explore').addEventListener('click', () => switchMainTab('explore'));
+          return;
+        }
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 text-center shadow-[0_2px_10px_rgba(28,25,23,0.05)] space-y-3">
+            <h3 class="font-serif-editorial font-bold text-base text-stone-900">目前條件下沒有符合的餐廳</h3>
+            <p class="text-xs text-stone-500">放寬幾個篩選條件，就能看到更多口袋名單。</p>
+            <button id="btn-empty-reset" type="button" class="px-5 py-2 rounded-full bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800 transition">
+              重設所有篩選
+            </button>
+          </div>
+        `;
+        document.getElementById('btn-empty-reset').addEventListener('click', () => {
+          state.selectedCurators = [];
+          state.selectedCustomTag = null;
+          resetNonCuratorFilters();
+          renderAll();
+        });
+        return;
+      }
+
+      container.innerHTML = list.map((r) => {
+        const isActive = state.activeRestaurantId === r.id;
+        const pStatus = state.pocketItems[r.id];
+        const isSaved = !!pStatus;
+        const isExpanded = !!state.expandedRecsMap[r.id];
+        const allRecs = getRecsForRestaurant(r.id);
+        const allOccasions = getOccasionsForRestaurant(r.id);
+
+        const sortedRecs = [...allRecs].sort((a, b) => {
+          const aHit = state.selectedCurators.includes(a.curator_id) ? 1 : 0;
+          const bHit = state.selectedCurators.includes(b.curator_id) ? 1 : 0;
+          return bHit - aHit;
+        });
+        const visibleRecs = isExpanded ? sortedRecs : sortedRecs.slice(0, 1);
+        const hiddenRecs = sortedRecs.slice(1);
+        const hiddenNames = hiddenRecs.map(x => getCurator(x.curator_id)?.name).filter(Boolean).join('、');
+
+        const hlPrice = state.selectedPrice === r.price_tier ? 'text-orange-800 font-bold bg-orange-50 px-1.5 py-0.5 rounded' : 'text-stone-700 font-medium';
+        const hlBooking = state.selectedBooking === r.booking ? 'text-orange-800 font-bold bg-orange-50 px-1.5 py-0.5 rounded' : (r.booking === '預約制/極難訂' ? 'text-amber-700 font-medium' : '');
+        const hlCuisine = state.selectedCuisines.includes(r.cuisine) ? `<span class="text-orange-800 font-bold bg-orange-50 px-1.5 py-0.5 rounded">${r.cuisine}</span><span>·</span>` : '';
+
+        return `
+          <article id="card-${r.id}" data-rest-id="${r.id}"
+            class="rest-card editorial-card rounded-lg p-5 sm:p-6 transition-all cursor-pointer ${isActive ? 'ring-2 ring-[#1e352b]/35' : ''}">
+
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <h3 class="font-serif-editorial font-bold text-lg sm:text-xl text-[#2a201b] leading-snug hover:text-[#9e3b24] transition">${r.name}</h3>
+                <div class="flex items-center gap-1.5 flex-wrap text-xs text-[#8a796e] mt-1">
+                  <span class="text-[#5a4a40] font-medium">${r.district}</span>
+                  <span class="text-[#c8a878]">·</span>
+                  ${hlCuisine}
+                  <span class="${hlPrice}">${r.price_tier}</span>
+                  <span class="text-[#c8a878]">·</span>
+                  <span class="${hlBooking}">${r.booking}</span>
+                  <span class="text-[#c8a878]">·</span>
+                  <span class="text-[#9a8b80]">★${r.google_rating}</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-save-id="${r.id}"
+                  class="btn-save stop-prop tap-press inline-flex items-center gap-1 px-3 py-1.5 rounded-md border text-xs font-semibold ${lastStampedId === r.id ? 'anim-stamp' : ''} ${isSaved ? 'bg-[#f7ece4] border-[#9e3b24]/60 text-[#9e3b24] shadow-[inset_0_0_0_1px_rgba(158,59,36,0.18)]' : 'bg-[#fffdf8] border-[#c8b698] text-[#5a4a40] hover:bg-[#f5efe6]'}">
+                  <i data-lucide="bookmark" class="w-3.5 h-3.5 ${isSaved ? 'fill-[#9e3b24] text-[#9e3b24]' : ''}"></i>
+                  <span>${isSaved ? '已記下' : '記下來'}</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-4 space-y-3.5">
+              ${visibleRecs.map((rec) => {
+                const curator = getCurator(rec.curator_id) || { name: '未知推薦人', initials: '?', color: 'bg-[#6e5f56]' };
+                const channel = getChannel(rec.channel_id) || { name: '來源' };
+                const hlCh = 'text-[#8a796e]';
+                return `
+                  <div class="pl-4 border-l-2 border-[#c8a878]/75 space-y-1.5">
+                    <div class="flex items-center gap-1.5 text-sm font-bold text-[#b35234] leading-snug">
+                      <span>必點：${rec.dish}</span>
+                    </div>
+                    <p class="text-[13px] sm:text-sm text-[#574941] leading-relaxed">${rec.quote}</p>
+                    <div class="flex items-center justify-between gap-2 pt-1 text-[11px]">
+                      <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="w-4 h-4 rounded-full ${curator.color} text-[#fffdfa] text-[8px] font-bold flex items-center justify-center shrink-0">${curator.initials}</span>
+                        <span class="font-semibold text-[#3f322b] truncate">${curator.name}</span>
+                        <span class="${hlCh} truncate">via ${channel.name} · ${rec.date}</span>
+                      </div>
+                      <a href="${rec.url}" target="_blank" rel="noopener noreferrer"
+                        class="stop-prop shrink-0 inline-flex items-center gap-0.5 text-[#9a8b80] hover:text-[#b35234] transition">
+                        <span>原出處</span>
+                        <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                      </a>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+
+              ${allRecs.length >= 2 ? `
+                <button type="button" data-expand-id="${r.id}"
+                  class="btn-expand stop-prop inline-flex items-center gap-1.5 text-xs font-semibold text-[#b35234] hover:text-[#8e3f27] pl-4 transition">
+                  <span>${isExpanded ? '收合其他推薦 ▴' : `＋ 還有 ${hiddenRecs.length} 筆推薦（${hiddenNames}）▾`}</span>
+                </button>
+              ` : ''}
+            </div>
+
+            ${(isSaved && (state.personalNotes[r.id] || getTagsForRestaurant(r.id).length > 0)) ? `
+              <div class="note-paper-slip mt-3.5 px-3 py-2 rounded-r-md text-xs text-[#3f322b] flex items-start gap-2">
+                <span class="shrink-0 font-bold text-[#9e6f21]">筆記</span>
+                <div class="flex flex-wrap items-center gap-1.5 leading-relaxed">
+                  ${state.personalNotes[r.id] ? `<span>${state.personalNotes[r.id]}</span>` : ''}
+                  ${getTagsForRestaurant(r.id).map(t => `<span class="px-1.5 py-0.5 rounded bg-[#9e3b24]/10 text-[#9e3b24] font-semibold text-[11px]">${t}</span>`).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="mt-4 pt-3 border-t gold-hairline flex items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${allOccasions.map(o => {
+                  const hit = state.selectedOccasions.includes(o);
+                  return `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium ${hit ? 'bg-[#1e352b] text-[#fffdf8] font-bold' : 'bg-[#f4eee4] text-[#6e5f56]'}">${o}</span>`;
+                }).join('')}
+              </div>
+
+              <button type="button" data-detail-id="${r.id}"
+                class="btn-detail stop-prop tap-press shrink-0 inline-flex items-center gap-0.5 px-2.5 py-1.5 -mr-1.5 rounded-md text-xs font-bold text-[#1e352b] hover:bg-[#f5efe6] hover:text-[#9e3b24]">
+                <span>查看詳情</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+
+      container.querySelectorAll('.rest-card').forEach(card => {
+        const rid = card.getAttribute('data-rest-id');
+        card.addEventListener('mouseenter', () => setMarkerHover(rid, true));
+        card.addEventListener('mouseleave', () => setMarkerHover(rid, false));
+      });
+    }
+
+    function renderAll() {
+      renderTabState();
+      if (state.activeTab === 'admin') return;
+      const list = getFilteredRestaurants();
+      renderCustomHashtagsBar();
+      renderCuratorStrip();
+      renderCuratorSpotlight();
+      renderActiveChips();
+      renderCards(list);
+      renderMapMarkers(list);
+      document.getElementById('wishlist-badge').textContent = state.wishlist.length;
+    }
+
+    function switchMainTab(tab) {
+      state.activeTab = tab;
+      renderAll();
+      triggerEnterAnimation(tab === 'admin' ? document.getElementById('view-admin') : document.getElementById('cards-container'));
+      if (tab !== 'admin' && map) {
+        setTimeout(() => {
+          map.invalidateSize();
+          fitMapToRestaurants(getFilteredRestaurants());
+        }, 120);
+      }
+    }
+
+    // ==================== JUMP SEARCH AUTOCOMPLETE (SEPARATED FROM FILTER!) ====================
+    function renderSearchDropdown(query) {
+      const dd = document.getElementById('search-dropdown');
+      const trimmed = query.trim();
+      if (!trimmed) { dd.classList.add('hidden'); return; }
+      const qNorm = normalizeText(trimmed);
+
+      const matchedCurators = state.curators.filter(c => normalizeText(c.name + c.aliases.join('') + c.title).includes(qNorm));
+      const matchedRests = state.restaurants.filter(r => normalizeText(r.name + r.district + r.cuisine + getRecsForRestaurant(r.id).map(x => x.dish).join('')).includes(qNorm));
+
+      let html = '';
+      if (matchedCurators.length > 0) {
+        html += `<div class="px-4 py-2 text-[11px] font-semibold text-[#8a796e] bg-[#f8f3eb]">找名人餐桌</div>`;
+        matchedCurators.forEach(c => {
+          const total = new Set(state.recommendations.filter(rec => rec.curator_id === c.id).map(rec => rec.restaurant_id)).size;
+          html += `
+            <button type="button" data-jump-curator="${c.id}" class="jump-curator w-full px-4 py-3 flex items-center justify-between gap-3 hover:bg-stone-50 text-left transition border-b border-stone-100 last:border-b-0">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-8 h-8 rounded-full ${c.color} text-white text-[11px] font-bold flex items-center justify-center shrink-0">${c.initials}</span>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-stone-900 truncate">${c.name}</div>
+                  <div class="text-[11px] text-stone-500 truncate">${c.title}</div>
+                </div>
+              </div>
+              <span class="shrink-0 inline-flex items-center gap-0.5 px-3 py-1 rounded-full bg-stone-900 text-white text-[11px] font-semibold">
+                看清單 (${total}) ›
+              </span>
+            </button>
+          `;
+        });
+      }
+
+      if (matchedRests.length > 0) {
+        html += `<div class="px-4 py-2 text-[11px] font-semibold text-[#8a796e] bg-[#f8f3eb]">找餐廳</div>`;
+        matchedRests.slice(0, 5).forEach(r => {
+          html += `
+            <button type="button" data-jump-rest="${r.id}" class="jump-rest w-full px-4 py-3 flex items-center justify-between gap-3 hover:bg-stone-50 text-left transition border-b border-stone-100 last:border-b-0">
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-stone-900 truncate">${r.name}</div>
+                <div class="text-[11px] text-stone-500">${r.district} · ${r.price_tier} · ${r.booking}</div>
+              </div>
+              <span class="shrink-0 text-xs font-semibold text-orange-700">查看餐廳 ›</span>
+            </button>
+          `;
+        });
+      }
+
+      if (matchedCurators.length === 0 && matchedRests.length === 0) {
+        html = `
+          <div class="p-5 text-center space-y-3">
+            <div class="text-xs text-stone-600">尚未收錄「<strong class="text-stone-900">${trimmed}</strong>」的名單</div>
+            <button type="button" id="btn-wish-from-search" class="w-full py-2.5 px-4 rounded-full bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold transition">
+              許願收錄「${trimmed}」
+            </button>
+          </div>
+        `;
+      }
+
+      dd.innerHTML = html;
+      dd.classList.remove('hidden');
+
+      const searchInput = document.getElementById('search-input');
+      const dismissSearch = () => {
+        searchInput.value = '';
+        searchInput.blur();
+        document.getElementById('btn-clear-search').classList.add('hidden');
+        dd.classList.add('hidden');
+      };
+
+      dd.querySelectorAll('.jump-curator').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = btn.getAttribute('data-jump-curator');
+          // Enter dedicated Curator Spotlight view (preserves other active filters or lets user add more!)
+          state.selectedCurators = [cid];
+          dismissSearch();
+          renderAll();
+          const filtered = getFilteredRestaurants();
+          fitMapToRestaurants(filtered);
+          triggerEnterAnimation(document.getElementById('cards-container'));
+          const c = getCurator(cid);
+          if (c) showToast(`已定位至 ${c.name} 的 ${filtered.length} 家私房名單`);
+        });
+      });
+
+      dd.querySelectorAll('.jump-rest').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const rid = btn.getAttribute('data-jump-rest');
+          dismissSearch();
+          openDetailDrawer(rid);
+        });
+      });
+
+      const wishBtn = document.getElementById('btn-wish-from-search');
+      if (wishBtn) {
+        wishBtn.addEventListener('click', () => {
+          addWishlistItem(trimmed);
+          dismissSearch();
+        });
+      }
+    }
+
+    // ==================== WISHLIST & LINE SHARE ====================
+    function addWishlistItem(name) {
+      const clean = name.trim();
+      if (!clean) return;
+      const norm = normalizeText(clean);
+      const existing = state.wishlist.find(w => normalizeText(w.name).includes(norm) || norm.includes(normalizeText(w.name).slice(0, 2)));
+      if (existing) {
+        existing.votes += 1;
+        existing.voted = true;
+        showToast(`已幫「${existing.name}」投票（目前 ${existing.votes} 票）`);
+      } else {
+        state.wishlist.unshift({ id: 'w_' + Date.now(), name: clean, votes: 1, voted: true });
+        showToast(`已將「${clean}」加入許願池`);
+      }
+      renderWishlistModal();
+      document.getElementById('wishlist-badge').textContent = state.wishlist.length;
+    }
+
+    function renderWishlistModal() {
+      const container = document.getElementById('wishlist-list');
+      const sorted = [...state.wishlist].sort((a, b) => b.votes - a.votes);
+      container.innerHTML = sorted.map((w, i) => `
+        <div class="flex items-center justify-between p-3 rounded-xl bg-stone-50">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-xs font-bold text-stone-400 w-4">${i + 1}</span>
+            <span class="text-sm font-semibold text-stone-800 truncate">${w.name}</span>
+          </div>
+          <button type="button" data-vote-id="${w.id}"
+            class="btn-vote-wish px-3 py-1 rounded-full text-xs font-semibold border transition ${w.voted ? 'bg-orange-50 border-orange-300 text-orange-800' : 'bg-white border-stone-200 text-stone-700 hover:bg-stone-100'}">
+            ▲ ${w.votes}
+          </button>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.btn-vote-wish').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = state.wishlist.find(x => x.id === btn.getAttribute('data-vote-id'));
+          if (!item) return;
+          item.votes += item.voted ? -1 : 1;
+          item.voted = !item.voted;
+          renderWishlistModal();
+        });
+      });
+    }
+
+    function copyProposalToClipboard() {
+      const list = getFilteredRestaurants().slice(0, 3);
+      if (list.length === 0) { showToast('目前沒有可分享的餐廳清單'); return; }
+      const lines = ['🍽️ 本次聚餐候選（來自彈牙信任地圖）：', ''];
+      list.forEach((r, i) => {
+        const recs = getRecsForRestaurant(r.id);
+        const names = recs.map(x => getCurator(x.curator_id)?.name).filter(Boolean).join('、');
+        lines.push(`${i + 1}. ${r.name}（${r.district}｜${r.price_tier}｜${r.booking}）`);
+        lines.push(`   必點：${recs[0]?.dish || ''}｜推薦：${names}`);
+        lines.push(`   地圖：${r.map_url}`);
+      });
+      copyTextWithFallback(lines.join('\n'), `已複製前 ${list.length} 家提案給 LINE`);
+    }
+
+    // ==================== ADMIN SAMPLES ====================
+    const SAMPLES = {
+      1: {
+        url: 'https://www.instagram.com/al.dente.life/',
+        transcript: 'Henry：如果有一群朋友從國外來台北聚餐，想吃很有特色又不貴的中菜，你推哪一家？\n受訪藝人（示範）：我一定帶他們去延吉街的秦味館！手撕羊肉泡饃超好玩，而且蒙古炸奶豆腐每個人吃過都會驚呼！',
+        parsed: {
+          person: '示範受訪藝人', channel: 'CH-001', restaurant: '秦味館',
+          cuisine: '台菜/中式合菜', occasion: '帶外國朋友', booking: '建議訂位',
+          price: '$300–$800', area: 'daan', dish: '手撕羊肉泡饃、蒙古炸奶豆腐',
+          quote: '「國外朋友來台北聚餐一定帶去秦味館，手撕泡饃好玩，炸奶豆腐吃過都會驚呼！」'
+        }
+      },
+      2: {
+        url: 'https://www.instagram.com/al.dente.life/',
+        transcript: 'Henry：你下班半夜最常吃或宿醉必吃哪一家？\nChef Richie（示範）：宿醉一定去大安區吃老張牛肉麵，半筋半肉加很多酸菜跟牛油，湯頭超濃喝完馬上醒！免訂位大概兩三百塊。',
+        parsed: {
+          person: 'Chef Richie（示範）', channel: 'CH-001', restaurant: '老張牛肉麵（示範入庫）',
+          cuisine: '小吃/麵飯', occasion: '深夜宵夜/宿醉', booking: '現場免訂',
+          price: '$300 以下', area: 'daan', dish: '半筋半肉牛肉麵、酸菜加牛油',
+          quote: '「宿醉一定要吃半筋半肉加酸菜跟牛油，湯頭超濃喝完馬上醒！」'
+        }
+      }
+    };
+    let lastSample = null;
+
+    // ==================== INIT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      initMap();
+      renderAll();
+      renderFilterDrawer();
+      renderWishlistModal();
+      lucide.createIcons();
+
+      // Rock-solid delegated click handler for restaurant cards (fixes intermittent mobile click miss)
+      document.getElementById('cards-container').addEventListener('click', (e) => {
+        const saveBtn = e.target.closest('.btn-save');
+        if (saveBtn) {
+          e.stopPropagation();
+          handleToggleSave(saveBtn.getAttribute('data-save-id'));
+          return;
+        }
+        const expandBtn = e.target.closest('.btn-expand');
+        if (expandBtn) {
+          e.stopPropagation();
+          const rid = expandBtn.getAttribute('data-expand-id');
+          state.expandedRecsMap[rid] = !state.expandedRecsMap[rid];
+          renderCards(getFilteredRestaurants());
+          return;
+        }
+        const detailBtn = e.target.closest('.btn-detail');
+        if (detailBtn) {
+          e.stopPropagation();
+          openDetailDrawer(detailBtn.getAttribute('data-detail-id'));
+          return;
+        }
+        if (e.target.closest('a')) return;
+        const card = e.target.closest('.rest-card');
+        if (card) {
+          openDetailDrawer(card.getAttribute('data-rest-id'));
+        }
+      });
+
+      // Undo toast & Confirm Unsave Modal handlers
+      document.getElementById('btn-toast-undo').addEventListener('click', () => {
+        if (typeof lastUndoHandler === 'function') {
+          const fn = lastUndoHandler;
+          lastUndoHandler = null;
+          fn();
+        }
+      });
+      document.getElementById('btn-cancel-unsave').addEventListener('click', () => {
+        pendingUnsaveId = null;
+        document.getElementById('confirm-unsave-modal').classList.add('hidden');
+      });
+      document.getElementById('btn-confirm-unsave').addEventListener('click', () => {
+        const rid = pendingUnsaveId;
+        pendingUnsaveId = null;
+        document.getElementById('confirm-unsave-modal').classList.add('hidden');
+        if (rid) executeRemoveFromPocket(rid);
+      });
+
+      // Mobile List / Map Toggle with smooth crossfade & auto-fit map
+      document.getElementById('btn-mobile-view-toggle').addEventListener('click', () => {
+        state.mobileView = state.mobileView === 'list' ? 'map' : 'list';
+        renderTabState();
+        if (state.mobileView === 'map') {
+          triggerEnterAnimation(document.getElementById('map-col'));
+          if (map) {
+            setTimeout(() => {
+              map.invalidateSize();
+              fitMapToRestaurants(getFilteredRestaurants());
+            }, 90);
+          }
+        } else {
+          triggerEnterAnimation(document.getElementById('cards-container'));
+        }
+      });
+
+      // Tabs & Admin
+      document.getElementById('tab-explore').addEventListener('click', () => switchMainTab('explore'));
+      document.getElementById('tab-pocket').addEventListener('click', () => switchMainTab('pocket'));
+      document.getElementById('btn-toggle-admin').addEventListener('click', () => switchMainTab(state.activeTab === 'admin' ? 'explore' : 'admin'));
+      document.getElementById('btn-back-front').addEventListener('click', () => switchMainTab('explore'));
+
+
+
+      // Detail Drawer backdrop close
+      document.getElementById('detail-drawer').addEventListener('click', (e) => {
+        if (e.target.id === 'detail-drawer') closeDetailDrawer();
+      });
+
+      // Filter Drawer (smooth slide + auto-fit map on apply)
+      document.getElementById('btn-open-filters').addEventListener('click', openFilterDrawer);
+      document.getElementById('btn-close-filters').addEventListener('click', closeFilterDrawer);
+      document.getElementById('filter-drawer').addEventListener('click', (e) => {
+        if (e.target.id === 'filter-drawer') closeFilterDrawer();
+      });
+      document.getElementById('btn-drawer-apply').addEventListener('click', () => {
+        closeFilterDrawer();
+        fitMapToRestaurants(getFilteredRestaurants());
+        triggerEnterAnimation(document.getElementById('cards-container'));
+      });
+      document.getElementById('btn-logic-or').addEventListener('click', () => {
+        state.curatorMatchMode = 'or';
+        renderFilterDrawer();
+        renderAll();
+      });
+      document.getElementById('btn-logic-and').addEventListener('click', () => {
+        state.curatorMatchMode = 'and';
+        renderFilterDrawer();
+        renderAll();
+      });
+      document.getElementById('btn-drawer-reset').addEventListener('click', () => {
+        state.selectedCurators = [];
+        state.drawerCuratorQuery = '';
+        document.getElementById('drawer-curator-search').value = '';
+        resetNonCuratorFilters();
+        renderFilterDrawer();
+        renderAll();
+      });
+      document.getElementById('drawer-curator-search').addEventListener('input', (e) => {
+        state.drawerCuratorQuery = e.target.value;
+        renderFilterDrawer();
+      });
+
+      // Top Jump Search (DOES NOT filter background list while typing!)
+      const searchInput = document.getElementById('search-input');
+      const clearBtn = document.getElementById('btn-clear-search');
+      searchInput.addEventListener('input', (e) => {
+        const val = e.target.value;
+        clearBtn.classList.toggle('hidden', !val);
+        renderSearchDropdown(val);
+      });
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        clearBtn.classList.add('hidden');
+        document.getElementById('search-dropdown').classList.add('hidden');
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#search-input') && !e.target.closest('#search-dropdown')) {
+          document.getElementById('search-dropdown').classList.add('hidden');
+        }
+      });
+
+      // LINE & Map reset
+      document.getElementById('btn-copy-line').addEventListener('click', copyProposalToClipboard);
+      document.getElementById('btn-fit-map').addEventListener('click', () => {
+        state.activeRestaurantId = null;
+        state.previewRestaurantId = null;
+        if (map) map.setView([25.046, 121.545], 13);
+        renderAll();
+      });
+
+      // Wishlist & Pro modals
+      document.getElementById('btn-open-wishlist').addEventListener('click', () => {
+        renderWishlistModal();
+        document.getElementById('wishlist-modal').classList.remove('hidden');
+      });
+      document.getElementById('btn-close-wishlist').addEventListener('click', () => document.getElementById('wishlist-modal').classList.add('hidden'));
+      document.getElementById('btn-add-wishlist').addEventListener('click', () => {
+        const inp = document.getElementById('wishlist-new-input');
+        addWishlistItem(inp.value);
+        inp.value = '';
+      });
+      document.getElementById('btn-close-pro').addEventListener('click', () => document.getElementById('pro-modal').classList.add('hidden'));
+      document.getElementById('btn-unlock-demo').addEventListener('click', () => {
+        state.proUnlocked = true;
+        document.getElementById('pro-modal').classList.add('hidden');
+        showToast('已解鎖無上限口袋名單（Demo）');
+        renderAll();
+      });
+
+      // Admin samples & publish
+      document.getElementById('btn-sample-1').addEventListener('click', () => {
+        lastSample = 1;
+        document.getElementById('ingest-url').value = SAMPLES[1].url;
+        document.getElementById('ingest-transcript').value = SAMPLES[1].transcript;
+        showToast('已載入範例 1，請點「執行 AI 自動擷取」');
+      });
+      document.getElementById('btn-sample-2').addEventListener('click', () => {
+        lastSample = 2;
+        document.getElementById('ingest-url').value = SAMPLES[2].url;
+        document.getElementById('ingest-transcript').value = SAMPLES[2].transcript;
+        showToast('已載入範例 2，請點「執行 AI 自動擷取」');
+      });
+      document.getElementById('btn-run-ai').addEventListener('click', () => {
+        const text = document.getElementById('ingest-transcript').value.trim();
+        if (!text) { showToast('請先貼上逐字稿或點擊示範'); return; }
+        const data = (lastSample && text === SAMPLES[lastSample].transcript) ? SAMPLES[lastSample].parsed : {
+          person: '自訂受訪嘉賓', channel: 'CH-001', restaurant: '新擷取餐廳',
+          cuisine: '台菜/中式合菜', occasion: '朋友聚餐', booking: '建議訂位',
+          price: '$300–$800', area: 'daan', dish: '招牌料理', quote: `「${text.slice(0, 50)}」`
+        };
+        document.getElementById('rev-person').value = data.person;
+        document.getElementById('rev-channel').value = data.channel;
+        document.getElementById('rev-restaurant').value = data.restaurant;
+        document.getElementById('rev-cuisine').value = data.cuisine;
+        document.getElementById('rev-occasion').value = data.occasion;
+        document.getElementById('rev-booking').value = data.booking;
+        document.getElementById('rev-price').value = data.price;
+        document.getElementById('rev-area').value = data.area;
+        document.getElementById('rev-dish').value = data.dish;
+        document.getElementById('rev-quote').value = data.quote;
+        const b = document.getElementById('ai-status-badge');
+        b.textContent = 'AI 擷取完成';
+        b.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+        showToast('AI 已完成欄位對齊');
+      });
+
+      document.getElementById('btn-publish').addEventListener('click', () => {
+        const personName = document.getElementById('rev-person').value.trim();
+        const restName = document.getElementById('rev-restaurant').value.trim();
+        if (!personName || !restName) { showToast('請先執行 AI 擷取或填寫推薦主體與餐廳名'); return; }
+
+        let curator = state.curators.find(c => normalizeText(c.name) === normalizeText(personName));
+        if (!curator) {
+          curator = {
+            id: 'CUR_' + Date.now(), name: personName, entity_type: '個人',
+            title: 'al.dente.life 訪談嘉賓', initials: personName.slice(0, 2).toUpperCase(),
+            color: 'bg-indigo-700', aliases: [personName]
+          };
+          state.curators.push(curator);
+        }
+
+        let rest = state.restaurants.find(r => normalizeText(r.name) === normalizeText(restName));
+        if (!rest) {
+          const areaObj = AREA_COORDS[document.getElementById('rev-area').value] || AREA_COORDS.daan;
+          rest = {
+            id: 'REST_' + Date.now(), name: restName, district: areaObj.label,
+            address: `臺北市${areaObj.label}（由後台審核新增）`, phone: '依 Google 地點資訊為準',
+            hours: '依 Google 地點營業資訊為準', website: null,
+            coords: [areaObj.coords[0] + 0.0012, areaObj.coords[1] + 0.0012],
+            cuisine: document.getElementById('rev-cuisine').value,
+            price_tier: document.getElementById('rev-price').value,
+            booking: document.getElementById('rev-booking').value,
+            google_rating: 4.5, google_reviews: 280,
+            map_url: 'https://maps.google.com/maps?q=' + encodeURIComponent(restName + ' 台北')
+          };
+          state.restaurants.unshift(rest);
+        }
+
+        state.recommendations.unshift({
+          id: 'REC_' + Date.now(), restaurant_id: rest.id, curator_id: curator.id,
+          channel_id: document.getElementById('rev-channel').value,
+          occasions: [document.getElementById('rev-occasion').value],
+          dish: document.getElementById('rev-dish').value.trim() || '招牌推薦',
+          quote: document.getElementById('rev-quote').value.trim() || '「訪談中親口推薦。」',
+          date: '2026', url: document.getElementById('ingest-url').value.trim() || 'https://www.instagram.com/al.dente.life/'
+        });
+
+        state.selectedCurators = [];
+        resetNonCuratorFilters();
+        switchMainTab('explore');
+        openDetailDrawer(rest.id);
+        showToast(`已發布「${rest.name}」（共 ${getRecsForRestaurant(rest.id).length} 筆推薦）`);
+      });
+
+      // Production Account Modal & Footer Feedback
+      const accModal = document.getElementById('account-modal');
+      document.getElementById('btn-account').addEventListener('click', () => {
+        renderAccountModal();
+        accModal.classList.remove('hidden');
+        lucide.createIcons();
+      });
+      document.getElementById('btn-close-account').addEventListener('click', () => accModal.classList.add('hidden'));
+      accModal.addEventListener('click', (e) => { if (e.target === accModal) accModal.classList.add('hidden'); });
+
+      document.getElementById('btn-footer-feedback').addEventListener('click', () => {
+        const formUrl = (window.APP_CONFIG && window.APP_CONFIG.FEEDBACK_FORM_URL || '').trim();
+        if (formUrl) {
+          window.open(formUrl, '_blank', 'noopener,noreferrer');
+        } else {
+          document.getElementById('wishlist-modal').classList.remove('hidden');
+          showToast('可透過許願池回報，或在正式部署設定中填入聯繫表單網址');
+        }
+      });
+
+      initProductionServices();
+    });
+  </script>
+</body>
+</html>
