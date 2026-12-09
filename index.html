@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>彈牙餐桌誌｜不業配的個人品味餐廳指南</title>
+  <title>對味餐桌誌｜不業配的個人品味餐廳指南</title>
   <meta name="description" content="整理公開訪談與具名評鑑的台北真實餐廳名單，依信任的名人、吃飯情境與預算挑好店，建立你的私房筆記與主題清單。" />
   <meta name="theme-color" content="#1e352b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="彈牙餐桌誌" />
+  <meta name="apple-mobile-web-app-title" content="對味餐桌誌" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="彈牙餐桌誌｜不業配的個人品味餐廳指南" />
+  <meta property="og:title" content="對味餐桌誌｜不業配的個人品味餐廳指南" />
   <meta property="og:description" content="跳過假評論與業配文，直接跟著信任的主廚、創作者與評審挑餐廳。" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -169,12 +169,12 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2">
       <!-- Brand (Hidden small icon on ultra-narrow mobile so tabs never clip) -->
       <div class="hidden sm:flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 rounded-md bg-[#9e3b24] text-[#fffdf8] border border-[#b89867]/70 flex items-center justify-center font-italian-italic font-semibold text-base shrink-0">
-          al.
+        <div class="w-8 h-8 rounded-md bg-[#9e3b24] text-[#fffdf8] border border-[#b89867]/70 flex items-center justify-center font-serif-editorial font-bold text-[11px] tracking-tight shrink-0">
+          對味
         </div>
         <div class="min-w-0 hidden md:block">
-          <h1 class="font-serif-editorial font-bold text-base text-[#fffdf8] leading-tight truncate">彈牙餐桌誌</h1>
-          <p class="text-[10px] tracking-widest uppercase text-[#c8b89d] truncate">La Tavola · Taipei</p>
+          <h1 class="font-serif-editorial font-bold text-base text-[#fffdf8] leading-tight truncate">對味餐桌誌</h1>
+          <p class="text-[10px] tracking-widest text-[#c8b89d] truncate">Duiwei · Taipei</p>
         </div>
       </div>
 
@@ -233,7 +233,7 @@
       <!-- Italian Paper Menu Double-Rule Masthead -->
       <div id="editorial-greeting" class="menu-double-rule py-3.5 px-1 flex flex-col sm:flex-row sm:items-end justify-between gap-1">
         <div>
-          <div class="font-italian-italic text-sm tracking-wide text-[#9e3b24]">La Tavola · 台北私房餐桌指南</div>
+          <div class="font-italian-italic text-sm tracking-wide text-[#9e3b24]">Duiwei · 台北私藏餐桌指南</div>
           <h2 class="font-serif-editorial text-xl sm:text-2xl font-bold text-[#1e352b] tracking-tight mt-0.5">今晚，想跟著誰的味蕾走？</h2>
         </div>
         <p class="text-xs text-[#6e5f56]">不藏私的訪談名單，跳過假評論直接挑好店</p>
@@ -318,7 +318,7 @@
             內部營運後台（正式版僅限管理員登入）
           </div>
           <h2 class="font-serif-editorial text-lg font-bold">AI 訪談影片入庫審核台</h2>
-          <p class="text-xs text-stone-400">貼上 al.dente.life 訪談逐字稿，AI 擷取後 30 秒審核即可寫入前台地圖。</p>
+          <p class="text-xs text-stone-400">貼上公開訪談逐字稿，AI 擷取後 30 秒審核即可寫入前台地圖。</p>
         </div>
         <button id="btn-back-front" type="button" class="shrink-0 px-4 py-2 rounded-full bg-white text-stone-900 text-xs font-bold hover:bg-stone-100 transition">
           ← 返回前台
@@ -342,7 +342,7 @@
           <div class="space-y-3">
             <div>
               <label for="ingest-url" class="block text-xs font-semibold text-stone-700 mb-1">原始出處連結</label>
-              <input id="ingest-url" type="text" placeholder="https://www.instagram.com/al.dente.life/"
+              <input id="ingest-url" type="text" placeholder="貼上公開訪談影片或文章網址"
                 class="w-full px-3 py-2 text-sm bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-stone-900/15" />
             </div>
             <div>
@@ -2579,7 +2579,7 @@
     function copyProposalToClipboard() {
       const list = getFilteredRestaurants().slice(0, 3);
       if (list.length === 0) { showToast('目前沒有可分享的餐廳清單'); return; }
-      const lines = ['🍽️ 本次聚餐候選（來自彈牙信任地圖）：', ''];
+      const lines = ['🍽️ 本次聚餐候選（來自對味餐桌誌）：', ''];
       list.forEach((r, i) => {
         const recs = getRecsForRestaurant(r.id);
         const names = recs.map(x => getCurator(x.curator_id)?.name).filter(Boolean).join('、');
@@ -2828,7 +2828,7 @@
         if (!curator) {
           curator = {
             id: 'CUR_' + Date.now(), name: personName, entity_type: '個人',
-            title: 'al.dente.life 訪談嘉賓', initials: personName.slice(0, 2).toUpperCase(),
+            title: '訪談推薦嘉賓', initials: personName.slice(0, 2).toUpperCase(),
             color: 'bg-indigo-700', aliases: [personName]
           };
           state.curators.push(curator);
