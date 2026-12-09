@@ -648,7 +648,7 @@
     // 正式上線時填入以下三個值即可啟用「即時讀取 Google Sheets」與「Supabase 帳號雲端同步」；
     // 留空時自動降級使用內建 14 家餐廳與本機 localStorage，開箱即用不報錯。
     window.APP_CONFIG = {
-      SHEETS_API_URL: '',    // 貼上 gas_sheets_api.gs 部署後的網頁應用程式網址（結尾為 /exec）
+      SHEETS_API_URL: 'https://script.google.com/macros/s/AKfycbzmp0edRe26XyYecSTUoa-_b27z93_t6ayU4PKYQad44l6tEQk6UO4sqtLIKw8pEESE9w/exec',    // 貼上 gas_sheets_api.gs 部署後的網頁應用程式網址（結尾為 /exec）
       SUPABASE_URL: '',      // 貼上 Supabase Project URL（例如 https://xxxx.supabase.co）
       SUPABASE_ANON_KEY: '', // 貼上 Supabase anon public key
       FEEDBACK_FORM_URL: ''  // 選填：Google Form 資訊回報或創作者聯繫表單網址
