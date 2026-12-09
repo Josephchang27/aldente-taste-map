@@ -649,8 +649,8 @@
     // 留空時自動降級使用內建 14 家餐廳與本機 localStorage，開箱即用不報錯。
     window.APP_CONFIG = {
       SHEETS_API_URL: 'https://script.google.com/macros/s/AKfycbzmp0edRe26XyYecSTUoa-_b27z93_t6ayU4PKYQad44l6tEQk6UO4sqtLIKw8pEESE9w/exec',    // 貼上 gas_sheets_api.gs 部署後的網頁應用程式網址（結尾為 /exec）
-      SUPABASE_URL: '',      // 貼上 Supabase Project URL（例如 https://xxxx.supabase.co）
-      SUPABASE_ANON_KEY: '', // 貼上 Supabase anon public key
+      SUPABASE_URL: 'https://bcidxsnoxmuyrwbydirc.supabase.co',      // 貼上 Supabase Project URL（例如 https://xxxx.supabase.co）
+      SUPABASE_ANON_KEY: 'sb_publishable_3zcTdB19JzCnB7IPW2j3EA_8EWG-HKy', // 貼上 Supabase anon public key
       FEEDBACK_FORM_URL: ''  // 選填：Google Form 資訊回報或創作者聯繫表單網址
     };
 
@@ -991,6 +991,19 @@
       }
     }
 
+    function formatMentionedDate(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return '';
+      if (/^\d{4}-\d{2}-\d{2}T/.test(s)) {
+        const d = new Date(s);
+        if (!isNaN(d.getTime())) {
+          const tw = new Date(d.getTime() + 8 * 60 * 60 * 1000);
+          return tw.getUTCFullYear() + '-' + String(tw.getUTCMonth() + 1).padStart(2, '0');
+        }
+      }
+      return s;
+    }
+
     async function syncFromGoogleSheets() {
       const apiUrl = (window.APP_CONFIG && window.APP_CONFIG.SHEETS_API_URL || '').trim();
       if (!apiUrl) return;
@@ -1052,7 +1065,7 @@
             occasions: String(rec.occasions || '').split(',').map(s => s.trim()).filter(Boolean),
             dish: rec.signature_dishes || '',
             quote: rec.quote && !String(rec.quote).startsWith('「') ? `「${rec.quote}」` : (rec.quote || ''),
-            date: String(rec.mentioned_date || ''),
+            date: formatMentionedDate(rec.mentioned_date),
             url: rec.source_url || 'https://www.instagram.com/al.dente.life/'
           }));
         }
@@ -1114,16 +1127,50 @@
       } else if (hasSupabase && sbClient) {
         body.innerHTML = `
           <p class="leading-relaxed">登入後，你目前在瀏覽器記下的 <strong>${getPocketCount()} 家私房筆記與主題清單</strong> 會自動合併並備份至個人雲端帳號，換手機或電腦都不會遺失。</p>
-          <button id="btn-google-login" type="button" class="w-full py-2.5 px-4 rounded-lg bg-[#1e352b] hover:bg-[#2b4a3c] text-white font-bold flex items-center justify-center gap-2 transition">
-            <span>使用 Google 帳號一鍵登入</span>
+          <form id="form-email-login" class="space-y-2 pt-1">
+            <input id="input-login-email" type="email" required placeholder="輸入你的 Email（免密碼收登入連結）"
+              class="w-full px-3 py-2.5 text-xs bg-white border border-[#c8b698] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1e352b]/25" />
+            <button id="btn-email-login" type="submit" class="w-full py-2.5 px-4 rounded-lg bg-[#1e352b] hover:bg-[#2b4a3c] text-white font-bold transition">
+              寄送 Email 登入連結
+            </button>
+          </form>
+          <div id="email-login-msg" class="hidden p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] leading-relaxed"></div>
+          <div class="relative flex items-center py-1">
+            <div class="flex-grow border-t border-[#d7c9b1]"></div>
+            <span class="shrink mx-2 text-[10px] text-[#8a796e]">或</span>
+            <div class="flex-grow border-t border-[#d7c9b1]"></div>
+          </div>
+          <button id="btn-google-login" type="button" class="w-full py-2 px-4 rounded-lg bg-[#f5efe6] hover:bg-[#ebe1d1] border border-[#c8b698] text-[#1e352b] font-semibold flex items-center justify-center gap-2 transition">
+            <span>使用 Google 帳號登入</span>
           </button>
         `;
+        document.getElementById('form-email-login').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const email = document.getElementById('input-login-email').value.trim();
+          const msgEl = document.getElementById('email-login-msg');
+          const btn = document.getElementById('btn-email-login');
+          if (!email) return;
+          btn.disabled = true;
+          btn.textContent = '寄送中...';
+          const { error } = await sbClient.auth.signInWithOtp({
+            email,
+            options: { emailRedirectTo: window.location.origin + window.location.pathname }
+          });
+          btn.disabled = false;
+          btn.textContent = '寄送 Email 登入連結';
+          if (error) {
+            showToast('寄送失敗：' + error.message);
+          } else {
+            msgEl.textContent = `✓ 已寄出登入連結到 ${email}，請去信箱點擊連結即可自動登入並同步筆記！`;
+            msgEl.classList.remove('hidden');
+          }
+        });
         document.getElementById('btn-google-login').addEventListener('click', async () => {
           const { error } = await sbClient.auth.signInWithOAuth({
             provider: 'google',
-            options: { redirectTo: window.location.href }
+            options: { redirectTo: window.location.origin + window.location.pathname }
           });
-          if (error) showToast('登入啟動失敗：' + error.message);
+          if (error) showToast('請先於 Supabase 開啟 Google 登入：' + error.message);
         });
       } else {
         body.innerHTML = `
