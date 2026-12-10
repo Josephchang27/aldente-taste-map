@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>對味餐桌誌｜不業配的個人品味餐廳指南</title>
-  <meta name="description" content="整理公開訪談與具名評鑑的台北真實餐廳名單，依信任的名人、吃飯情境與預算挑好店，建立你的私房筆記與主題清單。" />
+  <meta name="description" content="整理公開訪談與具名評鑑的全台灣真實餐廳名單，依信任的名人、吃飯情境與預算挑好店，建立你的私房筆記與主題清單。" />
   <meta name="theme-color" content="#1e352b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="對味餐桌誌" />
@@ -174,7 +174,7 @@
         </div>
         <div class="min-w-0 hidden md:block">
           <h1 class="font-serif-editorial font-bold text-base text-[#fffdf8] leading-tight truncate">對味餐桌誌</h1>
-          <p class="text-[10px] tracking-widest text-[#c8b89d] truncate">Duiwei · Taipei</p>
+          <p class="text-[10px] tracking-widest text-[#c8b89d] truncate">Duiwei · Taiwan</p>
         </div>
       </div>
 
@@ -233,7 +233,7 @@
       <!-- Italian Paper Menu Double-Rule Masthead -->
       <div id="editorial-greeting" class="menu-double-rule py-3.5 px-1 flex flex-col sm:flex-row sm:items-end justify-between gap-1">
         <div>
-          <div class="font-italian-italic text-sm tracking-wide text-[#9e3b24]">Duiwei · 台北私藏餐桌指南</div>
+          <div class="font-italian-italic text-sm tracking-wide text-[#9e3b24]">Duiwei · 台灣私藏餐桌指南</div>
           <h2 class="font-serif-editorial text-xl sm:text-2xl font-bold text-[#1e352b] tracking-tight mt-0.5">今晚，想跟著誰的味蕾走？</h2>
         </div>
         <p class="text-xs text-[#6e5f56]">不藏私的訪談名單，跳過假評論直接挑好店</p>
@@ -246,7 +246,7 @@
             <div class="relative flex items-center">
               <i data-lucide="search" class="w-4 h-4 text-[#8a796e] absolute left-3.5 pointer-events-none"></i>
               <input id="search-input" type="text" autocomplete="off"
-                placeholder="找餐廳或名人..."
+                placeholder="找餐廳、縣市或名人…"
                 class="w-full min-h-[44px] pl-10 pr-9 py-2 text-sm bg-[#fffdf8] text-[#27201c] placeholder-[#9a8b80] rounded-lg shadow-[0_2px_8px_rgba(30,53,43,0.06)] border border-[#c8b698] focus:outline-none focus:ring-2 focus:ring-[#1e352b]/20 focus:border-[#1e352b] transition" />
               <button id="btn-clear-search" type="button" class="hidden absolute right-3 p-1 text-[#8a796e] hover:text-[#1e352b]" aria-label="清除輸入">
                 <i data-lucide="x" class="w-4 h-4"></i>
@@ -254,6 +254,11 @@
             </div>
             <div id="search-dropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-[#fffdf8] rounded-lg border border-[#c8b698] shadow-[0_14px_36px_rgba(30,53,43,0.18)] z-40 overflow-hidden max-h-80 overflow-y-auto"></div>
           </div>
+
+          <select id="city-filter" aria-label="縣市"
+            class="shrink-0 min-h-[44px] max-w-[7rem] px-2 sm:px-3 rounded-lg bg-[#fffdf8] shadow-[0_2px_8px_rgba(30,53,43,0.06)] border border-[#c8b698] text-xs sm:text-sm font-semibold text-[#1e352b]">
+            <option value="">全部縣市</option>
+          </select>
 
           <button id="btn-open-filters" type="button"
             class="tap-press shrink-0 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#fffdf8] hover:bg-[#f8f2e7] shadow-[0_2px_8px_rgba(30,53,43,0.06)] border border-[#c8b698] text-xs sm:text-sm font-semibold text-[#1e352b] transition">
@@ -677,7 +682,7 @@
       '亨': '哼', '彈': '談', '牙': '芽',
       '保': '寶', '羅': '螺', '艾': '愛',
       '波': '伯', '味': '衛', '晶': '金',
-      '必': '畢', '比': '筆'
+      '必': '畢', '比': '筆', '臺': '台'
     };
 
     function normalizeText(str) {
@@ -688,6 +693,7 @@
       activeTab: 'explore',
       mobileView: 'list',
       selectedCustomTag: null,
+      selectedCity: '',
       selectedCurators: [],
       selectedOccasions: [],
       selectedCuisines: [],
@@ -721,7 +727,7 @@
 
       restaurants: [
         {
-          id: 'REST-001', name: 'Pang Taco 胖塔可（信義安和）', district: '大安區',
+          id: 'REST-001', name: 'Pang Taco 胖塔可（信義安和）', city: '台北市', district: '大安區',
           address: '106臺北市大安區通安里文昌街181號一樓', phone: '現場候位制（無提供電話訂位）',
           hours: '週日至週四 11:30–21:00｜週五、六 11:30–21:30',
           website: 'https://www.instagram.com/pangtaco.tw/',
@@ -729,7 +735,7 @@
           google_rating: 4.4, google_reviews: 1163, map_url: 'https://maps.google.com/maps?cid=3856788868594343583'
         },
         {
-          id: 'REST-002', name: '秦味館', district: '大安區',
+          id: 'REST-002', name: '秦味館', city: '台北市', district: '大安區',
           address: '106臺北市大安區車層里延吉街138巷2號', phone: '+886 2 8771 3288',
           hours: '週三至週日 11:30–14:30, 17:30–21:30｜週一、二公休',
           website: 'https://www.qinshanshi.com/',
@@ -737,7 +743,7 @@
           google_rating: 4.6, google_reviews: 4128, map_url: 'https://maps.google.com/maps?cid=17418538957750252833'
         },
         {
-          id: 'REST-003', name: '蘭花廳（台菜海鮮）- 兄弟大飯店', district: '松山區',
+          id: 'REST-003', name: '蘭花廳（台菜海鮮）- 兄弟大飯店', city: '台北市', district: '松山區',
           address: '105臺北市松山區中正里南京東路三段255號2-3樓', phone: '+886 2 2712 3456#2186',
           hours: '每日 11:00–14:30, 17:00–21:30',
           website: 'https://www.brotherhotel.com.tw/?us_portfolio=%E8%98%AD%E8%8A%B1%E5%BB%B3',
@@ -745,7 +751,7 @@
           google_rating: 4.1, google_reviews: 651, map_url: 'https://maps.google.com/maps?cid=14031474402046460241'
         },
         {
-          id: 'REST-004', name: '晶華軒 Silks House', district: '中山區',
+          id: 'REST-004', name: '晶華軒 Silks House', city: '台北市', district: '中山區',
           address: '104臺北市中山區康樂里中山北路二段39巷3號3樓', phone: '+886 2 2521 5000#3236',
           hours: '每日 11:30–14:30, 17:30–21:30',
           website: 'https://www.regenttaiwan.com/dining/silks-house',
@@ -753,7 +759,7 @@
           google_rating: 4.4, google_reviews: 1879, map_url: 'https://maps.google.com/maps?cid=16347100383529870780'
         },
         {
-          id: 'REST-005', name: 'INITA', district: '松山區',
+          id: 'REST-005', name: 'INITA', city: '台北市', district: '松山區',
           address: '105臺北市松山區八德路三段12巷52弄1號1樓', phone: '+886 2 2577 0886',
           hours: '週二至週六 18:45–22:00｜週日、一公休',
           website: 'http://inita.tw/',
@@ -761,7 +767,7 @@
           google_rating: 4.8, google_reviews: 249, map_url: 'https://maps.google.com/maps?cid=3085315042850353238'
         },
         {
-          id: 'REST-006', name: 'Impromptu by Paul Lee', district: '中山區',
+          id: 'REST-006', name: 'Impromptu by Paul Lee', city: '台北市', district: '中山區',
           address: '104臺北市中山區中山北路二段39巷3號B1（麗晶精品）', phone: '+886 2 2521 2518',
           hours: '週三至週六 18:00–22:30｜週日 17:30–22:00｜週一、二公休',
           website: 'http://www.impromptu.com.tw/',
@@ -769,7 +775,7 @@
           google_rating: 4.1, google_reviews: 840, map_url: 'https://maps.google.com/maps?cid=10131343573324698219'
         },
         {
-          id: 'REST-007', name: '巴生仔大馬料理店', district: '中正區',
+          id: 'REST-007', name: '巴生仔大馬料理店', city: '台北市', district: '中正區',
           address: '100臺北市中正區羅斯福路三段284巷13號1樓', phone: '+886 2 2368 3505',
           hours: '週一至週五 11:30–15:00, 17:00–20:30｜週末 11:30–20:30',
           website: null,
@@ -777,7 +783,7 @@
           google_rating: 4.6, google_reviews: 2399, map_url: 'https://maps.google.com/maps?cid=5133195346700782878'
         },
         {
-          id: 'REST-008', name: 'FRASSI', district: '中山區',
+          id: 'REST-008', name: 'FRASSI', city: '台北市', district: '中山區',
           address: '10491臺北市中山區金泰里樂群三路299號1樓', phone: '02 8502 6383',
           hours: '週二至週四 18:00–22:00｜週五、六 12:00–15:00, 18:00–22:00｜週日、一公休',
           website: 'http://www.frassi.com.tw/',
@@ -785,7 +791,7 @@
           google_rating: 4.6, google_reviews: 300, map_url: 'https://maps.google.com/maps?cid=11526505843274945887'
         },
         {
-          id: 'REST-009', name: 'EIKA 盈科', district: '大同區',
+          id: 'REST-009', name: 'EIKA 盈科', city: '台北市', district: '大同區',
           address: '103臺北市大同區大有里民樂街58號', phone: '+886 2 2550 6863',
           hours: '週三至週日 18:00–23:00｜週一、二公休',
           website: null,
@@ -793,7 +799,7 @@
           google_rating: 4.4, google_reviews: 147, map_url: 'https://maps.google.com/maps?cid=5012797334575982237'
         },
         {
-          id: 'REST-010', name: 'H&C 鮨', district: '大同區',
+          id: 'REST-010', name: 'H&C 鮨', city: '台北市', district: '大同區',
           address: '103臺北市大同區蓬萊里重慶北路三段37號1樓', phone: '+886 2 2595 0086',
           hours: '週一至週六 18:00–21:30｜週日公休',
           website: null,
@@ -801,7 +807,7 @@
           google_rating: 4.9, google_reviews: 111, map_url: 'https://maps.google.com/maps?cid=14402008988378971809'
         },
         {
-          id: 'REST-011', name: 'de nuit', district: '大安區',
+          id: 'REST-011', name: 'de nuit', city: '台北市', district: '大安區',
           address: '106臺北市大安區信義路四段175號', phone: '+886 2 2700 1958',
           hours: '週二至週四 18:00–22:30｜週五、六 11:30–15:00, 18:00–22:30｜週日、一公休',
           website: 'https://www.denuit.com.tw/',
@@ -809,7 +815,7 @@
           google_rating: 4.7, google_reviews: 587, map_url: 'https://maps.google.com/maps?cid=16216529995124386255'
         },
         {
-          id: 'REST-012', name: 'Bencotto', district: '松山區',
+          id: 'REST-012', name: 'Bencotto', city: '台北市', district: '松山區',
           address: '10548臺北市松山區敦化北路158號6樓', phone: '+886 2 2715 6668',
           hours: '每日 12:00–14:30, 17:30–22:00',
           website: 'https://www.mandarinoriental.com/zh-hk/taipei/songshan/dine/bencotto',
@@ -817,7 +823,7 @@
           google_rating: 4.4, google_reviews: 1468, map_url: 'https://maps.google.com/maps?cid=9294544972380689933'
         },
         {
-          id: 'REST-013', name: 'ZEA', district: '大安區',
+          id: 'REST-013', name: 'ZEA', city: '台北市', district: '大安區',
           address: '106臺北市大安區敦煌里仁愛路四段300巷20弄5號', phone: '僅提供 inline 線上預約（無電話訂位）',
           hours: '週三至週日 18:30–22:30｜週一、二公休',
           website: 'https://www.instagram.com/zea.tpe/',
@@ -825,7 +831,7 @@
           google_rating: 4.8, google_reviews: 327, map_url: 'https://maps.google.com/maps?cid=2879956493317178000'
         },
         {
-          id: 'REST-014', name: 'WILDWOOD 原木燒烤牛排海鮮餐廳', district: '信義區',
+          id: 'REST-014', name: 'WILDWOOD 原木燒烤牛排海鮮餐廳', city: '台北市', district: '信義區',
           address: '110臺北市信義區西村里松壽路9號4樓', phone: '+886 2 2722 8886',
           hours: '週日至週四 11:30–15:00, 17:30–21:30｜週五、六 11:30–15:00, 17:30–22:00',
           website: null,
@@ -1038,15 +1044,19 @@
             const old = existingById[r.restaurant_id] || {};
             const lat = parseFloat(r.lat);
             const lng = parseFloat(r.lng);
+            const city = String(r.city || '').trim().replace(/^臺/, '台') || '台北市';
+            const hasCoords = Number.isFinite(lat) && Math.abs(lat) <= 90
+              && Number.isFinite(lng) && Math.abs(lng) <= 180;
             return {
               id: r.restaurant_id,
               name: String(r.name || '').trim(),
+              city,
               district: r.district || '',
               address: r.address || '',
               phone: old.phone || '依 Google Maps 店家資訊為準',
               hours: old.hours || '依 Google Maps 營業時間為準',
               website: old.website || null,
-              coords: (!isNaN(lat) && !isNaN(lng)) ? [lat, lng] : (old.coords || [25.0414, 121.5531]),
+              coords: hasCoords ? [lat, lng] : (old.city === city ? old.coords : null),
               cuisine: r.cuisine_category || '台菜/中式合菜',
               price_tier: r.price_tier || '$300–$800',
               booking: r.booking_difficulty || '建議訂位',
@@ -1056,8 +1066,10 @@
             };
           });
         }
-        if (Array.isArray(data.recommendations) && data.recommendations.length > 0) {
-          state.recommendations = data.recommendations.map(rec => ({
+        if (Array.isArray(data.recommendations)) {
+          // Older exports omit status and already contain the published recommendations.
+          const published = data.recommendations.filter(rec => rec.status == null || String(rec.status).trim().toLowerCase() === 'published');
+          state.recommendations = published.map(rec => ({
             id: rec.rec_id,
             restaurant_id: rec.restaurant_id,
             curator_id: rec.curator_id,
@@ -1069,9 +1081,13 @@
             url: rec.source_url || 'https://www.instagram.com/al.dente.life/'
           }));
         }
+        const publishedCurators = new Set(getPublishedCurators().map(c => c.id));
+        state.selectedCurators = state.selectedCurators.filter(id => publishedCurators.has(id));
+        if (!state.restaurants.some(r => r.city === state.selectedCity)) state.selectedCity = '';
         sheetsLiveConnected = true;
         updateFooterSyncStatus();
         renderAll();
+        if (document.getElementById('filter-drawer').classList.contains('is-open')) renderFilterDrawer();
         fitMapToRestaurants(getFilteredRestaurants());
       } catch (err) {
         console.warn('Google Sheets API fallback to built-in data:', err);
@@ -1216,6 +1232,23 @@
     function getPocketCount() { return Object.keys(state.pocketItems).length; }
     function getCurator(id) { return state.curators.find(c => c.id === id); }
     function getChannel(id) { return state.channels.find(c => c.id === id); }
+    function getPublishedCurators() {
+      const curatorIds = new Set(state.recommendations.map(rec => rec.curator_id));
+      return state.curators.filter(c => curatorIds.has(c.id));
+    }
+
+    function restaurantLocation(r) {
+      return [r.city, r.district].filter(Boolean).join(' · ');
+    }
+
+    function restaurantLocationHtml(r) {
+      return escapeLocationHtml(restaurantLocation(r));
+    }
+
+    function escapeLocationHtml(value) {
+      return value.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
+    }
+
     function getRecsForRestaurant(restId) { return state.recommendations.filter(rec => rec.restaurant_id === restId); }
     function getOccasionsForRestaurant(restId) {
       const set = new Set();
@@ -1280,6 +1313,7 @@
 
     function getTotalFilterCount() {
       let n = state.selectedCurators.length + state.selectedOccasions.length + state.selectedCuisines.length;
+      if (state.selectedCity) n += 1;
       if (state.selectedPrice !== '全部') n += 1;
       if (state.selectedBooking !== '全部') n += 1;
       if (state.curatorMatchMode === 'and' && state.selectedCurators.length >= 2) n += 1;
@@ -1288,6 +1322,7 @@
 
     function getFilteredRestaurants() {
       return state.restaurants.filter(r => {
+        if (state.selectedCity && r.city !== state.selectedCity) return false;
         const recs = getRecsForRestaurant(r.id);
         const allOccasions = getOccasionsForRestaurant(r.id);
 
@@ -1434,7 +1469,7 @@
       try {
         const rest = state.restaurants.find(x => x.id === restId);
         const mapCol = document.getElementById('map-col');
-        if (rest && map && mapCol && mapCol.offsetParent !== null) {
+        if (rest?.coords && map && mapCol && mapCol.offsetParent !== null) {
           state.previewRestaurantId = restId;
           map.flyTo(rest.coords, 15, { animate: true, duration: 0.5 });
           renderMapMarkers(getFilteredRestaurants());
@@ -1463,21 +1498,24 @@
     }
 
     // Auto-center / zoom map to fit current filtered restaurants
-    function fitMapToRestaurants(list) {
+    function fitMapToRestaurants(list, fitCity = Boolean(state.selectedCity)) {
       const mapCol = document.getElementById('map-col');
-      if (!map || !list || list.length === 0 || !mapCol || mapCol.offsetParent === null) return;
-      try {
-      if (list.length === 1) {
-        const only = list[0];
+      if (!map || !mapCol || mapCol.offsetParent === null) return;
+      const withCoords = list.filter(r => r.coords);
+      if (withCoords.length === 0) return;
+      const options = { padding: [48, 48], maxZoom: 15, animate: true, duration: 0.6 };
+
+      if (fitCity) {
+        map.fitBounds(L.latLngBounds(withCoords.map(r => r.coords)), options);
+      } else if (withCoords.length === 1) {
+        const only = withCoords[0];
         state.activeRestaurantId = only.id;
         state.previewRestaurantId = only.id;
         map.flyTo(only.coords, 15, { animate: true, duration: 0.6 });
         renderMapMarkers(list);
       } else {
-        const bounds = L.latLngBounds(list.map(r => r.coords));
-        map.flyToBounds(bounds, { padding: [48, 48], maxZoom: 15, duration: 0.6 });
+        map.flyToBounds(L.latLngBounds(withCoords.map(r => r.coords)), options);
       }
-      } catch (e) {}
     }
 
     function triggerEnterAnimation(el) {
@@ -1507,7 +1545,7 @@
           <div class="min-w-0">
             <h2 class="font-serif-editorial font-bold text-xl text-stone-900 leading-snug">${r.name}</h2>
             <div class="flex items-center gap-1.5 flex-wrap text-xs text-stone-500 mt-1">
-              <span class="font-semibold text-stone-700">${r.district}</span>
+              <span class="font-semibold text-stone-700">${restaurantLocationHtml(r)}</span>
               <span>·</span>
               <span>${r.cuisine}</span>
               <span>·</span>
@@ -1676,7 +1714,7 @@
       document.getElementById('btn-copy-addr').addEventListener('click', () => copyTextWithFallback(r.address, '已複製餐廳地址'));
       document.getElementById('btn-detail-share').addEventListener('click', () => {
         const names = recs.map(x => getCurator(x.curator_id)?.name).filter(Boolean).join('、');
-        const msg = `🍽️ ${r.name}（${r.district}｜${r.price_tier}｜${r.booking}）\n必點：${recs[0]?.dish || ''}\n推薦背書：${names}\n地址：${r.address}\nGoogle Maps：${r.map_url}`;
+        const msg = `🍽️ ${r.name}（${restaurantLocation(r)}｜${r.price_tier}｜${r.booking}）\n必點：${recs[0]?.dish || ''}\n推薦背書：${names}\n地址：${r.address}\nGoogle Maps：${r.map_url}`;
         copyTextWithFallback(msg, `已複製「${r.name}」資訊`);
       });
       document.getElementById('btn-detail-save').addEventListener('click', () => handleToggleSave(r.id));
@@ -1817,8 +1855,9 @@
     function renderCuratorStrip() {
       const container = document.getElementById('curator-strip');
       const isAll = state.selectedCurators.length === 0;
-      const people = state.curators.filter(c => c.entity_type === '個人');
-      const guides = state.curators.filter(c => c.entity_type === '機構榜單');
+      const curators = getPublishedCurators();
+      const people = curators.filter(c => c.entity_type === '個人');
+      const guides = curators.filter(c => c.entity_type === '機構榜單');
       const baseRestaurants = state.activeTab === 'pocket' ? state.restaurants.filter(r => !!state.pocketItems[r.id]) : state.restaurants;
 
       let html = `
@@ -1915,6 +1954,22 @@
       });
     }
 
+    function renderCityFilter() {
+      const select = document.getElementById('city-filter');
+      const cities = [...new Set(state.restaurants.map(r => r.city).filter(Boolean))];
+      cities.sort((a, b) => a.localeCompare(b, 'zh-TW'));
+      select.replaceChildren(new Option('全部縣市', ''), ...cities.map(city => new Option(city, city)));
+      select.value = state.selectedCity;
+    }
+
+    function selectCity(city) {
+      state.selectedCity = city;
+      state.activeRestaurantId = null;
+      state.previewRestaurantId = null;
+      renderAll();
+      fitMapToRestaurants(getFilteredRestaurants(), true);
+    }
+
     function renderActiveChips() {
       const bar = document.getElementById('active-chips-bar');
       const badge = document.getElementById('filter-count-badge');
@@ -1923,6 +1978,7 @@
       badge.classList.toggle('hidden', totalFilters === 0);
 
       const chips = [];
+      if (state.selectedCity) chips.push({ type: 'city', val: '', label: `縣市：${escapeLocationHtml(state.selectedCity)}` });
       state.selectedOccasions.forEach(o => chips.push({ type: 'occ', val: o, label: `情境：${o}` }));
       state.selectedCuisines.forEach(c => chips.push({ type: 'cuisine', val: c, label: `類別：${c}` }));
       if (state.selectedPrice !== '全部') chips.push({ type: 'price', val: state.selectedPrice, label: `價位：${state.selectedPrice}` });
@@ -1952,6 +2008,10 @@
         btn.addEventListener('click', () => {
           const t = btn.getAttribute('data-rm-type');
           const v = btn.getAttribute('data-rm-val');
+          if (t === 'city') {
+            selectCity('');
+            return;
+          }
           if (t === 'occ') state.selectedOccasions = state.selectedOccasions.filter(x => x !== v);
           if (t === 'cuisine') state.selectedCuisines = state.selectedCuisines.filter(x => x !== v);
           if (t === 'price') state.selectedPrice = '全部';
@@ -1962,12 +2022,15 @@
       });
 
       document.getElementById('btn-clear-all-chips').addEventListener('click', () => {
+        const hadCity = Boolean(state.selectedCity);
         resetNonCuratorFilters();
-        renderAll();
+        if (hadCity) selectCity('');
+        else renderAll();
       });
     }
 
     function resetNonCuratorFilters() {
+      state.selectedCity = '';
       state.selectedOccasions = [];
       state.selectedCuisines = [];
       state.selectedPrice = '全部';
@@ -1983,18 +2046,20 @@
       const countBadge = document.getElementById('drawer-curator-selected-count');
       countBadge.textContent = state.selectedCurators.length > 0 ? `已選 ${state.selectedCurators.length} 位` : '';
 
-      const filteredCurators = state.curators.filter(c => !qNorm || normalizeText(c.name + c.aliases.join('') + c.title).includes(qNorm));
+      const filteredCurators = getPublishedCurators().filter(c => !qNorm || normalizeText(c.name + c.aliases.join('') + c.title).includes(qNorm));
 
       if (filteredCurators.length === 0) {
         listBox.innerHTML = `
           <div class="p-3 rounded-xl bg-stone-50 text-center space-y-2">
-            <div class="text-xs text-stone-500">找不到「${state.drawerCuratorQuery}」</div>
-            <button id="btn-drawer-wish" type="button" class="px-3 py-1.5 rounded-full bg-orange-700 text-white text-xs font-semibold">
-              許願收錄「${state.drawerCuratorQuery}」
-            </button>
+            <div class="text-xs text-stone-500">${qNorm ? `找不到「${state.drawerCuratorQuery}」` : '目前沒有已發布推薦的推薦人'}</div>
+            ${qNorm ? `
+              <button id="btn-drawer-wish" type="button" class="px-3 py-1.5 rounded-full bg-orange-700 text-white text-xs font-semibold">
+                許願收錄「${state.drawerCuratorQuery}」
+              </button>
+            ` : ''}
           </div>
         `;
-        document.getElementById('btn-drawer-wish').addEventListener('click', () => {
+        document.getElementById('btn-drawer-wish')?.addEventListener('click', () => {
           addWishlistItem(state.drawerCuratorQuery);
           state.drawerCuratorQuery = '';
           document.getElementById('drawer-curator-search').value = '';
@@ -2149,6 +2214,7 @@
       const coordSeen = {};
       const overlapOffsets = [[0, 0], [-46, -28], [46, 28], [-46, 28], [46, -28]];
       list.forEach((r) => {
+        if (!r.coords) return;
         const cKey = r.coords.join(',');
         const idx = coordSeen[cKey] || 0;
         coordSeen[cKey] = idx + 1;
@@ -2203,7 +2269,7 @@
               <h4 class="font-serif-editorial font-bold text-base text-stone-900 truncate">${r.name}</h4>
               ${recs.length >= 2 ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-orange-800">${recs.length} 筆推薦</span>` : ''}
             </div>
-            <div class="text-[11px] text-stone-500 mt-0.5">${r.district} · ${r.price_tier} · ${r.booking} · ★${r.google_rating}</div>
+            <div class="text-[11px] text-stone-500 mt-0.5">${restaurantLocationHtml(r)} · ${r.price_tier} · ${r.booking} · ★${r.google_rating}</div>
           </div>
           <div class="flex items-center gap-1 shrink-0">
             <button id="btn-prev-save" type="button" class="stop-prev px-2.5 py-1 rounded-full border text-[11px] font-semibold transition ${isSaved ? 'bg-orange-50 border-orange-400 text-orange-800' : 'bg-white border-stone-200 text-stone-600 hover:bg-stone-50'}">
@@ -2278,8 +2344,10 @@
         document.getElementById('btn-empty-reset').addEventListener('click', () => {
           state.selectedCurators = [];
           state.selectedCustomTag = null;
+          const hadCity = Boolean(state.selectedCity);
           resetNonCuratorFilters();
-          renderAll();
+          if (hadCity) selectCity('');
+          else renderAll();
         });
         return;
       }
@@ -2313,7 +2381,7 @@
               <div class="min-w-0">
                 <h3 class="font-serif-editorial font-bold text-lg sm:text-xl text-[#2a201b] leading-snug hover:text-[#9e3b24] transition">${r.name}</h3>
                 <div class="flex items-center gap-1.5 flex-wrap text-xs text-[#8a796e] mt-1">
-                  <span class="text-[#5a4a40] font-medium">${r.district}</span>
+                  <span class="text-[#5a4a40] font-medium">${restaurantLocationHtml(r)}</span>
                   <span class="text-[#c8a878]">·</span>
                   ${hlCuisine}
                   <span class="${hlPrice}">${r.price_tier}</span>
@@ -2410,6 +2478,7 @@
       if (state.activeTab === 'admin') return;
       const list = getFilteredRestaurants();
       renderCustomHashtagsBar();
+      renderCityFilter();
       renderCuratorStrip();
       renderCuratorSpotlight();
       renderActiveChips();
@@ -2437,8 +2506,8 @@
       if (!trimmed) { dd.classList.add('hidden'); return; }
       const qNorm = normalizeText(trimmed);
 
-      const matchedCurators = state.curators.filter(c => normalizeText(c.name + c.aliases.join('') + c.title).includes(qNorm));
-      const matchedRests = state.restaurants.filter(r => normalizeText(r.name + r.district + r.cuisine + getRecsForRestaurant(r.id).map(x => x.dish).join('')).includes(qNorm));
+      const matchedCurators = getPublishedCurators().filter(c => normalizeText(c.name + c.aliases.join('') + c.title).includes(qNorm));
+      const matchedRests = state.restaurants.filter(r => normalizeText(r.name + r.city + r.district + r.cuisine + getRecsForRestaurant(r.id).map(x => x.dish).join('')).includes(qNorm));
 
       let html = '';
       if (matchedCurators.length > 0) {
@@ -2469,7 +2538,7 @@
             <button type="button" data-jump-rest="${r.id}" class="jump-rest w-full px-4 py-3 flex items-center justify-between gap-3 hover:bg-stone-50 text-left transition border-b border-stone-100 last:border-b-0">
               <div class="min-w-0">
                 <div class="text-sm font-bold text-stone-900 truncate">${r.name}</div>
-                <div class="text-[11px] text-stone-500">${r.district} · ${r.price_tier} · ${r.booking}</div>
+                <div class="text-[11px] text-stone-500">${restaurantLocationHtml(r)} · ${r.price_tier} · ${r.booking}</div>
               </div>
               <span class="shrink-0 text-xs font-semibold text-orange-700">查看餐廳 ›</span>
             </button>
@@ -2583,7 +2652,7 @@
       list.forEach((r, i) => {
         const recs = getRecsForRestaurant(r.id);
         const names = recs.map(x => getCurator(x.curator_id)?.name).filter(Boolean).join('、');
-        lines.push(`${i + 1}. ${r.name}（${r.district}｜${r.price_tier}｜${r.booking}）`);
+        lines.push(`${i + 1}. ${r.name}（${restaurantLocation(r)}｜${r.price_tier}｜${r.booking}）`);
         lines.push(`   必點：${recs[0]?.dish || ''}｜推薦：${names}`);
         lines.push(`   地圖：${r.map_url}`);
       });
@@ -2701,6 +2770,8 @@
         if (e.target.id === 'detail-drawer') closeDetailDrawer();
       });
 
+      document.getElementById('city-filter').addEventListener('change', e => selectCity(e.target.value));
+
       // Filter Drawer (smooth slide + auto-fit map on apply)
       document.getElementById('btn-open-filters').addEventListener('click', openFilterDrawer);
       document.getElementById('btn-close-filters').addEventListener('click', closeFilterDrawer);
@@ -2726,9 +2797,11 @@
         state.selectedCurators = [];
         state.drawerCuratorQuery = '';
         document.getElementById('drawer-curator-search').value = '';
+        const hadCity = Boolean(state.selectedCity);
         resetNonCuratorFilters();
         renderFilterDrawer();
-        renderAll();
+        if (hadCity) selectCity('');
+        else renderAll();
       });
       document.getElementById('drawer-curator-search').addEventListener('input', (e) => {
         state.drawerCuratorQuery = e.target.value;
@@ -2759,8 +2832,8 @@
       document.getElementById('btn-fit-map').addEventListener('click', () => {
         state.activeRestaurantId = null;
         state.previewRestaurantId = null;
-        if (map) map.setView([25.046, 121.545], 13);
         renderAll();
+        fitMapToRestaurants(getFilteredRestaurants(), true);
       });
 
       // Wishlist & Pro modals
@@ -2838,7 +2911,7 @@
         if (!rest) {
           const areaObj = AREA_COORDS[document.getElementById('rev-area').value] || AREA_COORDS.daan;
           rest = {
-            id: 'REST_' + Date.now(), name: restName, district: areaObj.label,
+            id: 'REST_' + Date.now(), name: restName, city: '台北市', district: areaObj.label,
             address: `臺北市${areaObj.label}（由後台審核新增）`, phone: '依 Google 地點資訊為準',
             hours: '依 Google 地點營業資訊為準', website: null,
             coords: [areaObj.coords[0] + 0.0012, areaObj.coords[1] + 0.0012],
