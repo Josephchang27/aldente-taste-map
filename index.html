@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>對味餐桌誌｜不業配的個人品味餐廳指南</title>
-  <meta name="description" content="整理公開訪談與具名評鑑的全台灣真實餐廳名單，依信任的名人、吃飯情境與預算挑好店，建立你的私房筆記與主題清單。" />
+  <meta name="description" content="整理公開訪談與具名評鑑的全台灣真實餐廳名單，依信任的推薦來源、吃飯情境與預算挑好店，建立你的私房筆記與主題清單。" />
   <meta name="theme-color" content="#1e352b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="對味餐桌誌" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="對味餐桌誌｜不業配的個人品味餐廳指南" />
-  <meta property="og:description" content="跳過假評論與業配文，直接跟著信任的主廚、創作者與評審挑餐廳。" />
+  <meta property="og:description" content="跳過假評論與業配文，直接跟著信任的推薦來源挑餐廳。" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -246,7 +246,7 @@
             <div class="relative flex items-center">
               <i data-lucide="search" class="w-4 h-4 text-[#8a796e] absolute left-3.5 pointer-events-none"></i>
               <input id="search-input" type="text" autocomplete="off"
-                placeholder="找餐廳、縣市或名人…"
+                placeholder="找餐廳、縣市或推薦來源…"
                 class="w-full min-h-[44px] pl-10 pr-9 py-2 text-sm bg-[#fffdf8] text-[#27201c] placeholder-[#9a8b80] rounded-lg shadow-[0_2px_8px_rgba(30,53,43,0.06)] border border-[#c8b698] focus:outline-none focus:ring-2 focus:ring-[#1e352b]/20 focus:border-[#1e352b] transition" />
               <button id="btn-clear-search" type="button" class="hidden absolute right-3 p-1 text-[#8a796e] hover:text-[#1e352b]" aria-label="清除輸入">
                 <i data-lucide="x" class="w-4 h-4"></i>
@@ -369,7 +369,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label for="rev-person" class="block text-[11px] font-semibold text-stone-600 mb-1">推薦主體</label>
+                <label for="rev-person" class="block text-[11px] font-semibold text-stone-600 mb-1">推薦來源</label>
                 <input id="rev-person" type="text" class="w-full px-2.5 py-1.5 text-sm bg-white border border-stone-200 rounded-lg" />
               </div>
               <div>
@@ -509,27 +509,27 @@
         <div class="space-y-2.5">
           <div class="flex items-center justify-between">
             <div>
-              <h4 class="text-sm font-bold text-[#1e352b]">推薦人與榜單</h4>
-              <p class="text-[11px] text-[#7b6c62]">同類多選會合併名單；跨類別條件會共同縮小範圍</p>
+              <h4 class="text-sm font-bold text-[#1e352b]">推薦來源</h4>
+              <p class="text-[11px] text-[#7b6c62]">可選擇符合任一或所有推薦來源，並搭配其他篩選條件</p>
             </div>
             <span id="drawer-curator-selected-count" class="text-xs font-semibold text-[#9e3b24]"></span>
           </div>
           <div class="relative flex items-center">
             <i data-lucide="search" class="w-3.5 h-3.5 text-stone-400 absolute left-3 pointer-events-none"></i>
-            <input id="drawer-curator-search" type="text" autocomplete="off" placeholder="搜尋推薦人加入勾選（如：亨利、必比登）"
+            <input id="drawer-curator-search" type="text" autocomplete="off" placeholder="搜尋推薦來源（如：亨利、必比登）"
               class="w-full pl-8 pr-3 py-2 text-xs bg-[#f5efe6]/70 border border-[#d7c9b1] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1e352b]/20" />
           </div>
           <div id="drawer-curators-list" class="space-y-1.5 max-h-44 overflow-y-auto pr-0.5"></div>
 
           <!-- Dynamic OR / AND Segmented Toggle (Auto-appears when 2+ curators are selected!) -->
           <div id="curator-logic-box" class="hidden mt-2.5 p-2.5 rounded-lg bg-[#f5efe6] border border-[#d7c9b1] space-y-2">
-            <div class="text-[11px] font-semibold text-[#6e5f56]">多位推薦人比對方式：</div>
+            <div class="text-[11px] font-semibold text-[#6e5f56]">多個推薦來源的比對方式：</div>
             <div class="grid grid-cols-2 gap-1.5 bg-[#e9dfd0] p-1 rounded-md">
               <button id="btn-logic-or" type="button" class="py-1.5 px-2 rounded text-xs font-bold bg-[#1e352b] text-[#fffdf8] transition">
-                符合任一位（合併）
+                符合任一來源（聯集）
               </button>
               <button id="btn-logic-and" type="button" class="py-1.5 px-2 rounded text-xs font-medium text-[#5a4a40] hover:text-[#1e352b] transition">
-                同時都推薦（交集）
+                符合所有來源（交集）
               </button>
             </div>
           </div>
@@ -577,7 +577,7 @@
     <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
       <div class="px-5 py-4 border-b border-stone-100 flex items-center justify-between">
         <div>
-          <h3 class="font-serif-editorial font-bold text-lg text-stone-900">推薦人許願池</h3>
+          <h3 class="font-serif-editorial font-bold text-lg text-stone-900">推薦來源許願池</h3>
           <p class="text-xs text-stone-500">由你投票決定下一批整理誰的真實口袋名單</p>
         </div>
         <button id="btn-close-wishlist" type="button" class="p-1.5 rounded-full text-stone-400 hover:bg-stone-100 hover:text-stone-700" aria-label="關閉許願池">
@@ -586,7 +586,7 @@
       </div>
       <div class="p-5 space-y-4">
         <div class="flex gap-2">
-          <input id="wishlist-new-input" type="text" placeholder="輸入想看的名人或創作者（如：千千）"
+          <input id="wishlist-new-input" type="text" placeholder="輸入想看的推薦來源（如：千千）"
             class="flex-1 px-3.5 py-2 text-sm bg-stone-50 border border-stone-200 rounded-full focus:outline-none focus:ring-2 focus:ring-stone-900/15" />
           <button id="btn-add-wishlist" type="button" class="px-4 py-2 rounded-full bg-stone-900 hover:bg-stone-800 text-white text-sm font-semibold transition shrink-0">
             許願
@@ -611,7 +611,7 @@
       <div class="space-y-1.5">
         <h3 class="font-serif-editorial font-bold text-base text-stone-900">已達免費版 5 家口袋名單上限</h3>
         <p class="text-xs text-stone-600 leading-relaxed">
-          基本搜尋與瀏覽名人推薦永遠免費、絕不賣餐廳排名；進階收藏上限與行程匯出為體驗型變現設計。
+          基本搜尋與瀏覽餐廳推薦永遠免費、絕不賣餐廳排名；進階收藏上限與行程匯出為體驗型變現設計。
         </p>
       </div>
       <button id="btn-unlock-demo" type="button" class="w-full py-2.5 rounded-full bg-stone-900 hover:bg-stone-800 text-white text-sm font-semibold transition">
@@ -715,7 +715,10 @@
         { id: 'CUR-001', name: 'Henry Hsieh', entity_type: '個人', title: 'al.dente.life 主理人・500盤/500甜評審', initials: 'HH', color: 'bg-orange-700', aliases: ['彈牙人生', 'al.dente.life', 'aldente', '亨利', 'henry'] },
         { id: 'CUR-002', name: 'Chef Iacopo Frassi', entity_type: '個人', title: '米其林一星 FRASSI 主廚', initials: 'IF', color: 'bg-emerald-800', aliases: ['iacopo', 'frassi', '艾可波', '義大利主廚'] },
         { id: 'CUR-005', name: '米其林必比登推介', entity_type: '機構榜單', title: '台灣米其林指南必比登推介', initials: '必', color: 'bg-rose-800', aliases: ['必比登', 'bib', '米其林'] },
-        { id: 'CUR-006', name: '米其林一星', entity_type: '機構榜單', title: '台灣米其林指南一星餐廳', initials: '★', color: 'bg-red-900', aliases: ['米其林一星', '一星', 'michelin'] }
+        { id: 'CUR-006', name: '米其林一星', entity_type: '機構榜單', title: '台灣米其林指南一星餐廳', initials: '★', color: 'bg-red-900', aliases: ['米其林一星', '一星', 'michelin'] },
+        { id: 'CUR-007', name: '2026 第1屆 500甜', entity_type: '機構榜單', title: '', initials: '甜', color: 'bg-amber-800', aliases: ['500甜'] },
+        { id: 'CUR-008', name: '2026 第6屆 500盤', entity_type: '機構榜單', title: '', initials: '盤', color: 'bg-indigo-700', aliases: ['500盤'] },
+        { id: 'CUR-009', name: '2025 第5屆 500盤', entity_type: '機構榜單', title: '', initials: '盤', color: 'bg-indigo-700', aliases: ['500盤'] }
       ],
 
       channels: [
@@ -841,26 +844,26 @@
       ],
 
       recommendations: [
-        { id: 'REC-001', restaurant_id: 'REST-001', curator_id: 'CUR-001', channel_id: 'CH-002', occasions: ['下午茶/甜點', '日常解饞/一人食'], dish: '經典肉桂糖吉拿圈', quote: '「炸完後的第一口香脆剛剛出爐，灑上白砂糖、肉桂粉非常好吃，不要聽到肉桂就拒絕。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
+        { id: 'REC-001', restaurant_id: 'REST-001', curator_id: 'CUR-001', list_curator_id: 'CUR-007', channel_id: 'CH-002', occasions: ['下午茶/甜點', '日常解饞/一人食'], dish: '經典肉桂糖吉拿圈', quote: '「炸完後的第一口香脆剛剛出爐，灑上白砂糖、肉桂粉非常好吃，不要聽到肉桂就拒絕。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
         { id: 'REC-002', restaurant_id: 'REST-001', curator_id: 'CUR-005', channel_id: 'CH-004', occasions: ['日常解饞/一人食', '朋友聚餐'], dish: '手工玉米餅皮塔可', quote: '「全台唯一墨西哥料理連續入選 2024–2026 米其林指南必比登推介。」', date: '2026', url: 'https://maps.google.com/maps?cid=3856788868594343583' },
-        { id: 'REC-003', restaurant_id: 'REST-002', curator_id: 'CUR-001', channel_id: 'CH-002', occasions: ['朋友聚餐', '下午茶/甜點'], dish: '核桃酪、蒙古炸奶豆腐', quote: '「去了秦味館 10 年以上，夏天飯後喝冰的核桃酪清爽解膩，堅果味加上驚喜是雙重加分。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
-        { id: 'REC-004', restaurant_id: 'REST-003', curator_id: 'CUR-001', channel_id: 'CH-003', occasions: ['帶外國朋友', '帶長輩/請客', '朋友聚餐'], dish: '經典台菜海鮮', quote: '「向外國友人推薦台灣餐廳的首選！已經吃了快四十年，味道都沒有變，菜有水準、服務親切乾淨。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/122412/9718388' },
-        { id: 'REC-005', restaurant_id: 'REST-004', curator_id: 'CUR-001', channel_id: 'CH-002', occasions: ['約會慶生', '帶長輩/請客', '帶外國朋友'], dish: '燕窩薑茶芝麻湯圓', quote: '「湯圓外皮感覺得出真功夫，有彈性、彈牙，薑茶喝下去很舒服，能量會回來。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
-        { id: 'REC-006', restaurant_id: 'REST-005', curator_id: 'CUR-001', channel_id: 'CH-002', occasions: ['約會慶生'], dish: 'Inita Sando（奇異果與榛果泥）', quote: '「外皮微脆咬下去很 fluffy，涼涼的奇異果搭配內側榛果泥，層次與堅果香都非常美味。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
+        { id: 'REC-003', restaurant_id: 'REST-002', curator_id: 'CUR-001', list_curator_id: 'CUR-007', channel_id: 'CH-002', occasions: ['朋友聚餐', '下午茶/甜點'], dish: '核桃酪、蒙古炸奶豆腐', quote: '「去了秦味館 10 年以上，夏天飯後喝冰的核桃酪清爽解膩，堅果味加上驚喜是雙重加分。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
+        { id: 'REC-004', restaurant_id: 'REST-003', curator_id: 'CUR-001', list_curator_id: 'CUR-008', channel_id: 'CH-003', occasions: ['帶外國朋友', '帶長輩/請客', '朋友聚餐'], dish: '經典台菜海鮮', quote: '「向外國友人推薦台灣餐廳的首選！已經吃了快四十年，味道都沒有變，菜有水準、服務親切乾淨。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/122412/9718388' },
+        { id: 'REC-005', restaurant_id: 'REST-004', curator_id: 'CUR-001', list_curator_id: 'CUR-007', channel_id: 'CH-002', occasions: ['約會慶生', '帶長輩/請客', '帶外國朋友'], dish: '燕窩薑茶芝麻湯圓', quote: '「湯圓外皮感覺得出真功夫，有彈性、彈牙，薑茶喝下去很舒服，能量會回來。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
+        { id: 'REC-006', restaurant_id: 'REST-005', curator_id: 'CUR-001', list_curator_id: 'CUR-007', channel_id: 'CH-002', occasions: ['約會慶生'], dish: 'Inita Sando（奇異果與榛果泥）', quote: '「外皮微脆咬下去很 fluffy，涼涼的奇異果搭配內側榛果泥，層次與堅果香都非常美味。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
         { id: 'REC-007', restaurant_id: 'REST-005', curator_id: 'CUR-006', channel_id: 'CH-004', occasions: ['約會慶生'], dish: '義日台融合無菜單料理', quote: '「萩本郡大主廚以義大利技法結合日本精準與台灣食材，獲米其林一星肯定。」', date: '2026', url: 'https://maps.google.com/maps?cid=3085315042850353238' },
-        { id: 'REC-008', restaurant_id: 'REST-006', curator_id: 'CUR-001', channel_id: 'CH-002', occasions: ['約會慶生'], dish: '甘蔗｜柑橘', quote: '「沒想到甘蔗也可以做成很有學問，甘蔗霜、冰淇淋、油跟慕斯的組合比例太厲害了。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
-        { id: 'REC-009', restaurant_id: 'REST-007', curator_id: 'CUR-001', channel_id: 'CH-002', occasions: ['日常解饞/一人食', '下午茶/甜點'], dish: '珍多（刨冰、椰奶、棕櫚糖）', quote: '「我愛甜、我愛冰，由刨冰、椰奶、棕櫚糖加上綠色斑斕粉條組成，太好吃了、非常香！」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
+        { id: 'REC-008', restaurant_id: 'REST-006', curator_id: 'CUR-001', list_curator_id: 'CUR-007', channel_id: 'CH-002', occasions: ['約會慶生'], dish: '甘蔗｜柑橘', quote: '「沒想到甘蔗也可以做成很有學問，甘蔗霜、冰淇淋、油跟慕斯的組合比例太厲害了。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
+        { id: 'REC-009', restaurant_id: 'REST-007', curator_id: 'CUR-001', list_curator_id: 'CUR-007', channel_id: 'CH-002', occasions: ['日常解饞/一人食', '下午茶/甜點'], dish: '珍多（刨冰、椰奶、棕櫚糖）', quote: '「我愛甜、我愛冰，由刨冰、椰奶、棕櫚糖加上綠色斑斕粉條組成，太好吃了、非常香！」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
         { id: 'REC-010', restaurant_id: 'REST-008', curator_id: 'CUR-002', channel_id: 'CH-001', occasions: ['約會慶生'], dish: '托斯卡納當代義式料理', quote: '「al.dente.life 2024 年 3 月上線的第一支訪談影片主角，以托斯卡納技法結合台灣山海食材。」', date: '2025', url: 'https://500times.udn.com/wtimes/story/122412/8956958' },
         { id: 'REC-011', restaurant_id: 'REST-008', curator_id: 'CUR-006', channel_id: 'CH-004', occasions: ['約會慶生'], dish: '義式板前套餐', quote: '「蟬聯台灣米其林指南一星殊榮，環繞式板前吧台近距離體驗料理細節。」', date: '2026', url: 'https://maps.google.com/maps?cid=11526505843274945887' },
-        { id: 'REC-012', restaurant_id: 'REST-009', curator_id: 'CUR-001', channel_id: 'CH-003', occasions: ['約會慶生'], dish: '長茄．安康魚乾．米麴', quote: '「烤茄子香氣豐富搭冰安康魚肝，優雅的一道菜。」', date: '2026-09', url: 'https://500times.udn.com/wtimes/story/122412/9718388' },
-        { id: 'REC-013', restaurant_id: 'REST-010', curator_id: 'CUR-001', channel_id: 'CH-003', occasions: ['約會慶生'], dish: '星鰻粽', quote: '「壽司屋出現粽子很驚喜，星鰻與米飯間夾了年糕口感滿分。」', date: '2026-09', url: 'https://500times.udn.com/wtimes/story/122412/9718388' },
-        { id: 'REC-014', restaurant_id: 'REST-011', curator_id: 'CUR-001', channel_id: 'CH-003', occasions: ['約會慶生'], dish: '布里亞薩瓦蘭起司', quote: '「濃郁起司配琵琶醬與鬆脆塔皮。」', date: '2025-09', url: 'https://500times.udn.com/wtimes/story/122412/8956958' },
-        { id: 'REC-015', restaurant_id: 'REST-012', curator_id: 'CUR-001', channel_id: 'CH-003', occasions: ['約會慶生', '朋友聚餐'], dish: '蛤蠣麵', quote: '「新鮮手工義大利麵彈牙（al dente），蛤蠣風味濃郁。」', date: '2025-09', url: 'https://500times.udn.com/wtimes/story/122412/8956958' },
-        { id: 'REC-016', restaurant_id: 'REST-012', curator_id: 'CUR-001', channel_id: 'CH-002', occasions: ['約會慶生', '下午茶/甜點'], dish: 'MELANZANA（茄子巧克力）', quote: '「把茄子做成可愛甜點，口感與結尾收尾都很驚喜。」', date: '2026-08', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
-        { id: 'REC-017', restaurant_id: 'REST-013', curator_id: 'CUR-001', channel_id: 'CH-003', occasions: ['約會慶生', '朋友聚餐'], dish: '黑斑鯛仙人掌塔克', quote: '「啤酒麵糊炸鯛魚搭烤仙人掌綠番茄醬，台灣罕見風味。」', date: '2026-09', url: 'https://500times.udn.com/wtimes/story/122412/9718388' },
-        { id: 'REC-018', restaurant_id: 'REST-014', curator_id: 'CUR-001', channel_id: 'CH-002', occasions: ['約會慶生', '朋友聚餐'], dish: '酒香提拉米蘇', quote: '「Henry 返台後曾專責營運之餐廳，甜點入選 500 甜。」', date: '2026-08', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
-        { id: 'REC-019', restaurant_id: 'REST-002', curator_id: 'CUR-001', channel_id: 'CH-003', occasions: ['深夜宵夜/宿醉', '朋友聚餐'], dish: '酸辣湯餃', quote: '「又酸又辣，水餃加豬血完全是宿醉的好夥伴。」', date: '2025-09', url: 'https://500times.udn.com/wtimes/story/122412/8956958' },
-        { id: 'REC-020', restaurant_id: 'REST-004', curator_id: 'CUR-001', channel_id: 'CH-003', occasions: ['朋友聚餐', '帶長輩/請客'], dish: '麻醬炆黃花膠附冷麵', quote: '「麵條彈牙配超香濃麻醬，帶過癮酸度與微辣。」', date: '2026-09', url: 'https://500times.udn.com/wtimes/story/122412/9718388' }
+        { id: 'REC-012', restaurant_id: 'REST-009', curator_id: 'CUR-001', list_curator_id: 'CUR-008', channel_id: 'CH-003', occasions: ['約會慶生'], dish: '長茄．安康魚乾．米麴', quote: '「烤茄子香氣豐富搭冰安康魚肝，優雅的一道菜。」', date: '2026-09', url: 'https://500times.udn.com/wtimes/story/122412/9718388' },
+        { id: 'REC-013', restaurant_id: 'REST-010', curator_id: 'CUR-001', list_curator_id: 'CUR-008', channel_id: 'CH-003', occasions: ['約會慶生'], dish: '星鰻粽', quote: '「壽司屋出現粽子很驚喜，星鰻與米飯間夾了年糕口感滿分。」', date: '2026-09', url: 'https://500times.udn.com/wtimes/story/122412/9718388' },
+        { id: 'REC-014', restaurant_id: 'REST-011', curator_id: 'CUR-001', list_curator_id: 'CUR-009', channel_id: 'CH-003', occasions: ['約會慶生'], dish: '布里亞薩瓦蘭起司', quote: '「濃郁起司配琵琶醬與鬆脆塔皮。」', date: '2025-09', url: 'https://500times.udn.com/wtimes/story/122412/8956958' },
+        { id: 'REC-015', restaurant_id: 'REST-012', curator_id: 'CUR-001', list_curator_id: 'CUR-009', channel_id: 'CH-003', occasions: ['約會慶生', '朋友聚餐'], dish: '蛤蠣麵', quote: '「新鮮手工義大利麵彈牙（al dente），蛤蠣風味濃郁。」', date: '2025-09', url: 'https://500times.udn.com/wtimes/story/122412/8956958' },
+        { id: 'REC-016', restaurant_id: 'REST-012', curator_id: 'CUR-001', list_curator_id: 'CUR-007', channel_id: 'CH-002', occasions: ['約會慶生', '下午茶/甜點'], dish: 'MELANZANA（茄子巧克力）', quote: '「把茄子做成可愛甜點，口感與結尾收尾都很驚喜。」', date: '2026-08', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
+        { id: 'REC-017', restaurant_id: 'REST-013', curator_id: 'CUR-001', list_curator_id: 'CUR-008', channel_id: 'CH-003', occasions: ['約會慶生', '朋友聚餐'], dish: '黑斑鯛仙人掌塔克', quote: '「啤酒麵糊炸鯛魚搭烤仙人掌綠番茄醬，台灣罕見風味。」', date: '2026-09', url: 'https://500times.udn.com/wtimes/story/122412/9718388' },
+        { id: 'REC-018', restaurant_id: 'REST-014', curator_id: 'CUR-001', list_curator_id: 'CUR-007', channel_id: 'CH-002', occasions: ['約會慶生', '朋友聚餐'], dish: '酒香提拉米蘇', quote: '「Henry 返台後曾專責營運之餐廳，甜點入選 500 甜。」', date: '2026-08', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
+        { id: 'REC-019', restaurant_id: 'REST-002', curator_id: 'CUR-001', list_curator_id: 'CUR-009', channel_id: 'CH-003', occasions: ['深夜宵夜/宿醉', '朋友聚餐'], dish: '酸辣湯餃', quote: '「又酸又辣，水餃加豬血完全是宿醉的好夥伴。」', date: '2025-09', url: 'https://500times.udn.com/wtimes/story/122412/8956958' },
+        { id: 'REC-020', restaurant_id: 'REST-004', curator_id: 'CUR-001', list_curator_id: 'CUR-008', channel_id: 'CH-003', occasions: ['朋友聚餐', '帶長輩/請客'], dish: '麻醬炆黃花膠附冷麵', quote: '「麵條彈牙配超香濃麻醬，帶過癮酸度與微辣。」', date: '2026-09', url: 'https://500times.udn.com/wtimes/story/122412/9718388' }
       ],
 
       wishlist: [
@@ -1021,7 +1024,7 @@
 
         if (Array.isArray(data.curators) && data.curators.length > 0) {
           const existingById = Object.fromEntries(state.curators.map(c => [c.id, c]));
-          state.curators = data.curators.map((c, idx) => {
+          const liveCurators = data.curators.map((c, idx) => {
             const old = existingById[c.curator_id] || {};
             const name = String(c.name || '').trim();
             return {
@@ -1034,6 +1037,10 @@
               aliases: String(c.aliases || '').split(',').map(s => s.trim()).filter(Boolean)
             };
           });
+          const liveIds = new Set(liveCurators.map(c => c.id));
+          const annualListIds = ['CUR-007', 'CUR-008', 'CUR-009'];
+          const fallbackLists = annualListIds.filter(id => !liveIds.has(id) && existingById[id]).map(id => existingById[id]);
+          state.curators = [...liveCurators, ...fallbackLists];
         }
         if (Array.isArray(data.channels) && data.channels.length > 0) {
           state.channels = data.channels.map(ch => ({ id: ch.channel_id, name: ch.channel_name }));
@@ -1073,6 +1080,7 @@
             id: rec.rec_id,
             restaurant_id: rec.restaurant_id,
             curator_id: rec.curator_id,
+            list_curator_id: String(rec.list_curator_id || '').trim(),
             channel_id: rec.channel_id,
             occasions: String(rec.occasions || '').split(',').map(s => s.trim()).filter(Boolean),
             dish: rec.signature_dishes || '',
@@ -1232,8 +1240,16 @@
     function getPocketCount() { return Object.keys(state.pocketItems).length; }
     function getCurator(id) { return state.curators.find(c => c.id === id); }
     function getChannel(id) { return state.channels.find(c => c.id === id); }
+    function recMatchesCurator(rec, cid) {
+      return rec.curator_id === cid || (Boolean(rec.list_curator_id) && rec.list_curator_id === cid);
+    }
+
     function getPublishedCurators() {
-      const curatorIds = new Set(state.recommendations.map(rec => rec.curator_id));
+      const curatorIds = new Set();
+      state.recommendations.forEach(rec => {
+        curatorIds.add(rec.curator_id);
+        if (rec.list_curator_id) curatorIds.add(rec.list_curator_id);
+      });
       return state.curators.filter(c => curatorIds.has(c.id));
     }
 
@@ -1335,10 +1351,10 @@
         }
         if (state.selectedCurators.length > 0) {
           if (state.curatorMatchMode === 'and' && state.selectedCurators.length >= 2) {
-            const allMatch = state.selectedCurators.every(cid => recs.some(rec => rec.curator_id === cid));
+            const allMatch = state.selectedCurators.every(cid => recs.some(rec => recMatchesCurator(rec, cid)));
             if (!allMatch) return false;
           } else {
-            const anyMatch = recs.some(rec => state.selectedCurators.includes(rec.curator_id));
+            const anyMatch = state.selectedCurators.some(cid => recs.some(rec => recMatchesCurator(rec, cid)));
             if (!anyMatch) return false;
           }
         }
@@ -1572,7 +1588,7 @@
 
             <div class="space-y-3">
               ${recs.map(rec => {
-                const curator = getCurator(rec.curator_id) || { name: '未知推薦人', initials: '?', color: 'bg-stone-600' };
+                const curator = getCurator(rec.curator_id) || { name: '未知推薦來源', initials: '?', color: 'bg-stone-600' };
                 const channel = getChannel(rec.channel_id) || { name: '來源' };
                 return `
                   <div class="pl-3.5 border-l-2 border-orange-600/80 space-y-1.5">
@@ -1856,8 +1872,6 @@
       const container = document.getElementById('curator-strip');
       const isAll = state.selectedCurators.length === 0;
       const curators = getPublishedCurators();
-      const people = curators.filter(c => c.entity_type === '個人');
-      const guides = curators.filter(c => c.entity_type === '機構榜單');
       const baseRestaurants = state.activeTab === 'pocket' ? state.restaurants.filter(r => !!state.pocketItems[r.id]) : state.restaurants;
 
       let html = `
@@ -1867,8 +1881,8 @@
         </button>
       `;
 
-      people.forEach(c => {
-        const count = baseRestaurants.filter(r => getRecsForRestaurant(r.id).some(rec => rec.curator_id === c.id)).length;
+      curators.forEach(c => {
+        const count = baseRestaurants.filter(r => getRecsForRestaurant(r.id).some(rec => recMatchesCurator(rec, c.id))).length;
         const selected = state.selectedCurators.includes(c.id);
         html += `
           <button type="button" data-curator-id="${c.id}"
@@ -1879,22 +1893,6 @@
           </button>
         `;
       });
-
-      if (guides.length > 0) {
-        html += `<div class="h-4 w-px bg-stone-300/80 shrink-0 mx-0.5"></div>`;
-        guides.forEach(c => {
-          const count = baseRestaurants.filter(r => getRecsForRestaurant(r.id).some(rec => rec.curator_id === c.id)).length;
-          const selected = state.selectedCurators.includes(c.id);
-          html += `
-            <button type="button" data-curator-id="${c.id}"
-              class="curator-chip tap-press shrink-0 flex items-center gap-1.5 pl-1.5 pr-3 py-1 rounded-full text-xs transition ${selected ? 'bg-rose-900 text-white font-bold shadow-sm' : 'bg-white text-stone-700 hover:bg-stone-50 font-medium shadow-[0_1px_4px_rgba(28,25,23,0.06)]'}">
-              <span class="w-6 h-6 rounded-full ${c.color} text-white text-[10px] font-bold flex items-center justify-center">${c.initials}</span>
-              <span>${c.name}</span>
-              <span class="text-[10px] ${selected ? 'text-rose-200' : 'text-stone-400'}">${count}</span>
-            </button>
-          `;
-        });
-      }
 
       container.innerHTML = html;
       container.querySelectorAll('.curator-chip').forEach(btn => {
@@ -1924,7 +1922,7 @@
 
       box.innerHTML = `
         <div class="flex flex-wrap items-center gap-1.5 min-w-0">
-          <span class="text-[11px] font-bold text-[#9e3b24] mr-0.5">品味圈：</span>
+          <span class="text-[11px] font-bold text-[#9e3b24] mr-0.5">推薦來源：</span>
           ${selectedObjs.map((c, idx) => `
             ${idx > 0 ? '<span class="text-xs font-bold text-[#b89867]">＋</span>' : ''}
             <button type="button" data-rm-cur="${c.id}"
@@ -1936,7 +1934,7 @@
           `).join('')}
         </div>
         <button id="btn-exit-spotlight" type="button" class="shrink-0 text-[11px] font-semibold text-[#6e5f56] hover:text-[#9e3b24] underline decoration-[#c8b698] transition">
-          × 清除推薦人
+          × 清除推薦來源
         </button>
       `;
 
@@ -1983,7 +1981,7 @@
       state.selectedCuisines.forEach(c => chips.push({ type: 'cuisine', val: c, label: `類別：${c}` }));
       if (state.selectedPrice !== '全部') chips.push({ type: 'price', val: state.selectedPrice, label: `價位：${state.selectedPrice}` });
       if (state.selectedBooking !== '全部') chips.push({ type: 'booking', val: state.selectedBooking, label: `訂位：${state.selectedBooking}` });
-      if (state.curatorMatchMode === 'and' && state.selectedCurators.length >= 2) chips.push({ type: 'logic', val: 'and', label: '同時都推薦（交集）' });
+      if (state.curatorMatchMode === 'and' && state.selectedCurators.length >= 2) chips.push({ type: 'logic', val: 'and', label: '符合所有來源（交集）' });
 
 
       if (chips.length === 0) {
@@ -2044,14 +2042,14 @@
       const qNorm = normalizeText(state.drawerCuratorQuery);
       const listBox = document.getElementById('drawer-curators-list');
       const countBadge = document.getElementById('drawer-curator-selected-count');
-      countBadge.textContent = state.selectedCurators.length > 0 ? `已選 ${state.selectedCurators.length} 位` : '';
+      countBadge.textContent = state.selectedCurators.length > 0 ? `已選 ${state.selectedCurators.length} 個` : '';
 
       const filteredCurators = getPublishedCurators().filter(c => !qNorm || normalizeText(c.name + c.aliases.join('') + c.title).includes(qNorm));
 
       if (filteredCurators.length === 0) {
         listBox.innerHTML = `
           <div class="p-3 rounded-xl bg-stone-50 text-center space-y-2">
-            <div class="text-xs text-stone-500">${qNorm ? `找不到「${state.drawerCuratorQuery}」` : '目前沒有已發布推薦的推薦人'}</div>
+            <div class="text-xs text-stone-500">${qNorm ? `找不到「${state.drawerCuratorQuery}」` : '目前沒有已發布推薦的來源'}</div>
             ${qNorm ? `
               <button id="btn-drawer-wish" type="button" class="px-3 py-1.5 rounded-full bg-orange-700 text-white text-xs font-semibold">
                 許願收錄「${state.drawerCuratorQuery}」
@@ -2068,7 +2066,7 @@
       } else {
         listBox.innerHTML = filteredCurators.map(c => {
           const checked = state.selectedCurators.includes(c.id);
-          const count = new Set(state.recommendations.filter(rec => rec.curator_id === c.id).map(rec => rec.restaurant_id)).size;
+          const count = new Set(state.recommendations.filter(rec => recMatchesCurator(rec, c.id)).map(rec => rec.restaurant_id)).size;
           return `
             <button type="button" data-dc-id="${c.id}"
               class="dc-row w-full flex items-center justify-between gap-2.5 p-2.5 rounded-xl border text-left transition ${checked ? 'bg-orange-50/70 border-orange-400' : 'bg-white border-stone-200 hover:bg-stone-50'}">
@@ -2361,8 +2359,8 @@
         const allOccasions = getOccasionsForRestaurant(r.id);
 
         const sortedRecs = [...allRecs].sort((a, b) => {
-          const aHit = state.selectedCurators.includes(a.curator_id) ? 1 : 0;
-          const bHit = state.selectedCurators.includes(b.curator_id) ? 1 : 0;
+          const aHit = state.selectedCurators.some(cid => recMatchesCurator(a, cid)) ? 1 : 0;
+          const bHit = state.selectedCurators.some(cid => recMatchesCurator(b, cid)) ? 1 : 0;
           return bHit - aHit;
         });
         const visibleRecs = isExpanded ? sortedRecs : sortedRecs.slice(0, 1);
@@ -2403,7 +2401,7 @@
 
             <div class="mt-4 space-y-3.5">
               ${visibleRecs.map((rec) => {
-                const curator = getCurator(rec.curator_id) || { name: '未知推薦人', initials: '?', color: 'bg-[#6e5f56]' };
+                const curator = getCurator(rec.curator_id) || { name: '未知推薦來源', initials: '?', color: 'bg-[#6e5f56]' };
                 const channel = getChannel(rec.channel_id) || { name: '來源' };
                 const hlCh = 'text-[#8a796e]';
                 return `
@@ -2511,9 +2509,9 @@
 
       let html = '';
       if (matchedCurators.length > 0) {
-        html += `<div class="px-4 py-2 text-[11px] font-semibold text-[#8a796e] bg-[#f8f3eb]">找名人餐桌</div>`;
+        html += `<div class="px-4 py-2 text-[11px] font-semibold text-[#8a796e] bg-[#f8f3eb]">找推薦來源</div>`;
         matchedCurators.forEach(c => {
-          const total = new Set(state.recommendations.filter(rec => rec.curator_id === c.id).map(rec => rec.restaurant_id)).size;
+          const total = new Set(state.recommendations.filter(rec => recMatchesCurator(rec, c.id)).map(rec => rec.restaurant_id)).size;
           html += `
             <button type="button" data-jump-curator="${c.id}" class="jump-curator w-full px-4 py-3 flex items-center justify-between gap-3 hover:bg-stone-50 text-left transition border-b border-stone-100 last:border-b-0">
               <div class="flex items-center gap-2.5 min-w-0">
@@ -2895,7 +2893,7 @@
       document.getElementById('btn-publish').addEventListener('click', () => {
         const personName = document.getElementById('rev-person').value.trim();
         const restName = document.getElementById('rev-restaurant').value.trim();
-        if (!personName || !restName) { showToast('請先執行 AI 擷取或填寫推薦主體與餐廳名'); return; }
+        if (!personName || !restName) { showToast('請先執行 AI 擷取或填寫推薦來源與餐廳名'); return; }
 
         let curator = state.curators.find(c => normalizeText(c.name) === normalizeText(personName));
         if (!curator) {
