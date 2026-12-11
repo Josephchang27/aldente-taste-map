@@ -295,6 +295,10 @@
         <div id="map-col" class="hidden lg:block lg:col-span-5 lg:sticky lg:top-20 space-y-2.5">
           <div class="relative bg-white rounded-2xl overflow-hidden shadow-[0_2px_14px_rgba(28,25,23,0.07)]">
             <div id="map-container"></div>
+            <button id="btn-locate-map" type="button" aria-label="定位目前位置" title="定位目前位置"
+              class="tap-press absolute right-3 top-3 z-[450] flex h-11 w-11 items-center justify-center rounded-full border border-[#c8b698] bg-[#fffdf8] text-[#1e352b] shadow-md hover:text-[#9e3b24] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1e352b] disabled:opacity-60">
+              <i data-lucide="locate-fixed" class="h-5 w-5" aria-hidden="true"></i>
+            </button>
             <div id="map-preview-card" class="hidden absolute bottom-3 left-3 right-3 z-[400] bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-[0_10px_28px_rgba(28,25,23,0.22)] border border-stone-200/80 cursor-pointer transition"></div>
           </div>
           <div class="px-2 text-[11px] text-stone-500 flex items-center gap-1.5">
@@ -387,30 +391,11 @@
               </div>
               <div>
                 <label for="rev-cuisine" class="block text-[11px] font-semibold text-stone-600 mb-1">料理類別</label>
-                <select id="rev-cuisine" class="w-full px-2.5 py-1.5 text-sm bg-white border border-stone-200 rounded-lg">
-                  <option value="台菜/中式合菜">台菜/中式合菜</option>
-                  <option value="小吃/麵飯">小吃/麵飯</option>
-                  <option value="日式料理">日式料理</option>
-                  <option value="韓式料理">韓式料理</option>
-                  <option value="義法/西餐">義法/西餐</option>
-                  <option value="南洋/異國">南洋/異國</option>
-                  <option value="火鍋/燒肉">火鍋/燒肉</option>
-                  <option value="餐酒館/居酒屋">餐酒館/居酒屋</option>
-                  <option value="咖啡/甜點">咖啡/甜點</option>
-                </select>
+                <select id="rev-cuisine" class="w-full px-2.5 py-1.5 text-sm bg-white border border-stone-200 rounded-lg"></select>
               </div>
               <div>
                 <label for="rev-occasion" class="block text-[11px] font-semibold text-stone-600 mb-1">主要吃飯情境</label>
-                <select id="rev-occasion" class="w-full px-2.5 py-1.5 text-sm bg-white border border-stone-200 rounded-lg">
-                  <option value="朋友聚餐">朋友聚餐</option>
-                  <option value="約會慶生">約會慶生</option>
-                  <option value="帶長輩/請客">帶長輩/請客</option>
-                  <option value="帶外國朋友">帶外國朋友</option>
-                  <option value="日常解饞/一人食">日常解饞/一人食</option>
-                  <option value="深夜宵夜/宿醉">深夜宵夜/宿醉</option>
-                  <option value="微醺小酌">微醺小酌</option>
-                  <option value="下午茶/甜點">下午茶/甜點</option>
-                </select>
+                <select id="rev-occasion" class="w-full px-2.5 py-1.5 text-sm bg-white border border-stone-200 rounded-lg"></select>
               </div>
               <div>
                 <label for="rev-booking" class="block text-[11px] font-semibold text-stone-600 mb-1">訂位門檻</label>
@@ -512,7 +497,7 @@
               <h4 class="text-sm font-bold text-[#1e352b]">推薦來源</h4>
               <p class="text-[11px] text-[#7b6c62]">可選擇符合任一或所有推薦來源，並搭配其他篩選條件</p>
             </div>
-            <span id="drawer-curator-selected-count" class="text-xs font-semibold text-[#9e3b24]"></span>
+            <span id="drawer-curator-selected-count" aria-live="polite" class="hidden shrink-0 rounded-full bg-[#f7ece4] px-2 py-1 text-xs font-semibold text-[#9e3b24]"></span>
           </div>
           <div class="relative flex items-center">
             <i data-lucide="search" class="w-3.5 h-3.5 text-stone-400 absolute left-3 pointer-events-none"></i>
@@ -663,8 +648,8 @@
     let currentUser = null;
     let sheetsLiveConnected = false;
 
-    const OCCASIONS = ['日常解饞/一人食', '朋友聚餐', '約會慶生', '帶長輩/請客', '帶外國朋友', '深夜宵夜/宿醉', '微醺小酌', '下午茶/甜點'];
-    const CUISINES = ['台菜/中式合菜', '小吃/麵飯', '日式料理', '韓式料理', '義法/西餐', '南洋/異國', '火鍋/燒肉', '餐酒館/居酒屋', '咖啡/甜點'];
+    const OCCASIONS = ['約會慶生', '朋友聚餐', '長輩聚餐 / 商務宴請', '帶外國朋友', '日常解饞 / 一人食', '下午茶 / 甜點', '微醺小酌 / 宵夜'];
+    const CUISINES = ['台菜', '中式料理', '日式料理', '西餐 / 義法', '燒肉 / 鍋物', '餐酒館 / 居酒屋', '南洋 / 異國', '小吃 / 麵飯', '甜點 / 咖啡 / 烘焙'];
     const PRICES = ['全部', '$300 以下', '$300–$800', '$800–$1,500', '$1,500+'];
     const BOOKINGS = ['全部', '現場免訂', '建議訂位', '預約制/極難訂'];
 
@@ -734,7 +719,7 @@
           address: '106臺北市大安區通安里文昌街181號一樓', phone: '現場候位制（無提供電話訂位）',
           hours: '週日至週四 11:30–21:00｜週五、六 11:30–21:30',
           website: 'https://www.instagram.com/pangtaco.tw/',
-          coords: [25.033214, 121.553161], cuisine: '南洋/異國', price_tier: '$300–$800', booking: '現場免訂',
+          coords: [25.033214, 121.553161], cuisine: '南洋 / 異國', price_tier: '$300–$800', booking: '現場免訂',
           google_rating: 4.4, google_reviews: 1163, map_url: 'https://maps.google.com/maps?cid=3856788868594343583'
         },
         {
@@ -742,7 +727,7 @@
           address: '106臺北市大安區車層里延吉街138巷2號', phone: '+886 2 8771 3288',
           hours: '週三至週日 11:30–14:30, 17:30–21:30｜週一、二公休',
           website: 'https://www.qinshanshi.com/',
-          coords: [25.0414, 121.5575], cuisine: '台菜/中式合菜', price_tier: '$300–$800', booking: '建議訂位',
+          coords: [25.0414, 121.5575], cuisine: '中式料理', price_tier: '$300–$800', booking: '建議訂位',
           google_rating: 4.6, google_reviews: 4128, map_url: 'https://maps.google.com/maps?cid=17418538957750252833'
         },
         {
@@ -750,7 +735,7 @@
           address: '105臺北市松山區中正里南京東路三段255號2-3樓', phone: '+886 2 2712 3456#2186',
           hours: '每日 11:00–14:30, 17:00–21:30',
           website: 'https://www.brotherhotel.com.tw/?us_portfolio=%E8%98%AD%E8%8A%B1%E5%BB%B3',
-          coords: [25.0519, 121.5440], cuisine: '台菜/中式合菜', price_tier: '$300–$800', booking: '建議訂位',
+          coords: [25.0519, 121.5440], cuisine: '台菜', price_tier: '$300–$800', booking: '建議訂位',
           google_rating: 4.1, google_reviews: 651, map_url: 'https://maps.google.com/maps?cid=14031474402046460241'
         },
         {
@@ -758,7 +743,7 @@
           address: '104臺北市中山區康樂里中山北路二段39巷3號3樓', phone: '+886 2 2521 5000#3236',
           hours: '每日 11:30–14:30, 17:30–21:30',
           website: 'https://www.regenttaiwan.com/dining/silks-house',
-          coords: [25.05413, 121.52398], cuisine: '台菜/中式合菜', price_tier: '$1,500+', booking: '建議訂位',
+          coords: [25.05413, 121.52398], cuisine: '中式料理', price_tier: '$1,500+', booking: '建議訂位',
           google_rating: 4.4, google_reviews: 1879, map_url: 'https://maps.google.com/maps?cid=16347100383529870780'
         },
         {
@@ -766,7 +751,7 @@
           address: '105臺北市松山區八德路三段12巷52弄1號1樓', phone: '+886 2 2577 0886',
           hours: '週二至週六 18:45–22:00｜週日、一公休',
           website: 'http://inita.tw/',
-          coords: [25.05222, 121.54083], cuisine: '義法/西餐', price_tier: '$1,500+', booking: '預約制/極難訂',
+          coords: [25.05222, 121.54083], cuisine: '西餐 / 義法', price_tier: '$1,500+', booking: '預約制/極難訂',
           google_rating: 4.8, google_reviews: 249, map_url: 'https://maps.google.com/maps?cid=3085315042850353238'
         },
         {
@@ -774,7 +759,7 @@
           address: '104臺北市中山區中山北路二段39巷3號B1（麗晶精品）', phone: '+886 2 2521 2518',
           hours: '週三至週六 18:00–22:30｜週日 17:30–22:00｜週一、二公休',
           website: 'http://www.impromptu.com.tw/',
-          coords: [25.05422, 121.52420], cuisine: '義法/西餐', price_tier: '$1,500+', booking: '預約制/極難訂',
+          coords: [25.05422, 121.52420], cuisine: '西餐 / 義法', price_tier: '$1,500+', booking: '預約制/極難訂',
           google_rating: 4.1, google_reviews: 840, map_url: 'https://maps.google.com/maps?cid=10131343573324698219'
         },
         {
@@ -782,7 +767,7 @@
           address: '100臺北市中正區羅斯福路三段284巷13號1樓', phone: '+886 2 2368 3505',
           hours: '週一至週五 11:30–15:00, 17:00–20:30｜週末 11:30–20:30',
           website: null,
-          coords: [25.0148, 121.5342], cuisine: '南洋/異國', price_tier: '$300 以下', booking: '現場免訂',
+          coords: [25.0148, 121.5342], cuisine: '南洋 / 異國', price_tier: '$300 以下', booking: '現場免訂',
           google_rating: 4.6, google_reviews: 2399, map_url: 'https://maps.google.com/maps?cid=5133195346700782878'
         },
         {
@@ -790,7 +775,7 @@
           address: '10491臺北市中山區金泰里樂群三路299號1樓', phone: '02 8502 6383',
           hours: '週二至週四 18:00–22:00｜週五、六 12:00–15:00, 18:00–22:00｜週日、一公休',
           website: 'http://www.frassi.com.tw/',
-          coords: [25.08486, 121.555567], cuisine: '義法/西餐', price_tier: '$1,500+', booking: '預約制/極難訂',
+          coords: [25.08486, 121.555567], cuisine: '西餐 / 義法', price_tier: '$1,500+', booking: '預約制/極難訂',
           google_rating: 4.6, google_reviews: 300, map_url: 'https://maps.google.com/maps?cid=11526505843274945887'
         },
         {
@@ -814,7 +799,7 @@
           address: '106臺北市大安區信義路四段175號', phone: '+886 2 2700 1958',
           hours: '週二至週四 18:00–22:30｜週五、六 11:30–15:00, 18:00–22:30｜週日、一公休',
           website: 'https://www.denuit.com.tw/',
-          coords: [25.033214, 121.553161], cuisine: '義法/西餐', price_tier: '$1,500+', booking: '預約制/極難訂',
+          coords: [25.033214, 121.553161], cuisine: '西餐 / 義法', price_tier: '$1,500+', booking: '預約制/極難訂',
           google_rating: 4.7, google_reviews: 587, map_url: 'https://maps.google.com/maps?cid=16216529995124386255'
         },
         {
@@ -822,7 +807,7 @@
           address: '10548臺北市松山區敦化北路158號6樓', phone: '+886 2 2715 6668',
           hours: '每日 12:00–14:30, 17:30–22:00',
           website: 'https://www.mandarinoriental.com/zh-hk/taipei/songshan/dine/bencotto',
-          coords: [25.055906, 121.548063], cuisine: '義法/西餐', price_tier: '$1,500+', booking: '建議訂位',
+          coords: [25.055906, 121.548063], cuisine: '西餐 / 義法', price_tier: '$1,500+', booking: '建議訂位',
           google_rating: 4.4, google_reviews: 1468, map_url: 'https://maps.google.com/maps?cid=9294544972380689933'
         },
         {
@@ -830,7 +815,7 @@
           address: '106臺北市大安區敦煌里仁愛路四段300巷20弄5號', phone: '僅提供 inline 線上預約（無電話訂位）',
           hours: '週三至週日 18:30–22:30｜週一、二公休',
           website: 'https://www.instagram.com/zea.tpe/',
-          coords: [25.033214, 121.553161], cuisine: '南洋/異國', price_tier: '$1,500+', booking: '預約制/極難訂',
+          coords: [25.033214, 121.553161], cuisine: '南洋 / 異國', price_tier: '$1,500+', booking: '預約制/極難訂',
           google_rating: 4.8, google_reviews: 327, map_url: 'https://maps.google.com/maps?cid=2879956493317178000'
         },
         {
@@ -838,32 +823,32 @@
           address: '110臺北市信義區西村里松壽路9號4樓', phone: '+886 2 2722 8886',
           hours: '週日至週四 11:30–15:00, 17:30–21:30｜週五、六 11:30–15:00, 17:30–22:00',
           website: null,
-          coords: [25.0411, 121.5663], cuisine: '義法/西餐', price_tier: '$1,500+', booking: '建議訂位',
+          coords: [25.0411, 121.5663], cuisine: '西餐 / 義法', price_tier: '$1,500+', booking: '建議訂位',
           google_rating: 4.1, google_reviews: 1134, map_url: 'https://maps.google.com/maps?cid=4162211609502705841'
         }
       ],
 
       recommendations: [
-        { id: 'REC-001', restaurant_id: 'REST-001', curator_id: 'CUR-001', list_curator_id: 'CUR-007', channel_id: 'CH-002', occasions: ['下午茶/甜點', '日常解饞/一人食'], dish: '經典肉桂糖吉拿圈', quote: '「炸完後的第一口香脆剛剛出爐，灑上白砂糖、肉桂粉非常好吃，不要聽到肉桂就拒絕。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
-        { id: 'REC-002', restaurant_id: 'REST-001', curator_id: 'CUR-005', channel_id: 'CH-004', occasions: ['日常解饞/一人食', '朋友聚餐'], dish: '手工玉米餅皮塔可', quote: '「全台唯一墨西哥料理連續入選 2024–2026 米其林指南必比登推介。」', date: '2026', url: 'https://maps.google.com/maps?cid=3856788868594343583' },
-        { id: 'REC-003', restaurant_id: 'REST-002', curator_id: 'CUR-001', list_curator_id: 'CUR-007', channel_id: 'CH-002', occasions: ['朋友聚餐', '下午茶/甜點'], dish: '核桃酪、蒙古炸奶豆腐', quote: '「去了秦味館 10 年以上，夏天飯後喝冰的核桃酪清爽解膩，堅果味加上驚喜是雙重加分。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
-        { id: 'REC-004', restaurant_id: 'REST-003', curator_id: 'CUR-001', list_curator_id: 'CUR-008', channel_id: 'CH-003', occasions: ['帶外國朋友', '帶長輩/請客', '朋友聚餐'], dish: '經典台菜海鮮', quote: '「向外國友人推薦台灣餐廳的首選！已經吃了快四十年，味道都沒有變，菜有水準、服務親切乾淨。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/122412/9718388' },
-        { id: 'REC-005', restaurant_id: 'REST-004', curator_id: 'CUR-001', list_curator_id: 'CUR-007', channel_id: 'CH-002', occasions: ['約會慶生', '帶長輩/請客', '帶外國朋友'], dish: '燕窩薑茶芝麻湯圓', quote: '「湯圓外皮感覺得出真功夫，有彈性、彈牙，薑茶喝下去很舒服，能量會回來。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
+        { id: 'REC-001', restaurant_id: 'REST-001', curator_id: 'CUR-001', list_curator_id: 'CUR-007', channel_id: 'CH-002', occasions: ['下午茶 / 甜點', '日常解饞 / 一人食'], dish: '經典肉桂糖吉拿圈', quote: '「炸完後的第一口香脆剛剛出爐，灑上白砂糖、肉桂粉非常好吃，不要聽到肉桂就拒絕。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
+        { id: 'REC-002', restaurant_id: 'REST-001', curator_id: 'CUR-005', channel_id: 'CH-004', occasions: ['日常解饞 / 一人食', '朋友聚餐'], dish: '手工玉米餅皮塔可', quote: '「全台唯一墨西哥料理連續入選 2024–2026 米其林指南必比登推介。」', date: '2026', url: 'https://maps.google.com/maps?cid=3856788868594343583' },
+        { id: 'REC-003', restaurant_id: 'REST-002', curator_id: 'CUR-001', list_curator_id: 'CUR-007', channel_id: 'CH-002', occasions: ['朋友聚餐', '下午茶 / 甜點'], dish: '核桃酪、蒙古炸奶豆腐', quote: '「去了秦味館 10 年以上，夏天飯後喝冰的核桃酪清爽解膩，堅果味加上驚喜是雙重加分。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
+        { id: 'REC-004', restaurant_id: 'REST-003', curator_id: 'CUR-001', list_curator_id: 'CUR-008', channel_id: 'CH-003', occasions: ['帶外國朋友', '長輩聚餐 / 商務宴請', '朋友聚餐'], dish: '經典台菜海鮮', quote: '「向外國友人推薦台灣餐廳的首選！已經吃了快四十年，味道都沒有變，菜有水準、服務親切乾淨。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/122412/9718388' },
+        { id: 'REC-005', restaurant_id: 'REST-004', curator_id: 'CUR-001', list_curator_id: 'CUR-007', channel_id: 'CH-002', occasions: ['約會慶生', '長輩聚餐 / 商務宴請', '帶外國朋友'], dish: '燕窩薑茶芝麻湯圓', quote: '「湯圓外皮感覺得出真功夫，有彈性、彈牙，薑茶喝下去很舒服，能量會回來。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
         { id: 'REC-006', restaurant_id: 'REST-005', curator_id: 'CUR-001', list_curator_id: 'CUR-007', channel_id: 'CH-002', occasions: ['約會慶生'], dish: 'Inita Sando（奇異果與榛果泥）', quote: '「外皮微脆咬下去很 fluffy，涼涼的奇異果搭配內側榛果泥，層次與堅果香都非常美味。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
         { id: 'REC-007', restaurant_id: 'REST-005', curator_id: 'CUR-006', channel_id: 'CH-004', occasions: ['約會慶生'], dish: '義日台融合無菜單料理', quote: '「萩本郡大主廚以義大利技法結合日本精準與台灣食材，獲米其林一星肯定。」', date: '2026', url: 'https://maps.google.com/maps?cid=3085315042850353238' },
         { id: 'REC-008', restaurant_id: 'REST-006', curator_id: 'CUR-001', list_curator_id: 'CUR-007', channel_id: 'CH-002', occasions: ['約會慶生'], dish: '甘蔗｜柑橘', quote: '「沒想到甘蔗也可以做成很有學問，甘蔗霜、冰淇淋、油跟慕斯的組合比例太厲害了。」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
-        { id: 'REC-009', restaurant_id: 'REST-007', curator_id: 'CUR-001', list_curator_id: 'CUR-007', channel_id: 'CH-002', occasions: ['日常解饞/一人食', '下午茶/甜點'], dish: '珍多（刨冰、椰奶、棕櫚糖）', quote: '「我愛甜、我愛冰，由刨冰、椰奶、棕櫚糖加上綠色斑斕粉條組成，太好吃了、非常香！」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
+        { id: 'REC-009', restaurant_id: 'REST-007', curator_id: 'CUR-001', list_curator_id: 'CUR-007', channel_id: 'CH-002', occasions: ['日常解饞 / 一人食', '下午茶 / 甜點'], dish: '珍多（刨冰、椰奶、棕櫚糖）', quote: '「我愛甜、我愛冰，由刨冰、椰奶、棕櫚糖加上綠色斑斕粉條組成，太好吃了、非常香！」', date: '2026', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
         { id: 'REC-010', restaurant_id: 'REST-008', curator_id: 'CUR-002', channel_id: 'CH-001', occasions: ['約會慶生'], dish: '托斯卡納當代義式料理', quote: '「al.dente.life 2024 年 3 月上線的第一支訪談影片主角，以托斯卡納技法結合台灣山海食材。」', date: '2025', url: 'https://500times.udn.com/wtimes/story/122412/8956958' },
         { id: 'REC-011', restaurant_id: 'REST-008', curator_id: 'CUR-006', channel_id: 'CH-004', occasions: ['約會慶生'], dish: '義式板前套餐', quote: '「蟬聯台灣米其林指南一星殊榮，環繞式板前吧台近距離體驗料理細節。」', date: '2026', url: 'https://maps.google.com/maps?cid=11526505843274945887' },
         { id: 'REC-012', restaurant_id: 'REST-009', curator_id: 'CUR-001', list_curator_id: 'CUR-008', channel_id: 'CH-003', occasions: ['約會慶生'], dish: '長茄．安康魚乾．米麴', quote: '「烤茄子香氣豐富搭冰安康魚肝，優雅的一道菜。」', date: '2026-09', url: 'https://500times.udn.com/wtimes/story/122412/9718388' },
         { id: 'REC-013', restaurant_id: 'REST-010', curator_id: 'CUR-001', list_curator_id: 'CUR-008', channel_id: 'CH-003', occasions: ['約會慶生'], dish: '星鰻粽', quote: '「壽司屋出現粽子很驚喜，星鰻與米飯間夾了年糕口感滿分。」', date: '2026-09', url: 'https://500times.udn.com/wtimes/story/122412/9718388' },
         { id: 'REC-014', restaurant_id: 'REST-011', curator_id: 'CUR-001', list_curator_id: 'CUR-009', channel_id: 'CH-003', occasions: ['約會慶生'], dish: '布里亞薩瓦蘭起司', quote: '「濃郁起司配琵琶醬與鬆脆塔皮。」', date: '2025-09', url: 'https://500times.udn.com/wtimes/story/122412/8956958' },
         { id: 'REC-015', restaurant_id: 'REST-012', curator_id: 'CUR-001', list_curator_id: 'CUR-009', channel_id: 'CH-003', occasions: ['約會慶生', '朋友聚餐'], dish: '蛤蠣麵', quote: '「新鮮手工義大利麵彈牙（al dente），蛤蠣風味濃郁。」', date: '2025-09', url: 'https://500times.udn.com/wtimes/story/122412/8956958' },
-        { id: 'REC-016', restaurant_id: 'REST-012', curator_id: 'CUR-001', list_curator_id: 'CUR-007', channel_id: 'CH-002', occasions: ['約會慶生', '下午茶/甜點'], dish: 'MELANZANA（茄子巧克力）', quote: '「把茄子做成可愛甜點，口感與結尾收尾都很驚喜。」', date: '2026-08', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
+        { id: 'REC-016', restaurant_id: 'REST-012', curator_id: 'CUR-001', list_curator_id: 'CUR-007', channel_id: 'CH-002', occasions: ['約會慶生', '下午茶 / 甜點'], dish: 'MELANZANA（茄子巧克力）', quote: '「把茄子做成可愛甜點，口感與結尾收尾都很驚喜。」', date: '2026-08', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
         { id: 'REC-017', restaurant_id: 'REST-013', curator_id: 'CUR-001', list_curator_id: 'CUR-008', channel_id: 'CH-003', occasions: ['約會慶生', '朋友聚餐'], dish: '黑斑鯛仙人掌塔克', quote: '「啤酒麵糊炸鯛魚搭烤仙人掌綠番茄醬，台灣罕見風味。」', date: '2026-09', url: 'https://500times.udn.com/wtimes/story/122412/9718388' },
         { id: 'REC-018', restaurant_id: 'REST-014', curator_id: 'CUR-001', list_curator_id: 'CUR-007', channel_id: 'CH-002', occasions: ['約會慶生', '朋友聚餐'], dish: '酒香提拉米蘇', quote: '「Henry 返台後曾專責營運之餐廳，甜點入選 500 甜。」', date: '2026-08', url: 'https://500times.udn.com/wtimes/story/124537/9600970' },
-        { id: 'REC-019', restaurant_id: 'REST-002', curator_id: 'CUR-001', list_curator_id: 'CUR-009', channel_id: 'CH-003', occasions: ['深夜宵夜/宿醉', '朋友聚餐'], dish: '酸辣湯餃', quote: '「又酸又辣，水餃加豬血完全是宿醉的好夥伴。」', date: '2025-09', url: 'https://500times.udn.com/wtimes/story/122412/8956958' },
-        { id: 'REC-020', restaurant_id: 'REST-004', curator_id: 'CUR-001', list_curator_id: 'CUR-008', channel_id: 'CH-003', occasions: ['朋友聚餐', '帶長輩/請客'], dish: '麻醬炆黃花膠附冷麵', quote: '「麵條彈牙配超香濃麻醬，帶過癮酸度與微辣。」', date: '2026-09', url: 'https://500times.udn.com/wtimes/story/122412/9718388' }
+        { id: 'REC-019', restaurant_id: 'REST-002', curator_id: 'CUR-001', list_curator_id: 'CUR-009', channel_id: 'CH-003', occasions: ['微醺小酌 / 宵夜', '朋友聚餐'], dish: '酸辣湯餃', quote: '「又酸又辣，水餃加豬血完全是宿醉的好夥伴。」', date: '2025-09', url: 'https://500times.udn.com/wtimes/story/122412/8956958' },
+        { id: 'REC-020', restaurant_id: 'REST-004', curator_id: 'CUR-001', list_curator_id: 'CUR-008', channel_id: 'CH-003', occasions: ['朋友聚餐', '長輩聚餐 / 商務宴請'], dish: '麻醬炆黃花膠附冷麵', quote: '「麵條彈牙配超香濃麻醬，帶過癮酸度與微辣。」', date: '2026-09', url: 'https://500times.udn.com/wtimes/story/122412/9718388' }
       ],
 
       wishlist: [
@@ -1064,7 +1049,7 @@
               hours: old.hours || '依 Google Maps 營業時間為準',
               website: old.website || null,
               coords: hasCoords ? [lat, lng] : (old.city === city ? old.coords : null),
-              cuisine: r.cuisine_category || '台菜/中式合菜',
+              cuisine: String(r.cuisine_category || '').trim() || old.cuisine || '中式料理',
               price_tier: r.price_tier || '$300–$800',
               booking: r.booking_difficulty || '建議訂位',
               google_rating: parseFloat(r.google_rating) || 4.5,
@@ -1096,7 +1081,7 @@
         updateFooterSyncStatus();
         renderAll();
         if (document.getElementById('filter-drawer').classList.contains('is-open')) renderFilterDrawer();
-        fitMapToRestaurants(getFilteredRestaurants());
+        if (!userLocationMarker) fitMapToRestaurants(getFilteredRestaurants());
       } catch (err) {
         console.warn('Google Sheets API fallback to built-in data:', err);
       }
@@ -1258,10 +1243,10 @@
     }
 
     function restaurantLocationHtml(r) {
-      return escapeLocationHtml(restaurantLocation(r));
+      return escapeHtml(restaurantLocation(r));
     }
 
-    function escapeLocationHtml(value) {
+    function escapeHtml(value) {
       return value.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
     }
 
@@ -1369,6 +1354,7 @@
     // ==================== LEAFLET MAP ====================
     let map = null;
     let markerLayer = null;
+    let userLocationMarker = null;
     const markersById = {};
 
     function initMap() {
@@ -1378,6 +1364,7 @@
         maxZoom: 18
       }).addTo(map);
       markerLayer = L.layerGroup().addTo(map);
+      document.getElementById('btn-locate-map').addEventListener('click', locateCurrentPosition);
       map.on('click', () => {
         if (state.previewRestaurantId) {
           state.previewRestaurantId = null;
@@ -1386,6 +1373,39 @@
           renderMapMarkers(getFilteredRestaurants());
         }
       });
+    }
+
+    function locateCurrentPosition(event) {
+      if (!navigator.geolocation) {
+        showToast('這個瀏覽器目前無法定位，你仍可手動移動地圖。');
+        return;
+      }
+
+      const button = event.currentTarget;
+      button.disabled = true;
+      navigator.geolocation.getCurrentPosition(({ coords: { latitude, longitude } }) => {
+        button.disabled = false;
+        state.selectedCity = '';
+        state.activeRestaurantId = null;
+        state.previewRestaurantId = null;
+        renderAll();
+
+        const coords = [latitude, longitude];
+        if (userLocationMarker) {
+          userLocationMarker.setLatLng(coords);
+        } else {
+          userLocationMarker = L.circleMarker(coords, {
+            pane: 'tooltipPane', radius: 8, color: '#fffdf8', weight: 3,
+            fillColor: '#2563eb', fillOpacity: 1, interactive: false
+          }).addTo(map);
+        }
+        map.flyTo(coords, 14, { duration: 0.8 });
+      }, error => {
+        button.disabled = false;
+        showToast(error.code === 1
+          ? '定位權限未開啟，你仍可手動移動地圖。'
+          : '暫時無法取得目前位置，請稍後再試。');
+      }, { timeout: 10000, maximumAge: 60000 });
     }
 
     let pendingUnsaveId = null;
@@ -1563,7 +1583,7 @@
             <div class="flex items-center gap-1.5 flex-wrap text-xs text-stone-500 mt-1">
               <span class="font-semibold text-stone-700">${restaurantLocationHtml(r)}</span>
               <span>·</span>
-              <span>${r.cuisine}</span>
+              <span>${escapeHtml(r.cuisine)}</span>
               <span>·</span>
               <span class="font-semibold text-stone-800">${r.price_tier}</span>
               <span>·</span>
@@ -1612,7 +1632,7 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-1.5 pt-2">
-              ${occasions.map(o => `<span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#f2efe9] text-stone-600">${o}</span>`).join('')}
+              ${occasions.map(o => `<span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#f2efe9] text-stone-600">${escapeHtml(o)}</span>`).join('')}
             </div>
           </div>
 
@@ -1976,9 +1996,9 @@
       badge.classList.toggle('hidden', totalFilters === 0);
 
       const chips = [];
-      if (state.selectedCity) chips.push({ type: 'city', val: '', label: `縣市：${escapeLocationHtml(state.selectedCity)}` });
-      state.selectedOccasions.forEach(o => chips.push({ type: 'occ', val: o, label: `情境：${o}` }));
-      state.selectedCuisines.forEach(c => chips.push({ type: 'cuisine', val: c, label: `類別：${c}` }));
+      if (state.selectedCity) chips.push({ type: 'city', val: '', label: `縣市：${escapeHtml(state.selectedCity)}` });
+      state.selectedOccasions.forEach(o => chips.push({ type: 'occ', val: o, label: `情境：${escapeHtml(o)}` }));
+      state.selectedCuisines.forEach(c => chips.push({ type: 'cuisine', val: c, label: `類別：${escapeHtml(c)}` }));
       if (state.selectedPrice !== '全部') chips.push({ type: 'price', val: state.selectedPrice, label: `價位：${state.selectedPrice}` });
       if (state.selectedBooking !== '全部') chips.push({ type: 'booking', val: state.selectedBooking, label: `訂位：${state.selectedBooking}` });
       if (state.curatorMatchMode === 'and' && state.selectedCurators.length >= 2) chips.push({ type: 'logic', val: 'and', label: '符合所有來源（交集）' });
@@ -1993,7 +2013,7 @@
       bar.classList.remove('hidden');
       bar.innerHTML = `
         ${chips.map(ch => `
-          <button type="button" data-rm-type="${ch.type}" data-rm-val="${ch.val}"
+          <button type="button" data-rm-type="${ch.type}" data-rm-val="${escapeHtml(ch.val)}"
             class="rm-chip inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white text-stone-800 border border-stone-200 shadow-xs font-semibold hover:bg-stone-50 transition">
             <span>${ch.label}</span>
             <span class="text-stone-400">×</span>
@@ -2042,9 +2062,15 @@
       const qNorm = normalizeText(state.drawerCuratorQuery);
       const listBox = document.getElementById('drawer-curators-list');
       const countBadge = document.getElementById('drawer-curator-selected-count');
-      countBadge.textContent = state.selectedCurators.length > 0 ? `已選 ${state.selectedCurators.length} 個` : '';
+      const selectedIds = new Set(state.selectedCurators);
+      countBadge.classList.toggle('hidden', selectedIds.size === 0);
+      countBadge.textContent = selectedIds.size > 0 ? `已選中 ${selectedIds.size} 個` : '';
 
-      const filteredCurators = getPublishedCurators().filter(c => !qNorm || normalizeText(c.name + c.aliases.join('') + c.title).includes(qNorm));
+      const curators = getPublishedCurators();
+      const selected = curators.filter(c => selectedIds.has(c.id));
+      const unselected = curators.filter(c => !selectedIds.has(c.id)
+        && (!qNorm || normalizeText(c.name + c.aliases.join('') + c.title).includes(qNorm)));
+      const filteredCurators = [...selected, ...unselected];
 
       if (filteredCurators.length === 0) {
         listBox.innerHTML = `
@@ -2065,10 +2091,10 @@
         });
       } else {
         listBox.innerHTML = filteredCurators.map(c => {
-          const checked = state.selectedCurators.includes(c.id);
+          const checked = selectedIds.has(c.id);
           const count = new Set(state.recommendations.filter(rec => recMatchesCurator(rec, c.id)).map(rec => rec.restaurant_id)).size;
           return `
-            <button type="button" data-dc-id="${c.id}"
+            <button type="button" data-dc-id="${c.id}" aria-pressed="${checked}"
               class="dc-row w-full flex items-center justify-between gap-2.5 p-2.5 rounded-xl border text-left transition ${checked ? 'bg-orange-50/70 border-orange-400' : 'bg-white border-stone-200 hover:bg-stone-50'}">
               <div class="flex items-center gap-2.5 min-w-0">
                 <span class="w-4 h-4 rounded flex items-center justify-center text-[11px] font-bold shrink-0 ${checked ? 'bg-orange-700 text-white' : 'border border-stone-300 bg-white'}">
@@ -2097,11 +2123,14 @@
         });
       }
 
+      listBox.scrollTop = 0;
+
       // 2. Occasions
       const occBox = document.getElementById('drawer-occasions');
-      occBox.innerHTML = OCCASIONS.map(o => {
+      const occasions = new Set([...OCCASIONS, ...state.recommendations.flatMap(rec => rec.occasions)]);
+      occBox.innerHTML = Array.from(occasions, o => {
         const active = state.selectedOccasions.includes(o);
-        return `<button type="button" data-d-occ="${o}" class="d-occ px-3 py-1.5 rounded-full text-xs font-medium border transition ${active ? 'bg-stone-900 text-white border-stone-900' : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'}">${o}</button>`;
+        return `<button type="button" data-d-occ="${escapeHtml(o)}" class="d-occ px-3 py-1.5 rounded-full text-xs font-medium border transition ${active ? 'bg-stone-900 text-white border-stone-900' : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'}">${escapeHtml(o)}</button>`;
       }).join('');
       occBox.querySelectorAll('.d-occ').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2114,9 +2143,10 @@
 
       // 3. Cuisines
       const cuiBox = document.getElementById('drawer-cuisines');
-      cuiBox.innerHTML = CUISINES.map(c => {
+      const cuisines = new Set([...CUISINES, ...state.restaurants.map(r => r.cuisine)]);
+      cuiBox.innerHTML = Array.from(cuisines, c => {
         const active = state.selectedCuisines.includes(c);
-        return `<button type="button" data-d-cui="${c}" class="d-cui px-3 py-1.5 rounded-full text-xs font-medium border transition ${active ? 'bg-stone-900 text-white border-stone-900' : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'}">${c}</button>`;
+        return `<button type="button" data-d-cui="${escapeHtml(c)}" class="d-cui px-3 py-1.5 rounded-full text-xs font-medium border transition ${active ? 'bg-stone-900 text-white border-stone-900' : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'}">${escapeHtml(c)}</button>`;
       }).join('');
       cuiBox.querySelectorAll('.d-cui').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2369,7 +2399,7 @@
 
         const hlPrice = state.selectedPrice === r.price_tier ? 'text-orange-800 font-bold bg-orange-50 px-1.5 py-0.5 rounded' : 'text-stone-700 font-medium';
         const hlBooking = state.selectedBooking === r.booking ? 'text-orange-800 font-bold bg-orange-50 px-1.5 py-0.5 rounded' : (r.booking === '預約制/極難訂' ? 'text-amber-700 font-medium' : '');
-        const hlCuisine = state.selectedCuisines.includes(r.cuisine) ? `<span class="text-orange-800 font-bold bg-orange-50 px-1.5 py-0.5 rounded">${r.cuisine}</span><span>·</span>` : '';
+        const hlCuisine = state.selectedCuisines.includes(r.cuisine) ? `<span class="text-orange-800 font-bold bg-orange-50 px-1.5 py-0.5 rounded">${escapeHtml(r.cuisine)}</span><span>·</span>` : '';
 
         return `
           <article id="card-${r.id}" data-rest-id="${r.id}"
@@ -2448,7 +2478,7 @@
               <div class="flex flex-wrap items-center gap-1.5">
                 ${allOccasions.map(o => {
                   const hit = state.selectedOccasions.includes(o);
-                  return `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium ${hit ? 'bg-[#1e352b] text-[#fffdf8] font-bold' : 'bg-[#f4eee4] text-[#6e5f56]'}">${o}</span>`;
+                  return `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium ${hit ? 'bg-[#1e352b] text-[#fffdf8] font-bold' : 'bg-[#f4eee4] text-[#6e5f56]'}">${escapeHtml(o)}</span>`;
                 }).join('')}
               </div>
 
@@ -2664,7 +2694,7 @@
         transcript: 'Henry：如果有一群朋友從國外來台北聚餐，想吃很有特色又不貴的中菜，你推哪一家？\n受訪藝人（示範）：我一定帶他們去延吉街的秦味館！手撕羊肉泡饃超好玩，而且蒙古炸奶豆腐每個人吃過都會驚呼！',
         parsed: {
           person: '示範受訪藝人', channel: 'CH-001', restaurant: '秦味館',
-          cuisine: '台菜/中式合菜', occasion: '帶外國朋友', booking: '建議訂位',
+          cuisine: '中式料理', occasion: '帶外國朋友', booking: '建議訂位',
           price: '$300–$800', area: 'daan', dish: '手撕羊肉泡饃、蒙古炸奶豆腐',
           quote: '「國外朋友來台北聚餐一定帶去秦味館，手撕泡饃好玩，炸奶豆腐吃過都會驚呼！」'
         }
@@ -2674,7 +2704,7 @@
         transcript: 'Henry：你下班半夜最常吃或宿醉必吃哪一家？\nChef Richie（示範）：宿醉一定去大安區吃老張牛肉麵，半筋半肉加很多酸菜跟牛油，湯頭超濃喝完馬上醒！免訂位大概兩三百塊。',
         parsed: {
           person: 'Chef Richie（示範）', channel: 'CH-001', restaurant: '老張牛肉麵（示範入庫）',
-          cuisine: '小吃/麵飯', occasion: '深夜宵夜/宿醉', booking: '現場免訂',
+          cuisine: '小吃 / 麵飯', occasion: '微醺小酌 / 宵夜', booking: '現場免訂',
           price: '$300 以下', area: 'daan', dish: '半筋半肉牛肉麵、酸菜加牛油',
           quote: '「宿醉一定要吃半筋半肉加酸菜跟牛油，湯頭超濃喝完馬上醒！」'
         }
@@ -2685,6 +2715,10 @@
     // ==================== INIT ====================
     window.addEventListener('DOMContentLoaded', () => {
       initMap();
+      document.getElementById('rev-cuisine').replaceChildren(...CUISINES.map(value => new Option(value, value)));
+      const occasionSelect = document.getElementById('rev-occasion');
+      occasionSelect.replaceChildren(...OCCASIONS.map(value => new Option(value, value)));
+      occasionSelect.value = '朋友聚餐';
       renderAll();
       renderFilterDrawer();
       renderWishlistModal();
@@ -2871,7 +2905,7 @@
         if (!text) { showToast('請先貼上逐字稿或點擊示範'); return; }
         const data = (lastSample && text === SAMPLES[lastSample].transcript) ? SAMPLES[lastSample].parsed : {
           person: '自訂受訪嘉賓', channel: 'CH-001', restaurant: '新擷取餐廳',
-          cuisine: '台菜/中式合菜', occasion: '朋友聚餐', booking: '建議訂位',
+          cuisine: '中式料理', occasion: '朋友聚餐', booking: '建議訂位',
           price: '$300–$800', area: 'daan', dish: '招牌料理', quote: `「${text.slice(0, 50)}」`
         };
         document.getElementById('rev-person').value = data.person;
